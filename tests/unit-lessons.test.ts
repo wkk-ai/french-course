@@ -87,6 +87,21 @@ test('common forms point to the right word in the dictionary', async () => {
   assert.equal(word('dors'), 'dormir')
 })
 
+test('past participles after avoir open their verb, not a look-alike word', async () => {
+  const { BUNDLED_VOCABULARY } = await import('../src/lib/bundled-vocabulary')
+  const { tokenizeFrench } = await import('../src/lib/clickable-text')
+  const lemmaOf = (sentence: string, surface: string) => {
+    const token = tokenizeFrench(sentence, 't', BUNDLED_VOCABULARY).find((t) => t.text === surface)
+    return BUNDLED_VOCABULARY.find((w) => w.id === token?.lemmaId)?.word
+  }
+  assert.equal(lemmaOf('J’ai reçu un mail.', 'reçu'), 'recevoir')
+  assert.equal(lemmaOf('Vos questions ont été très claires.', 'été'), 'être')
+  assert.equal(lemmaOf('Je n’ai pas tout compris.', 'compris'), 'comprendre')
+  assert.equal(lemmaOf('Nous avons marché au bord du Rhône.', 'marché'), 'marcher')
+  assert.equal(lemmaOf('Vous voulez le reçu ?', 'reçu'), 'reçu')
+  assert.equal(lemmaOf('Il fait chaud en été.', 'été'), 'été')
+})
+
 test('typed answers: digits count for numbers written in words', async () => {
   const { isExerciseCorrect } = await import('../src/lib/exercises/grading')
   const cloze = { id: 'n', type: 'cloze', category: 'x', prompt: 'p', text: 'Une année a ___ semaines.', answers: ['cinquante-deux'], explanation: 'e' } as never

@@ -22,7 +22,7 @@ export const M6U1: UnitSpec = {
         { fr: 'répondeur', en: 'voicemail; answering machine', pos: 'noun', gender: 'masculine' },
         { fr: 'occupé', en: 'busy (line or person)', pos: 'adjective', note: 'feminine: occupée' },
         { fr: 'patienter', en: 'to hold; to wait (politely)', pos: 'verb' },
-        { fr: 'passer', en: 'to put through (je vous la passe = I’ll put her through)', pos: 'verb' },
+        { fr: 'passer', en: 'to pass; to spend (time); to put through on the phone (je vous la passe = I’ll put her through)', pos: 'verb' },
       ],
     },
     {
