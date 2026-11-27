@@ -152,6 +152,7 @@ const PRIORITY_FORMS: [string, string[]][] = [
   ['dormir', ['dors', 'dort', 'dormons', 'dormez', 'dorment']],
   ['préparer', ['prépare', 'prépares', 'préparons', 'préparez', 'préparent']],
   ['écrire', ['écris', 'écrit', 'écrivons', 'écrivez', 'écrivent']],
+  ['se souvenir', ['souviens', 'souvient', 'souvenons', 'souvenez', 'souviennent', 'souvenais', 'souvenait']],
   ['reprendre', ['reprends', 'reprend', 'reprenons', 'reprenez', 'reprennent', 'repris']],
 ]
 
@@ -773,7 +774,7 @@ const IRREGULAR_PARTICIPLES: Record<string, string> = {
   compris: 'comprendre', appris: 'apprendre', repris: 'reprendre', mis: 'mettre', vu: 'voir',
   bu: 'boire', lu: 'lire', pu: 'pouvoir', voulu: 'vouloir', 'dû': 'devoir', 'reçu': 'recevoir',
   connu: 'connaître', 'vécu': 'vivre', ouvert: 'ouvrir', offert: 'offrir', couvert: 'couvrir',
-  souffert: 'souffrir', suivi: 'suivre', ri: 'rire', souri: 'sourire', plu: 'plaire', cru: 'croire',
+  souffert: 'souffrir', suivi: 'suivre', tenu: 'tenir', obtenu: 'obtenir', couru: 'courir', 'éteint': 'éteindre', peint: 'peindre', ri: 'rire', souri: 'sourire', plu: 'plaire', cru: 'croire',
 }
 /** Participles that take être; they must not open parti (party), mort (dead) or né as other words. */
 const ETRE_PARTICIPLES: Record<string, string> = {
