@@ -141,3 +141,15 @@ test('hand-written lessons send only their core words to Review (no names)', asy
   assert.ok(!words.includes('Marco') && !words.includes('Bernard'))
   assert.ok(!lesson.brief!.body.includes('Marco'), 'story-only names stay out of the brief')
 })
+
+test('participles after être open their movement verb', async () => {
+  const { BUNDLED_VOCABULARY } = await import('../src/lib/bundled-vocabulary')
+  const { tokenizeFrench } = await import('../src/lib/clickable-text')
+  const lemmaOf = (sentence: string, surface: string) => {
+    const token = tokenizeFrench(sentence, 't', BUNDLED_VOCABULARY).find((t) => t.text === surface)
+    return BUNDLED_VOCABULARY.find((w) => w.id === token?.lemmaId)?.word
+  }
+  assert.equal(lemmaOf('Elles sont sorties hier.', 'sorties'), 'sortir')
+  assert.equal(lemmaOf('Elle est allée à Paris.', 'allée'), 'aller')
+  assert.equal(lemmaOf('Il est très fatigué.', 'fatigué'), lemmaOf('Je suis fatigué.', 'fatigué'))
+})
