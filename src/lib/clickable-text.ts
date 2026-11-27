@@ -152,6 +152,7 @@ const PRIORITY_FORMS: [string, string[]][] = [
   ['dormir', ['dors', 'dort', 'dormons', 'dormez', 'dorment']],
   ['préparer', ['prépare', 'prépares', 'préparons', 'préparez', 'préparent']],
   ['écrire', ['écris', 'écrit', 'écrivons', 'écrivez', 'écrivent']],
+  ['reprendre', ['reprends', 'reprend', 'reprenons', 'reprenez', 'reprennent', 'repris']],
 ]
 
 /** Resolve lemma id: full surface, then elision-stripped base, then hyphen clitic. */
@@ -766,6 +767,49 @@ function multiwordPhrases(vocabulary: VocabularyWord[]): string[] {
   return cachedPhrases
 }
 
+/** Past participles whose spelling collides with another word (reçu = receipt, été = summer). */
+const IRREGULAR_PARTICIPLES: Record<string, string> = {
+  'été': 'être', eu: 'avoir', fait: 'faire', dit: 'dire', 'écrit': 'écrire', pris: 'prendre',
+  compris: 'comprendre', appris: 'apprendre', repris: 'reprendre', mis: 'mettre', vu: 'voir',
+  bu: 'boire', lu: 'lire', pu: 'pouvoir', voulu: 'vouloir', 'dû': 'devoir', 'reçu': 'recevoir',
+  connu: 'connaître', 'vécu': 'vivre', ouvert: 'ouvrir', offert: 'offrir', couvert: 'couvrir',
+  souffert: 'souffrir', suivi: 'suivre', ri: 'rire', souri: 'sourire', plu: 'plaire', cru: 'croire',
+}
+const AVOIR_AUX = new Set(['ai', 'as', 'a', 'avons', 'avez', 'ont', 'avez-vous', 'as-tu', 'a-t-il', 'a-t-elle', 'avons-nous', 'ont-ils', 'ont-elles'])
+const BETWEEN_AUX = new Set(['pas', 'jamais', 'rien', 'déjà', 'bien', 'mal', 'tout', 'encore', 'trop', 'beaucoup', 'plus', 'toujours', 'souvent', 'vraiment', 'aussi', 'assez', 'enfin', '-', '–', 'vous', 'tu', 'il', 'elle', 'on', 'nous', 'ils', 'elles', 't'])
+
+function isAvoirAux(text: string) {
+  const key = normalizeLookup(text)
+  const base = key.replace(/^(j|n|l|m|t|s|qu)'/, '').replace(/^(n|l)'/, '')
+  return AVOIR_AUX.has(key) || AVOIR_AUX.has(base)
+}
+
+/** After avoir (j'ai reçu, nous avons été), a participle belongs to its verb, not to a look-alike noun. */
+function participleVerbs(tokens: WordToken[], lookup: Map<string, string>, vocabularyById: Map<string, VocabularyWord>) {
+  const isVerb = (id: string | undefined) => !!id && /verb/i.test(vocabularyById.get(id)?.part_of_speech ?? '')
+  return tokens.map((token, index) => {
+    if (isPunctuationToken(token.text) || isVerb(token.lemmaId)) return token
+    let back = index - 1
+    let steps = 0
+    while (back >= 0 && steps < 4 && BETWEEN_AUX.has(normalizeLookup(tokens[back].text))) { back -= 1; steps += 1 }
+    if (back < 0 || !isAvoirAux(tokens[back].text)) return token
+    const word = normalizeLookup(token.text)
+    const candidates: string[] = []
+    if (IRREGULAR_PARTICIPLES[word]) candidates.push(IRREGULAR_PARTICIPLES[word])
+    const m = word.match(/^(.+?)(é|ée|és|ées)$/)
+    if (m) candidates.push(`${m[1]}er`)
+    const mi = word.match(/^(.+?)(i|ie|is|ies)$/)
+    if (mi) candidates.push(`${mi[1]}ir`)
+    const mu = word.match(/^(.+?)(u|ue|us|ues)$/)
+    if (mu) candidates.push(`${mu[1]}re`)
+    for (const infinitive of candidates) {
+      const id = lookup.get(normalizeLookup(infinitive))
+      if (isVerb(id)) return { ...token, lemmaId: id, syntax: syntaxForLemma(id, vocabularyById) }
+    }
+    return token
+  })
+}
+
 /** Merge multi-word idioms and attach missing lemmaIds from vocabulary. */
 export function enrichTokens(tokens: WordToken[], vocabulary: VocabularyWord[]): WordToken[] {
   const lookup = buildLemmaLookup(vocabulary)
@@ -854,7 +898,7 @@ export function enrichTokens(tokens: WordToken[], vocabulary: VocabularyWord[]):
     i += 1
   }
 
-  return merged
+  return participleVerbs(merged, lookup, vocabularyById)
 }
 
 /** Rebuild French text from stored tokens using the same spacing as the lesson screen. */

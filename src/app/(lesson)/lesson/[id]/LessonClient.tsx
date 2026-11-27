@@ -357,6 +357,10 @@ export default function LessonClient({
             : undefined)
         const active = token.id === activeWordId
         const spaceBefore = needsSpaceBefore(tokens, index)
+        // Keep « dit : » / « Bonjour ! » together: a ! ? : ; never starts a new line on its own.
+        const glued = (i: number) => i > 0 && needsSpaceBefore(tokens, i) === 'thin' && !isPunctuationToken(tokens[i - 1].text)
+        if (glued(index)) return null
+        const nextGlued = index + 1 < tokens.length && glued(index + 1)
         const meanings = word?.meanings?.length
           ? word.meanings
           : word?.base_translation
@@ -372,6 +376,7 @@ export default function LessonClient({
         return (
           <span key={token.id} className="relative inline">
             {spaceBefore === 'thin' ? '\u202F' : spaceBefore ? ' ' : null}
+            <span className={nextGlued ? 'whitespace-nowrap' : undefined}>
             {word ? (
               <button
                 type="button"
@@ -457,6 +462,8 @@ export default function LessonClient({
               </div>,
               document.body,
             )}
+            {nextGlued ? <span className={syntaxClass(tokens[index + 1])}>{`\u202F${tokens[index + 1].text}`}</span> : null}
+            </span>
           </span>
         )
       })}

@@ -28,7 +28,12 @@ export const HAND_WRITTEN_UNIT_IDS: string[] = [
   "22222222-0000-0000-0000-000000000602",
   "22222222-0000-0000-0000-000000000603",
   "22222222-0000-0000-0000-000000000604",
-  "22222222-0000-0000-0000-000000000605"
+  "22222222-0000-0000-0000-000000000605",
+  "22222222-0000-0000-0000-000000000701",
+  "22222222-0000-0000-0000-000000000702",
+  "22222222-0000-0000-0000-000000000703",
+  "22222222-0000-0000-0000-000000000704",
+  "22222222-0000-0000-0000-000000000705"
 ]
 
 /** Home titles for hand-written units. */
@@ -116,6 +121,26 @@ export const HAND_WRITTEN_UNIT_TITLES: Record<string, { title?: string; focus?: 
   "22222222-0000-0000-0000-000000000605": {
     "title": "Bilan A1 : tout ensemble",
     "focus": "A1 review: introduce yourself fully, places, time, food, negation"
+  },
+  "22222222-0000-0000-0000-000000000701": {
+    "title": "Le week-end dernier",
+    "focus": "The past with avoir: j’ai mangé, tu as visité (regular -er verbs)"
+  },
+  "22222222-0000-0000-0000-000000000702": {
+    "title": "Quelle journée !",
+    "focus": "Irregular past participles: fait, pris, vu, bu, eu, lu, écrit, mis"
+  },
+  "22222222-0000-0000-0000-000000000703": {
+    "title": "Le déjeuner du dimanche",
+    "focus": "A French meal in the past; saying no in the past (je n’ai pas bu de vin)"
+  },
+  "22222222-0000-0000-0000-000000000704": {
+    "title": "Rendre un article",
+    "focus": "Shopping in the past: returns, exchanges, online orders"
+  },
+  "22222222-0000-0000-0000-000000000705": {
+    "title": "L’entretien",
+    "focus": "Questions in the past: qu’est-ce que vous avez fait ? pendant, il y a"
   }
 }
 
@@ -15917,9 +15942,11 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  {
   "id": "50000000-0000-0000-0006-000000001009",
   "word": "passer",
-  "base_translation": "to put through (je vous la passe = I’ll put her through)",
+  "base_translation": "to pass; to spend (time); to put through on the phone (je vous la passe = I’ll put her through)",
   "meanings": [
-   "to put through (je vous la passe = I’ll put her through)"
+   "to pass",
+   "to spend (time)",
+   "to put through on the phone (je vous la passe = I’ll put her through)"
   ],
   "part_of_speech": "verb",
   "gender": null,
@@ -18488,6 +18515,3226 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "register": "Courant",
   "ipa_pronunciation": null,
   "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001000",
+  "word": "hier",
+  "base_translation": "yesterday (hier soir = last night)",
+  "meanings": [
+   "yesterday (hier soir = last night)"
+  ],
+  "example": {
+   "french": "Hier, j’ai travaillé.",
+   "english": "Yesterday I worked."
+  },
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001001",
+  "word": "avant-hier",
+  "base_translation": "the day before yesterday",
+  "meanings": [
+   "the day before yesterday"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001002",
+  "word": "dernier",
+  "base_translation": "last (le week-end dernier = last weekend)",
+  "meanings": [
+   "last (le week-end dernier = last weekend)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001003",
+  "word": "déjà",
+  "base_translation": "already; ever (in questions)",
+  "meanings": [
+   "already",
+   "ever (in questions)"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001004",
+  "word": "d’abord",
+  "base_translation": "first; first of all",
+  "meanings": [
+   "first",
+   "first of all"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001005",
+  "word": "ensuite",
+  "base_translation": "then; next",
+  "meanings": [
+   "then",
+   "next"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001006",
+  "word": "après",
+  "base_translation": "after; afterwards",
+  "meanings": [
+   "after",
+   "afterwards"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001007",
+  "word": "passer",
+  "base_translation": "to pass; to spend (time); to put through on the phone (je vous la passe = I’ll put her through)",
+  "meanings": [
+   "to pass",
+   "to spend (time)",
+   "to put through on the phone (je vous la passe = I’ll put her through)"
+  ],
+  "example": {
+   "french": "J’ai passé un bon week-end.",
+   "english": "I had a good weekend."
+  },
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001008",
+  "word": "raconter",
+  "base_translation": "to tell (a story, what happened)",
+  "meanings": [
+   "to tell (a story, what happened)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001009",
+  "word": "ranger",
+  "base_translation": "to tidy (up); to put away",
+  "meanings": [
+   "to tidy (up)",
+   "to put away"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001010",
+  "word": "inviter",
+  "base_translation": "to invite",
+  "meanings": [
+   "to invite"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001011",
+  "word": "cuisiner",
+  "base_translation": "to cook",
+  "meanings": [
+   "to cook"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001012",
+  "word": "visiter",
+  "base_translation": "to visit (a place only)",
+  "meanings": [
+   "to visit (a place only)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001013",
+  "word": "oublier",
+  "base_translation": "to forget",
+  "meanings": [
+   "to forget"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001014",
+  "word": "trouver",
+  "base_translation": "to find; to think (an opinion)",
+  "meanings": [
+   "to find",
+   "to think (an opinion)"
+  ],
+  "example": {
+   "french": "J’ai trouvé le film long.",
+   "english": "I found the film long."
+  },
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001015",
+  "word": "adorer",
+  "base_translation": "to love (things, activities)",
+  "meanings": [
+   "to love (things, activities)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001016",
+  "word": "noter",
+  "base_translation": "to write down; to note",
+  "meanings": [
+   "to write down",
+   "to note"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001017",
+  "word": "nouveau",
+  "base_translation": "new",
+  "meanings": [
+   "new"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001018",
+  "word": "carnet",
+  "base_translation": "notebook",
+  "meanings": [
+   "notebook"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001019",
+  "word": "vendeur",
+  "base_translation": "seller; shop assistant (man)",
+  "meanings": [
+   "seller",
+   "shop assistant (man)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001020",
+  "word": "sympa",
+  "base_translation": "nice; friendly (casual)",
+  "meanings": [
+   "nice",
+   "friendly (casual)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001021",
+  "word": "Croix-Rousse",
+  "base_translation": "Croix-Rousse (a hill district of Lyon with a big market)",
+  "meanings": [
+   "Croix-Rousse (a hill district of Lyon with a big market)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001022",
+  "word": "musée des Confluences",
+  "base_translation": "Musée des Confluences (a science and culture museum in Lyon)",
+  "meanings": [
+   "Musée des Confluences (a science and culture museum in Lyon)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001023",
+  "word": "Rhône",
+  "base_translation": "the Rhône (river in Lyon)",
+  "meanings": [
+   "the Rhône (river in Lyon)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001024",
+  "word": "au bord de",
+  "base_translation": "along; by (a river, the sea)",
+  "meanings": [
+   "along",
+   "by (a river, the sea)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001025",
+  "word": "épicé",
+  "base_translation": "spicy",
+  "meanings": [
+   "spicy"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001026",
+  "word": "podcast",
+  "base_translation": "podcast",
+  "meanings": [
+   "podcast"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001027",
+  "word": "pour la première fois",
+  "base_translation": "for the first time",
+  "meanings": [
+   "for the first time"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001028",
+  "word": "rien de spécial",
+  "base_translation": "nothing special",
+  "meanings": [
+   "nothing special"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001029",
+  "word": "légume",
+  "base_translation": "vegetable",
+  "meanings": [
+   "vegetable"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001030",
+  "word": "lasagnes",
+  "base_translation": "lasagne",
+  "meanings": [
+   "lasagne"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001031",
+  "word": "tennis",
+  "base_translation": "tennis",
+  "meanings": [
+   "tennis"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001032",
+  "word": "amie",
+  "base_translation": "friend (woman)",
+  "meanings": [
+   "friend (woman)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001033",
+  "word": "heure",
+  "base_translation": "hour; time (o’clock)",
+  "meanings": [
+   "hour",
+   "time (o’clock)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001034",
+  "word": "tarte",
+  "base_translation": "tart; pie",
+  "meanings": [
+   "tart",
+   "pie"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001035",
+  "word": "facilement",
+  "base_translation": "easily",
+  "meanings": [
+   "easily"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001036",
+  "word": "à tout de suite",
+  "base_translation": "see you in a minute",
+  "meanings": [
+   "see you in a minute"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000001037",
+  "word": "plaisir",
+  "base_translation": "pleasure (avec plaisir = gladly)",
+  "meanings": [
+   "pleasure (avec plaisir = gladly)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002000",
+  "word": "voir",
+  "base_translation": "to see (past: vu)",
+  "meanings": [
+   "to see (past: vu)"
+  ],
+  "example": {
+   "french": "J’ai vu un bon film.",
+   "english": "I saw a good film."
+  },
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002001",
+  "word": "lire",
+  "base_translation": "to read (past: lu)",
+  "meanings": [
+   "to read (past: lu)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002002",
+  "word": "boire",
+  "base_translation": "to drink (past: bu)",
+  "meanings": [
+   "to drink (past: bu)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002003",
+  "word": "mettre",
+  "base_translation": "to put; to put on; to take (time) (past: mis)",
+  "meanings": [
+   "to put",
+   "to put on",
+   "to take (time) (past: mis)"
+  ],
+  "example": {
+   "french": "J’ai mis une heure.",
+   "english": "It took me an hour."
+  },
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002004",
+  "word": "recevoir",
+  "base_translation": "to receive; to get (past: reçu)",
+  "meanings": [
+   "to receive",
+   "to get (past: reçu)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002005",
+  "word": "écrire",
+  "base_translation": "to write (past: écrit)",
+  "meanings": [
+   "to write (past: écrit)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002006",
+  "word": "comprendre",
+  "base_translation": "to understand (past: compris)",
+  "meanings": [
+   "to understand (past: compris)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002007",
+  "word": "finir",
+  "base_translation": "to finish (past: fini)",
+  "meanings": [
+   "to finish (past: fini)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002008",
+  "word": "dormir",
+  "base_translation": "to sleep (past: dormi)",
+  "meanings": [
+   "to sleep (past: dormi)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002009",
+  "word": "attendre",
+  "base_translation": "to wait for (past: attendu)",
+  "meanings": [
+   "to wait for (past: attendu)"
+  ],
+  "example": {
+   "french": "J’ai attendu le bus.",
+   "english": "I waited for the bus."
+  },
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002010",
+  "word": "répondre",
+  "base_translation": "to answer; to reply (past: répondu)",
+  "meanings": [
+   "to answer",
+   "to reply (past: répondu)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002011",
+  "word": "perdre",
+  "base_translation": "to lose (past: perdu)",
+  "meanings": [
+   "to lose (past: perdu)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002012",
+  "word": "rapport",
+  "base_translation": "report",
+  "meanings": [
+   "report"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002013",
+  "word": "réunion",
+  "base_translation": "meeting",
+  "meanings": [
+   "meeting"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002014",
+  "word": "chargé",
+  "base_translation": "busy; full (a day, a schedule)",
+  "meanings": [
+   "busy",
+   "full (a day, a schedule)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002015",
+  "word": "au total",
+  "base_translation": "in total; all in all",
+  "meanings": [
+   "in total",
+   "all in all"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002016",
+  "word": "panne",
+  "base_translation": "breakdown (en panne = out of order)",
+  "meanings": [
+   "breakdown (en panne = out of order)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002017",
+  "word": "ligne",
+  "base_translation": "line (metro, bus)",
+  "meanings": [
+   "line (metro, bus)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002018",
+  "word": "quarante",
+  "base_translation": "forty",
+  "meanings": [
+   "forty"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002019",
+  "word": "mail",
+  "base_translation": "email",
+  "meanings": [
+   "email"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002020",
+  "word": "chef",
+  "base_translation": "boss; manager",
+  "meanings": [
+   "boss",
+   "manager"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002021",
+  "word": "note",
+  "base_translation": "note (prendre des notes = to take notes)",
+  "meanings": [
+   "note (prendre des notes = to take notes)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002022",
+  "word": "ordinateur",
+  "base_translation": "computer",
+  "meanings": [
+   "computer"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002023",
+  "word": "pomme",
+  "base_translation": "apple",
+  "meanings": [
+   "apple"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002024",
+  "word": "clé",
+  "base_translation": "key",
+  "meanings": [
+   "key"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002025",
+  "word": "partout",
+  "base_translation": "everywhere",
+  "meanings": [
+   "everywhere"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002026",
+  "word": "sac",
+  "base_translation": "bag",
+  "meanings": [
+   "bag"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002027",
+  "word": "chocolat chaud",
+  "base_translation": "hot chocolate",
+  "meanings": [
+   "hot chocolate"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002028",
+  "word": "ce mois-ci",
+  "base_translation": "this month",
+  "meanings": [
+   "this month"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002029",
+  "word": "vrai",
+  "base_translation": "true",
+  "meanings": [
+   "true"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002030",
+  "word": "au moins",
+  "base_translation": "at least",
+  "meanings": [
+   "at least"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002031",
+  "word": "ensemble",
+  "base_translation": "together",
+  "meanings": [
+   "together"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002032",
+  "word": "clair",
+  "base_translation": "clear",
+  "meanings": [
+   "clear"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000002033",
+  "word": "quelle",
+  "base_translation": "what (a)! (quelle journée ! = what a day!)",
+  "meanings": [
+   "what (a)! (quelle journée ! = what a day!)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003000",
+  "word": "repas",
+  "base_translation": "meal",
+  "meanings": [
+   "meal"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003001",
+  "word": "entrée",
+  "base_translation": "starter (not the main course!)",
+  "meanings": [
+   "starter (not the main course!)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003002",
+  "word": "plat principal",
+  "base_translation": "main course",
+  "meanings": [
+   "main course"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003003",
+  "word": "fromage",
+  "base_translation": "cheese",
+  "meanings": [
+   "cheese"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003004",
+  "word": "dessert",
+  "base_translation": "dessert",
+  "meanings": [
+   "dessert"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003005",
+  "word": "délicieux",
+  "base_translation": "delicious",
+  "meanings": [
+   "delicious"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003006",
+  "word": "trop",
+  "base_translation": "too much; too",
+  "meanings": [
+   "too much",
+   "too"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003007",
+  "word": "assez",
+  "base_translation": "enough; quite",
+  "meanings": [
+   "enough",
+   "quite"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003008",
+  "word": "rien",
+  "base_translation": "nothing (ne… rien)",
+  "meanings": [
+   "nothing (ne… rien)"
+  ],
+  "example": {
+   "french": "Je n’ai rien mangé.",
+   "english": "I didn’t eat anything."
+  },
+  "part_of_speech": "pronoun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003009",
+  "word": "jamais",
+  "base_translation": "never (ne… jamais)",
+  "meanings": [
+   "never (ne… jamais)"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003010",
+  "word": "goûter",
+  "base_translation": "to taste; to try (food)",
+  "meanings": [
+   "to taste",
+   "to try (food)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003011",
+  "word": "apporter",
+  "base_translation": "to bring",
+  "meanings": [
+   "to bring"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003012",
+  "word": "servir",
+  "base_translation": "to serve (past: servi)",
+  "meanings": [
+   "to serve (past: servi)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003013",
+  "word": "reprendre",
+  "base_translation": "to have more; to take again (past: repris)",
+  "meanings": [
+   "to have more",
+   "to take again (past: repris)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003014",
+  "word": "voisin",
+  "base_translation": "neighbour",
+  "meanings": [
+   "neighbour"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003015",
+  "word": "bouteille",
+  "base_translation": "bottle",
+  "meanings": [
+   "bottle"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003016",
+  "word": "jus de fruits",
+  "base_translation": "fruit juice",
+  "meanings": [
+   "fruit juice"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003017",
+  "word": "fleur",
+  "base_translation": "flower",
+  "meanings": [
+   "flower"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003018",
+  "word": "étape",
+  "base_translation": "step; stage",
+  "meanings": [
+   "step",
+   "stage"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003019",
+  "word": "apéritif",
+  "base_translation": "pre-dinner drink and snacks",
+  "meanings": [
+   "pre-dinner drink and snacks"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003020",
+  "word": "verre",
+  "base_translation": "glass",
+  "meanings": [
+   "glass"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003021",
+  "word": "vin blanc",
+  "base_translation": "white wine",
+  "meanings": [
+   "white wine"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003022",
+  "word": "olive",
+  "base_translation": "olive",
+  "meanings": [
+   "olive"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003023",
+  "word": "lentille",
+  "base_translation": "lentil",
+  "meanings": [
+   "lentil"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003024",
+  "word": "poulet",
+  "base_translation": "chicken",
+  "meanings": [
+   "chicken"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003025",
+  "word": "gratin",
+  "base_translation": "gratin (a dish baked with a golden top)",
+  "meanings": [
+   "gratin (a dish baked with a golden top)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003026",
+  "word": "gratin dauphinois",
+  "base_translation": "gratin dauphinois (sliced potatoes baked in cream)",
+  "meanings": [
+   "gratin dauphinois (sliced potatoes baked in cream)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003027",
+  "word": "pomme de terre",
+  "base_translation": "potato",
+  "meanings": [
+   "potato"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003028",
+  "word": "crème",
+  "base_translation": "cream",
+  "meanings": [
+   "cream"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003029",
+  "word": "ail",
+  "base_translation": "garlic",
+  "meanings": [
+   "garlic"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003030",
+  "word": "saint-marcellin",
+  "base_translation": "Saint-Marcellin (a small soft cheese from near Lyon)",
+  "meanings": [
+   "Saint-Marcellin (a small soft cheese from near Lyon)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003031",
+  "word": "région",
+  "base_translation": "region; area",
+  "meanings": [
+   "region",
+   "area"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003032",
+  "word": "fromage bleu",
+  "base_translation": "blue cheese",
+  "meanings": [
+   "blue cheese"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003033",
+  "word": "praline",
+  "base_translation": "praline (pink sugared almonds)",
+  "meanings": [
+   "praline (pink sugared almonds)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003034",
+  "word": "spécialité",
+  "base_translation": "speciality",
+  "meanings": [
+   "speciality"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003035",
+  "word": "morceau",
+  "base_translation": "piece; slice",
+  "meanings": [
+   "piece",
+   "slice"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003036",
+  "word": "durer",
+  "base_translation": "to last",
+  "meanings": [
+   "to last"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003037",
+  "word": "chose",
+  "base_translation": "thing",
+  "meanings": [
+   "thing"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003038",
+  "word": "assiette",
+  "base_translation": "plate",
+  "meanings": [
+   "plate"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003039",
+  "word": "volontiers",
+  "base_translation": "gladly; yes please",
+  "meanings": [
+   "gladly",
+   "yes please"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003040",
+  "word": "garder",
+  "base_translation": "to keep; to save",
+  "meanings": [
+   "to keep",
+   "to save"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003041",
+  "word": "place",
+  "base_translation": "room; space; seat",
+  "meanings": [
+   "room",
+   "space",
+   "seat"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003042",
+  "word": "yeux",
+  "base_translation": "eyes (singular: un œil)",
+  "meanings": [
+   "eyes (singular: un œil)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003043",
+  "word": "seulement",
+  "base_translation": "only",
+  "meanings": [
+   "only"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003044",
+  "word": "escargot",
+  "base_translation": "snail",
+  "meanings": [
+   "snail"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000003045",
+  "word": "mmm",
+  "base_translation": "mmm (it tastes good)",
+  "meanings": [
+   "mmm (it tastes good)"
+  ],
+  "part_of_speech": "interjection",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004000",
+  "word": "ticket de caisse",
+  "base_translation": "receipt (from a till)",
+  "meanings": [
+   "receipt (from a till)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004001",
+  "word": "échanger",
+  "base_translation": "to exchange; to swap",
+  "meanings": [
+   "to exchange",
+   "to swap"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004002",
+  "word": "échange",
+  "base_translation": "exchange",
+  "meanings": [
+   "exchange"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004003",
+  "word": "remboursement",
+  "base_translation": "refund",
+  "meanings": [
+   "refund"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004004",
+  "word": "essayer",
+  "base_translation": "to try on; to try",
+  "meanings": [
+   "to try on",
+   "to try"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004005",
+  "word": "payer",
+  "base_translation": "to pay (payer par carte = to pay by card)",
+  "meanings": [
+   "to pay (payer par carte = to pay by card)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004006",
+  "word": "en espèces",
+  "base_translation": "in cash",
+  "meanings": [
+   "in cash"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004007",
+  "word": "taille",
+  "base_translation": "size (clothes)",
+  "meanings": [
+   "size (clothes)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004008",
+  "word": "mauvais",
+  "base_translation": "wrong; bad",
+  "meanings": [
+   "wrong",
+   "bad"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004009",
+  "word": "commande",
+  "base_translation": "order",
+  "meanings": [
+   "order"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004010",
+  "word": "colis",
+  "base_translation": "parcel",
+  "meanings": [
+   "parcel"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004011",
+  "word": "service client",
+  "base_translation": "customer service",
+  "meanings": [
+   "customer service"
+  ],
+  "part_of_speech": "phrase",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004012",
+  "word": "ouvrir",
+  "base_translation": "to open (past: ouvert)",
+  "meanings": [
+   "to open (past: ouvert)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004013",
+  "word": "envoyer",
+  "base_translation": "to send (past: envoyé)",
+  "meanings": [
+   "to send (past: envoyé)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004014",
+  "word": "faire les magasins",
+  "base_translation": "to go shopping (for clothes, things)",
+  "meanings": [
+   "to go shopping (for clothes, things)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004015",
+  "word": "rue de la République",
+  "base_translation": "rue de la République (a shopping street in Lyon)",
+  "meanings": [
+   "rue de la République (a shopping street in Lyon)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004016",
+  "word": "pull",
+  "base_translation": "sweater; jumper",
+  "meanings": [
+   "sweater",
+   "jumper"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004017",
+  "word": "en promotion",
+  "base_translation": "on offer; on sale",
+  "meanings": [
+   "on offer",
+   "on sale"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004018",
+  "word": "monde",
+  "base_translation": "people (beaucoup de monde = a lot of people); world",
+  "meanings": [
+   "people (beaucoup de monde = a lot of people)",
+   "world"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004019",
+  "word": "cabine",
+  "base_translation": "fitting room",
+  "meanings": [
+   "fitting room"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004020",
+  "word": "trente",
+  "base_translation": "thirty",
+  "meanings": [
+   "thirty"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004021",
+  "word": "catastrophe",
+  "base_translation": "disaster",
+  "meanings": [
+   "disaster"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004022",
+  "word": "manche",
+  "base_translation": "sleeve",
+  "meanings": [
+   "sleeve"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004023",
+  "word": "court",
+  "base_translation": "short",
+  "meanings": [
+   "short"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004024",
+  "word": "vendeuse",
+  "base_translation": "shop assistant (woman)",
+  "meanings": [
+   "shop assistant (woman)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004025",
+  "word": "chance",
+  "base_translation": "luck (avoir de la chance = to be lucky)",
+  "meanings": [
+   "luck (avoir de la chance = to be lucky)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004026",
+  "word": "modèle",
+  "base_translation": "model; style",
+  "meanings": [
+   "model",
+   "style"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004027",
+  "word": "un avoir",
+  "base_translation": "a credit note (in a shop)",
+  "meanings": [
+   "a credit note (in a shop)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004028",
+  "word": "un bon",
+  "base_translation": "a voucher",
+  "meanings": [
+   "a voucher"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004029",
+  "word": "obligatoire",
+  "base_translation": "compulsory; required",
+  "meanings": [
+   "compulsory",
+   "required"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004030",
+  "word": "changer d’avis",
+  "base_translation": "to change your mind",
+  "meanings": [
+   "to change your mind"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004031",
+  "word": "écouteurs",
+  "base_translation": "earphones",
+  "meanings": [
+   "earphones"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004032",
+  "word": "noir",
+  "base_translation": "black",
+  "meanings": [
+   "black"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004033",
+  "word": "blanc",
+  "base_translation": "white",
+  "meanings": [
+   "white"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004034",
+  "word": "tout de suite",
+  "base_translation": "right away",
+  "meanings": [
+   "right away"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004035",
+  "word": "conseiller",
+  "base_translation": "adviser; customer service agent",
+  "meanings": [
+   "adviser",
+   "customer service agent"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004036",
+  "word": "aimable",
+  "base_translation": "kind; friendly",
+  "meanings": [
+   "kind",
+   "friendly"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004037",
+  "word": "réclamation",
+  "base_translation": "complaint (to a company)",
+  "meanings": [
+   "complaint (to a company)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004038",
+  "word": "gagner",
+  "base_translation": "to win; to earn",
+  "meanings": [
+   "to win",
+   "to earn"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004039",
+  "word": "quatre-vingt-sept",
+  "base_translation": "eighty-seven",
+  "meanings": [
+   "eighty-seven"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004040",
+  "word": "trente-deux",
+  "base_translation": "thirty-two",
+  "meanings": [
+   "thirty-two"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004041",
+  "word": "quinze",
+  "base_translation": "fifteen",
+  "meanings": [
+   "fifteen"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004042",
+  "word": "utiliser",
+  "base_translation": "to use",
+  "meanings": [
+   "to use"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004043",
+  "word": "étiquette",
+  "base_translation": "label",
+  "meanings": [
+   "label"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004044",
+  "word": "retour",
+  "base_translation": "return",
+  "meanings": [
+   "return"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000004045",
+  "word": "gratuit",
+  "base_translation": "free (no cost)",
+  "meanings": [
+   "free (no cost)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005000",
+  "word": "entretien",
+  "base_translation": "job interview; interview",
+  "meanings": [
+   "job interview",
+   "interview"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005001",
+  "word": "stage",
+  "base_translation": "internship; work placement",
+  "meanings": [
+   "internship",
+   "work placement"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005002",
+  "word": "stagiaire",
+  "base_translation": "intern; trainee",
+  "meanings": [
+   "intern",
+   "trainee"
+  ],
+  "part_of_speech": "noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005003",
+  "word": "candidat",
+  "base_translation": "candidate; applicant",
+  "meanings": [
+   "candidate",
+   "applicant"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005004",
+  "word": "étudier",
+  "base_translation": "to study",
+  "meanings": [
+   "to study"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005005",
+  "word": "études",
+  "base_translation": "studies (at university)",
+  "meanings": [
+   "studies (at university)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005006",
+  "word": "choisir",
+  "base_translation": "to choose (past: choisi)",
+  "meanings": [
+   "to choose (past: choisi)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005007",
+  "word": "poser une question",
+  "base_translation": "to ask a question",
+  "meanings": [
+   "to ask a question"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005008",
+  "word": "à l’étranger",
+  "base_translation": "abroad",
+  "meanings": [
+   "abroad"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005009",
+  "word": "quand",
+  "base_translation": "when",
+  "meanings": [
+   "when"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005010",
+  "word": "pourquoi",
+  "base_translation": "why",
+  "meanings": [
+   "why"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005011",
+  "word": "combien de temps",
+  "base_translation": "how long",
+  "meanings": [
+   "how long"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005012",
+  "word": "pendant",
+  "base_translation": "for (a length of time, finished); during",
+  "meanings": [
+   "for (a length of time, finished)",
+   "during"
+  ],
+  "example": {
+   "french": "J’ai travaillé pendant trois ans.",
+   "english": "I worked for three years."
+  },
+  "part_of_speech": "preposition",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005013",
+  "word": "équipe",
+  "base_translation": "team",
+  "meanings": [
+   "team"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005014",
+  "word": "participer",
+  "base_translation": "to take part",
+  "meanings": [
+   "to take part"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005015",
+  "word": "préparer",
+  "base_translation": "to prepare",
+  "meanings": [
+   "to prepare"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005016",
+  "word": "stressé",
+  "base_translation": "stressed",
+  "meanings": [
+   "stressed"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005017",
+  "word": "il faut",
+  "base_translation": "you have to; it is necessary",
+  "meanings": [
+   "you have to",
+   "it is necessary"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005018",
+  "word": "Hugo",
+  "base_translation": "Hugo (the candidate)",
+  "meanings": [
+   "Hugo (the candidate)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005019",
+  "word": "vingt-trois",
+  "base_translation": "twenty-three",
+  "meanings": [
+   "twenty-three"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005020",
+  "word": "informatique",
+  "base_translation": "IT; computing",
+  "meanings": [
+   "IT",
+   "computing"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005021",
+  "word": "Grenoble",
+  "base_translation": "Grenoble (a city in the Alps)",
+  "meanings": [
+   "Grenoble (a city in the Alps)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005022",
+  "word": "six mois",
+  "base_translation": "six months",
+  "meanings": [
+   "six months"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005023",
+  "word": "l’année dernière",
+  "base_translation": "last year",
+  "meanings": [
+   "last year"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005024",
+  "word": "développer",
+  "base_translation": "to develop; to build (software)",
+  "meanings": [
+   "to develop",
+   "to build (software)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005025",
+  "word": "application",
+  "base_translation": "app; application",
+  "meanings": [
+   "app",
+   "application"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005026",
+  "word": "mobile",
+  "base_translation": "mobile",
+  "meanings": [
+   "mobile"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005027",
+  "word": "aider",
+  "base_translation": "to help",
+  "meanings": [
+   "to help"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005028",
+  "word": "nos",
+  "base_translation": "our (plural)",
+  "meanings": [
+   "our (plural)"
+  ],
+  "part_of_speech": "determiner",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005029",
+  "word": "notre",
+  "base_translation": "our",
+  "meanings": [
+   "our"
+  ],
+  "part_of_speech": "determiner",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005030",
+  "word": "projet",
+  "base_translation": "project",
+  "meanings": [
+   "project"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005031",
+  "word": "inversion",
+  "base_translation": "inversion (verb before subject)",
+  "meanings": [
+   "inversion (verb before subject)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005032",
+  "word": "formel",
+  "base_translation": "formal",
+  "meanings": [
+   "formal"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005033",
+  "word": "penser",
+  "base_translation": "to think (penser de = to think of)",
+  "meanings": [
+   "to think (penser de = to think of)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005034",
+  "word": "motivé",
+  "base_translation": "motivated",
+  "meanings": [
+   "motivated"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005035",
+  "word": "toutes",
+  "base_translation": "all (feminine plural)",
+  "meanings": [
+   "all (feminine plural)"
+  ],
+  "part_of_speech": "determiner",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005036",
+  "word": "décision",
+  "base_translation": "decision",
+  "meanings": [
+   "decision"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005037",
+  "word": "en visio",
+  "base_translation": "by video call",
+  "meanings": [
+   "by video call"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005038",
+  "word": "São Paulo",
+  "base_translation": "São Paulo (Lucas’s home city)",
+  "meanings": [
+   "São Paulo (Lucas’s home city)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005039",
+  "word": "anglais",
+  "base_translation": "English (language)",
+  "meanings": [
+   "English (language)"
+  ],
+  "part_of_speech": "noun",
+  "gender": "masculine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005040",
+  "word": "semaine",
+  "base_translation": "week",
+  "meanings": [
+   "week"
+  ],
+  "part_of_speech": "noun",
+  "gender": "feminine",
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005041",
+  "word": "pauvre",
+  "base_translation": "poor (pauvre Hugo = poor Hugo)",
+  "meanings": [
+   "poor (pauvre Hugo = poor Hugo)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005042",
+  "word": "décider",
+  "base_translation": "to decide",
+  "meanings": [
+   "to decide"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005043",
+  "word": "vite",
+  "base_translation": "quickly; fast",
+  "meanings": [
+   "quickly",
+   "fast"
+  ],
+  "part_of_speech": "adverb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0007-000000005044",
+  "word": "passer un entretien",
+  "base_translation": "to have a job interview",
+  "meanings": [
+   "to have a job interview"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
   "is_slang": false,
   "idiom_explanation": null
  }

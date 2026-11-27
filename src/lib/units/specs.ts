@@ -26,6 +26,11 @@ import { M6U2 } from '@/lib/units/m06-u2'
 import { M6U3 } from '@/lib/units/m06-u3'
 import { M6U4 } from '@/lib/units/m06-u4'
 import { M6U5 } from '@/lib/units/m06-u5'
+import { M7U1 } from '@/lib/units/m07-u1'
+import { M7U2 } from '@/lib/units/m07-u2'
+import { M7U3 } from '@/lib/units/m07-u3'
+import { M7U4 } from '@/lib/units/m07-u4'
+import { M7U5 } from '@/lib/units/m07-u5'
 
 /** Hand-written unit lessons, in course order. Add each new unit here. */
 export const UNIT_SPECS: UnitSpec[] = [M1U5, M2U1, M2U2, M2U3, M2U4, M2U5,
@@ -33,6 +38,7 @@ export const UNIT_SPECS: UnitSpec[] = [M1U5, M2U1, M2U2, M2U3, M2U4, M2U5,
   M4U1, M4U2, M4U3, M4U4, M4U5,
   M5U1, M5U2, M5U3, M5U4, M5U5,
   M6U1, M6U2, M6U3, M6U4, M6U5,
+  M7U1, M7U2, M7U3, M7U4, M7U5,
 ]
 
 
