@@ -92,6 +92,26 @@ export function speakFrench(text: string, onState?: (state: 'speaking' | 'idle' 
   }
 }
 
+/** Read several lines one after the other (the whole conversation). */
+export function speakFrenchLines(lines: string[]) {
+  unlockIosAudio()
+  const synth = window.speechSynthesis
+  synth.cancel()
+  window.setTimeout(() => {
+    const voice = frenchVoice(synth)
+    for (const line of lines) {
+      const clean = line.replace(/\s*\([^)]*\)/g, '').trim()
+      if (!clean) continue
+      const utterance = new SpeechSynthesisUtterance(clean)
+      utterance.lang = 'fr-FR'
+      utterance.rate = 0.9
+      if (voice) utterance.voice = voice
+      current = utterance
+      synth.speak(utterance)
+    }
+  }, 120)
+}
+
 export function SpeakButton({ text, label = 'Listen' }: { text: string; label?: string }) {
   const supported = useSyncExternalStore(subscribe, supportsSpeech, () => false)
   const [state, setState] = useState<'speaking' | 'idle' | 'silent'>('idle')

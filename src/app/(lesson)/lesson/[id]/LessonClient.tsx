@@ -2,15 +2,15 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, ChevronRight, Eye, MessagesSquare, X } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import { BookOpen, ChevronRight, MessagesSquare, Volume2, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
+import { conjugationPhrase } from '@/lib/tenses/format'
 import type { ExerciseAnswer, GrammarRule, LessonContent, VerbConjugation, VocabularyWord, WordToken } from '@/lib/course'
 import { ExerciseCard } from '@/components/lesson/ExerciseCard'
 import { buildRemediationExercises } from '@/lib/exercises/remediation'
 import { isExerciseAnswered, isExerciseCorrect } from '@/lib/exercises/grading'
 import { RichText } from '@/components/RichText'
-import { SpeakButton } from '@/components/SpeakButton'
+import { SpeakButton, speakFrenchLines } from '@/components/SpeakButton'
 import { LifeDocuments } from '@/components/visual/LifeDocuments'
 import { getLessonDocuments } from '@/lib/visual/module1-documents'
 import { joinFrenchTokens, isPunctuationToken, tokenizeFrench } from '@/lib/clickable-text'
@@ -20,6 +20,8 @@ import { addLocalDailyWords, markLocalChapterCompleted, setLessonInProgress, sho
 import { bumpLocalMistakeCount, enqueueLocalVocabulary } from '@/lib/local-vocab-vault'
 import { BUNDLED_VOCABULARY } from '@/lib/bundled-vocabulary'
 import { PATHWAY_BY_CHAPTER_ID } from '@/lib/pathway/catalog'
+import { UNIT_LESSONS } from '@/lib/pathway/units'
+import { HAND_WRITTEN_UNIT_IDS, REWRITTEN_MODULE_ORDERS } from '@/lib/units/index.generated'
 import { lemmaIdsFromLesson } from '@/lib/review/lemmas-from-lesson'
 import { isReviewablePartOfSpeech } from '@/lib/exercises/validate'
 import type { LessonExercise } from '@/lib/exercises/types'
@@ -84,7 +86,7 @@ export default function LessonClient({
   rules: GrammarRule[]
 }) {
   const [stage, setStage] = useState<Stage>('brief')
-  const [xRayEnabled, setXRayEnabled] = useState(false)
+  const xRayEnabled = false
   const [activeWordId, setActiveWordId] = useState<string | null>(null)
   const popupRef = useRef<HTMLDivElement | null>(null)
   const dictAnchorRef = useRef<HTMLButtonElement | null>(null)
@@ -95,9 +97,14 @@ export default function LessonClient({
   const exerciseSectionRef = useRef<HTMLElement>(null)
   const [remediationCategories] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
+  const nextLessonCandidate = UNIT_LESSONS[UNIT_LESSONS.findIndex((unit) => unit.id === chapterId) + 1]
+  const nextLessonId =
+    nextLessonCandidate && (HAND_WRITTEN_UNIT_IDS.includes(nextLessonCandidate.id) || REWRITTEN_MODULE_ORDERS.has(nextLessonCandidate.moduleOrder))
+      ? nextLessonCandidate.id
+      : undefined
+  const [summary, setSummary] = useState<{ correct: number; total: number; words: number } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [gate, setGate] = useState<'loading' | 'ready'>('loading')
-  const router = useRouter()
   const hasConversation = Boolean(content.conversation?.lines.length)
   const stageSteps = STAGES.filter((item) => item !== 'conversation' || hasConversation)
   const stageIndex = Math.max(0, stageSteps.indexOf(stage))
@@ -245,11 +252,22 @@ export default function LessonClient({
     const existingIds = new Set(baseExercises.map((exercise) => exercise.id))
     return remediation.filter((exercise) => !existingIds.has(exercise.id))
   }, [baseExercises, remediationCategories, isProve])
-  const exercises = useMemo(() => [...baseExercises, ...remediationExercises], [baseExercises, remediationExercises])
+  // At the end, wrong answers come back once (a second try) before the lesson can finish.
+  const [replayRound, setReplayRound] = useState<LessonExercise[]>([])
+  const exercises = useMemo(() => [...baseExercises, ...remediationExercises, ...replayRound], [baseExercises, remediationExercises, replayRound])
   const currentExercise = exercises[exerciseIndex]
   const currentExerciseAnswered = currentExercise
     ? isExerciseAnswered(currentExercise, answers[currentExercise.id])
     : false
+  const inReplay = replayRound.length > 0 && exerciseIndex >= exercises.length - replayRound.length
+  const replayable = replayRound.length
+    ? []
+    : [...baseExercises, ...remediationExercises].filter((exercise) => isExerciseAnswered(exercise, answers[exercise.id]) && !isExerciseCorrect(exercise, answers[exercise.id]))
+  const startReplay = () => {
+    setReplayRound(replayable.map((exercise) => ({ ...exercise, id: `${exercise.id}~again` })))
+    setExerciseIndex(exercises.length)
+  }
+  const answeredExerciseCount = exercises.filter((exercise) => isExerciseAnswered(exercise, answers[exercise.id])).length
   const correctCount = exercises.filter((exercise) => isExerciseCorrect(exercise, answers[exercise.id])).length
   const isLastExercise = exerciseIndex >= exercises.length - 1
   const firstUnanswered = Math.max(0, exercises.findIndex((exercise) => !isExerciseAnswered(exercise, answers[exercise.id])))
@@ -257,7 +275,8 @@ export default function LessonClient({
   const answeredAll =
     scoringExercises.length > 0 &&
     scoringExercises.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id])) &&
-    remediationExercises.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id]))
+    remediationExercises.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id])) &&
+    replayRound.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id]))
   const liveScore = useMemo(() => calculateLessonScore(answers, scoringExercises), [answers, scoringExercises])
   const provePassed = !isProve || (answeredAll && didPassProve(liveScore))
   const progress =
@@ -346,10 +365,10 @@ export default function LessonClient({
         const showConjugate = word && word.part_of_speech !== 'unknown' ? isConjugableVerb(word) : false
         const known = Boolean(token.lemmaId && vocabularyById.get(token.lemmaId))
         const clickableClass = showConjugate
-          ? 'cursor-pointer rounded -mx-0.5 px-0.5 text-left hover:bg-syntax-verb/10'
+          ? 'inline cursor-pointer rounded -mx-0.5 px-0.5 text-left hover:bg-primary-fixed/50'
           : known
-            ? 'cursor-pointer rounded -mx-0.5 px-0.5 text-left hover:bg-surface-container-high'
-            : 'cursor-pointer rounded -mx-0.5 px-0.5 text-left underline decoration-dotted decoration-on-surface-variant/40 hover:bg-surface-container-high'
+            ? 'inline cursor-pointer rounded -mx-0.5 px-0.5 text-left hover:bg-primary-fixed/50'
+            : 'inline cursor-pointer rounded -mx-0.5 px-0.5 text-left underline decoration-dotted decoration-on-surface-variant/40 hover:bg-surface-container-high'
         return (
           <span key={token.id} className="relative inline">
             {spaceBefore === 'thin' ? '\u202F' : spaceBefore ? ' ' : null}
@@ -364,7 +383,7 @@ export default function LessonClient({
                   setActiveWordId(active ? null : token.id)
                 }}
                 onContextMenu={(event) => event.preventDefault()}
-                className={`transition-colors select-none [-webkit-user-select:none] ${clickableClass} ${syntaxClass(token)} ${active ? 'bg-surface-container-high' : ''}`}
+                className={`transition-colors select-none [-webkit-user-select:none] ${clickableClass} ${syntaxClass(token)} ${active ? 'bg-primary-fixed' : ''}`}
               >
                 {token.text}
               </button>
@@ -428,6 +447,7 @@ export default function LessonClient({
                     onClick={() => {
                       setConjugationTense('Présent')
                       setConjugationWord(word)
+                      setActiveWordId(null)
                     }}
                     className="tactile-button mt-4 min-h-12 w-full bg-primary text-body-ui text-on-primary"
                   >
@@ -495,7 +515,8 @@ export default function LessonClient({
       } catch {
         // ignore
       }
-      router.push('/')
+      setSummary({ correct: scoringExercises.filter((exercise) => isExerciseCorrect(exercise, answers[exercise.id])).length, total: scoringExercises.length, words: lemmaIdsFromLesson(content).length })
+      window.scrollTo({ top: 0 })
     } catch (caughtError) {
       setError(caughtError instanceof Error ? caughtError.message : 'We could not save this lesson. Please try again.')
     } finally {
@@ -507,6 +528,38 @@ export default function LessonClient({
     return (
       <main className="mx-auto flex min-h-screen max-w-[680px] items-center justify-center p-6">
         <p className="text-on-surface-variant">Loading lesson…</p>
+      </main>
+    )
+  }
+
+  if (summary) {
+    const percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 100
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-[680px] flex-col justify-center gap-6 px-5 pb-[calc(24px+env(safe-area-inset-bottom,0px))] pt-[calc(24px+env(safe-area-inset-top,0px))]">
+        <div className="text-center">
+          <p className="text-5xl" aria-hidden="true">{percent >= 80 ? '🎉' : percent >= 50 ? '👍' : '💪'}</p>
+          <h1 className="mt-4 text-headline-lg">Lesson done</h1>
+          <p className="mt-1 text-body-ui text-on-surface-variant">{title}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-[20px] bg-surface-container-low p-5 text-center">
+            <p className="text-3xl font-bold">{summary.correct}/{summary.total}</p>
+            <p className="text-sm text-on-surface-variant">right on the first try</p>
+          </div>
+          <div className="rounded-[20px] bg-surface-container-low p-5 text-center">
+            <p className="text-3xl font-bold">{summary.words}</p>
+            <p className="text-sm text-on-surface-variant">words added to Review</p>
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
+          {nextLessonId && (
+            <Link href={`/lesson/${nextLessonId}/`} className="tactile-button flex min-h-14 items-center justify-center gap-2 bg-primary text-body-ui text-on-primary">
+              Next lesson <ChevronRight className="size-5" />
+            </Link>
+          )}
+          <Link href="/review/" className="tactile-button flex min-h-14 items-center justify-center bg-surface-container-low text-body-ui text-on-surface">Review my words</Link>
+          <Link href="/" className="flex min-h-11 items-center justify-center text-sm font-semibold text-primary">Back to Home</Link>
+        </div>
       </main>
     )
   }
@@ -557,9 +610,11 @@ export default function LessonClient({
                 </div>
               </div>
             )}
-            <button type="button" onClick={() => goToStage('reading')} className="tactile-button mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary">
-              Start reading <ChevronRight className="size-5" />
-            </button>
+            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
+              <button type="button" onClick={() => goToStage('reading')} className="tactile-button flex min-h-14 flex-1 items-center justify-center gap-2 bg-primary text-body-ui text-on-primary">
+                Start reading <ChevronRight className="size-5" />
+              </button>
+            </div>
           </section>
         )}
 
@@ -570,14 +625,8 @@ export default function LessonClient({
               renderFrench={(text, prefix) => renderTokens(tokenizeFrench(text, prefix, dictVocabulary))}
             />
             <div className="relative rounded-xl bg-reading-bg p-6">
-              <div className="absolute right-4 top-4 flex items-center gap-2">
-                <Eye className="size-4 text-on-surface-variant" />
-                <span className="text-label-caps text-on-surface-variant">X-Ray</span>
-                <button type="button" aria-pressed={xRayEnabled} aria-label="Toggle X-Ray syntax annotations" onClick={() => setXRayEnabled((value) => !value)} className={`relative h-6 w-11 rounded-full p-1 before:absolute before:-inset-3 before:content-[''] ${xRayEnabled ? 'bg-primary' : 'bg-surface-dim'}`}>
-                  <span className={`block size-4 rounded-full bg-white transition-transform ${xRayEnabled ? 'translate-x-5' : ''}`} />
-                </button>
-              </div>
-              <p className="mb-4 pr-28 text-sm text-on-surface-variant">Tap a word to see its meaning.</p>
+
+              <p className="mb-4 text-sm text-on-surface-variant">Tap any word to see its meaning.</p>
               <div className="mt-2 space-y-6">
                 {(() => {
                   const blocks: ReactNode[] = []
@@ -634,7 +683,7 @@ export default function LessonClient({
                 </div>
               )}
             </div>
-            <div className="mt-6 flex gap-3">
+            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
               <button type="button" onClick={() => goToStage('brief')} className="tactile-button flex-1 rounded-xl bg-surface-container-low py-4 font-bold text-on-surface">
                 Back
               </button>
@@ -655,17 +704,29 @@ export default function LessonClient({
               <div className="flex items-center gap-2 text-primary"><MessagesSquare className="size-5" /><p className="text-label-caps">Conversation</p></div>
               <h2 className="mt-3 text-headline-md">{content.conversation.title}</h2>
               <p className="mt-2 text-sm text-on-surface-variant">{content.conversation.setting}</p>
+              <button
+                type="button"
+                onClick={() => speakFrenchLines(conversationLines.map((line) => line.text))}
+                className="tactile-button mt-4 flex min-h-11 items-center gap-2 bg-white px-4 text-sm text-primary"
+              >
+                <Volume2 className="size-4" /> Listen to the whole conversation
+              </button>
             </div>
             <div className="space-y-3">
               {conversationLines.map((line, index) => (
-                <article key={`${line.speaker}-${index}`} className={`rounded-xl p-4 ${index % 2 === 0 ? 'mr-8 bg-surface-container-low' : 'ml-8 bg-primary-fixed/60'}`}>
-                  <p className="text-label-caps text-primary">{line.speaker}</p>
-                  <div className="mt-2">{renderTokens(line.tokens)}</div>
+                <article key={`${line.speaker}-${index}`} className={`rounded-xl p-4 pr-2 ${index % 2 === 0 ? 'mr-8 bg-surface-container-low' : 'ml-8 bg-primary-fixed/60'}`}>
+                  <div className="flex items-start gap-1">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-label-caps text-primary">{line.speaker}</p>
+                      <div className="mt-2">{renderTokens(line.tokens)}</div>
+                    </div>
+                    <SpeakButton text={line.text} label="Listen" />
+                  </div>
                 </article>
               ))}
             </div>
             
-            <div className="flex gap-3">
+            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
               <button type="button" onClick={() => goToStage('reading')} className="tactile-button flex-1 rounded-xl bg-surface-container-low py-4 font-bold text-on-surface">
                 Back
               </button>
@@ -682,15 +743,15 @@ export default function LessonClient({
 
         {stage === 'exercise' && (
           <section ref={exerciseSectionRef} className="mt-8 space-y-5">
-            <p className="text-sm text-on-surface-variant">
-              {isProve
-                ? `Score ${PROVE_PASS_SCORE}% to pass. No hints.`
-                : 'Wrong answers go to Review.'}
-            </p>
             {exercises.length > 0 && (
-              <div className="flex items-center justify-between text-sm text-on-surface-variant">
-                <span>Question <span className="font-semibold text-on-surface">{exerciseIndex + 1}</span> of {exercises.length}</span>
-                <span>{correctCount} correct</span>
+              <div>
+                <div className="flex items-center justify-between text-sm text-on-surface-variant">
+                  <span>{inReplay ? 'Fix your mistakes' : <>Question <span className="font-semibold text-on-surface">{exerciseIndex + 1}</span> of {exercises.length}</>}</span>
+                  <span>{correctCount} correct</span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-container-high" aria-hidden="true">
+                  <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round((answeredExerciseCount / exercises.length) * 100)}%` }} />
+                </div>
               </div>
             )}
             {isProve && answeredAll && (
@@ -734,15 +795,25 @@ export default function LessonClient({
               />
             )}
             {error && <p role="alert" className="rounded-lg bg-error-container p-3 text-sm text-on-error-container">{error}</p>}
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => (exerciseIndex > 0 ? setExerciseIndex(exerciseIndex - 1) : goToStage(hasConversation ? 'conversation' : 'reading'))}
-                className="tactile-button min-h-14 flex-1 bg-surface-container-low text-body-ui text-on-surface"
-              >
-                Back
-              </button>
-              {isLastExercise && answeredAll ? (
+            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
+              {exerciseIndex > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setExerciseIndex(exerciseIndex - 1)}
+                  className="tactile-button min-h-14 flex-1 bg-surface-container-low text-body-ui text-on-surface"
+                >
+                  Back
+                </button>
+              )}
+              {isLastExercise && answeredAll && replayable.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={startReplay}
+                  className="tactile-button min-h-14 flex-[2] bg-primary text-body-ui text-on-primary"
+                >
+                  Try your {replayable.length} mistake{replayable.length > 1 ? 's' : ''} again
+                </button>
+              ) : isLastExercise && answeredAll ? (
                 <button
                   type="button"
                   disabled={loading || (isProve && !provePassed)}
@@ -778,7 +849,7 @@ export default function LessonClient({
           role="dialog"
           aria-modal="true"
           aria-label={`${conjugationWord.word} conjugations`}
-          className="fixed inset-0 z-50 flex items-end bg-black/30 p-4 sm:items-center sm:justify-center"
+          className="fixed inset-0 z-[60] flex items-end bg-black/30 p-4 sm:items-center sm:justify-center"
           onClick={() => setConjugationWord(null)}
         >
           <section
@@ -809,14 +880,13 @@ export default function LessonClient({
               {conjugationsForWord(conjugationWord, conjugations)
                 .filter((conjugation) => conjugation.tense === conjugationTense)
                 .map((conjugation) => (
-                  <div key={conjugation.id} className="flex justify-between gap-3 py-2 text-body-ui">
-                    <span className="text-on-surface-variant">{conjugation.pronoun}</span>
-                    <strong className="text-right">{conjugation.form}</strong>
+                  <div key={conjugation.id} className="py-2.5 text-body-ui">
+                    <strong className="font-semibold">{conjugationPhrase(conjugation)}</strong>
                   </div>
                 ))}
             </div>
             {conjugationTense === 'Passé composé' && (
-              <p className="mt-3 text-xs text-on-surface-variant">Participe passé shown in masculine singular; with *être*, agree with the subject in gender/number.</p>
+              <p className="mt-3 text-xs text-on-surface-variant">(e) and (s): add -e for a woman and -s for several people, only with être.</p>
             )}
           </section>
         </div>

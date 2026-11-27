@@ -155,7 +155,7 @@ export const M4U4: UnitSpec = {
     setting: 'Ana buys cheese and eggs. The cheese seller uses vous.',
     lines: [
       ['Fromagère', 'Bonjour, madame ! Qu’est-ce que je vous sers ?'],
-      ['Ana', 'Bonjour ! Je voudrais du fromage, mais je ne connais pas bien.'],
+      ['Ana', 'Bonjour ! Je voudrais du fromage, mais je ne les connais pas bien.'],
       ['Fromagère', 'Goûtez ce saint-marcellin. C’est un fromage d’ici.'],
       ['Ana', 'Mmm, c’est délicieux ! J’en prends deux, s’il vous plaît.'],
       ['Fromagère', 'Voilà. Et avec ceci ?'],
@@ -184,7 +184,7 @@ export const M4U4: UnitSpec = {
     e.cloze('Je n’ai pas ___ fromage.', ['de'], 'After a negative: *de*.', 'quantity'),
     e.mcq('Which is right?', 'J’aime le fromage, alors j’achète du fromage.', ['J’aime du fromage, alors j’achète le fromage.', 'J’aime fromage, alors j’achète fromage.'], 'Likes: *le*. Buying some: *du*.', 'partitive'),
     e.mcq('The seller says « Et avec ceci ? ». What does it mean?', 'Anything else?', ['With this one?', 'Is that expensive?'], '*avec ceci ?* = anything else?'),
-    e.read('« Je voudrais un kilo de tomates et une livre d’oignons. » How many onions?', 'Half a kilo', ['One onion', 'A book of onions'], '*une livre* = half a kilo.'),
+    e.read('« Je voudrais un kilo de tomates et une livre d’oignons. » How much onion?', 'Half a kilo', ['One onion', 'Five kilos'], '*une livre* = half a kilo.'),
     e.read('« Ça fait six euros cinquante. » How much?', '€6.50', ['€650', '€6.15'], '*six euros cinquante* = 6.50.'),
     e.read('« Il est pour combien de personnes ? » What is the butcher asking?', 'How many people it is for', ['How much it costs', 'What time dinner is'], '*pour combien de personnes* = for how many people.'),
     e.tf('« Ils sont bien mûrs, à manger ce soir » means they are ripe, to eat tonight.', true, '*mûr* = ripe.'),

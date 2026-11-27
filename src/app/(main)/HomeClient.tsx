@@ -140,7 +140,8 @@ export default function HomeClient({
   const authoredTotal = trackUnits.length
   const authoredDone = completedPlayable
   const dailyPct = Math.min(100, Math.round((wordsRead / DAILY_GOAL) * 100))
-  const nextUnit = trackUnits.find((unit) => !completedIds.has(unit.id)) ?? null
+  // Only hand-written lessons can be opened; modules still being rewritten are shown as "Coming soon".
+  const nextUnit = trackUnits.find((unit) => !completedIds.has(unit.id) && isRewritten(unit.moduleOrder, [unit])) ?? null
   const nextId = nextUnit?.id ?? null
   const nextModuleId = nextUnit?.moduleId
   const ringLength = 2 * Math.PI * 26
@@ -214,11 +215,22 @@ export default function HomeClient({
             const pct = units.length ? Math.round((done / units.length) * 100) : 0
             const open = module.id === nextModuleId
             const draft = !isRewritten(module.order_index, units)
+            if (draft) {
+              return (
+                <div key={module.id} className="flex min-h-16 items-center gap-3 rounded-[20px] bg-surface-container-low/60 px-4 py-3 opacity-70">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-on-surface-variant">Module {module.order_index} · {module.cefr_level}</p>
+                    <h2 className="truncate text-body-ui font-bold text-on-surface-variant">{module.title}</h2>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">Coming soon</span>
+                </div>
+              )
+            }
             return (
               <details key={module.id} open={open} className="group rounded-[20px] bg-surface-container-low">
                 <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-on-surface-variant">Module {module.order_index} · {module.cefr_level}{draft ? ' · Draft, being rewritten' : ''}</p>
+                    <p className="text-xs text-on-surface-variant">Module {module.order_index} · {module.cefr_level}</p>
                     <h2 className="truncate text-body-ui font-bold">{module.title}</h2>
                     <div className="mt-2 h-1 rounded-full bg-surface-container-highest">
                       <div className="h-1 rounded-full bg-primary" style={{ width: `${pct}%` }} />

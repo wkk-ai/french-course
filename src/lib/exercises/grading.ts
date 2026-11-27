@@ -11,16 +11,23 @@ import type {
   TrueFalseExercise,
 } from '@/lib/exercises/types'
 
-/** Strip accents, case, and light punctuation for fuzzy French matching. */
+/**
+ * Strip accents, case and punctuation for fuzzy French matching.
+ * iPhone keyboards type the curly apostrophe (’) and French puts a space before ? ! : ;
+ * so both must not change the result. œ = oe, hyphens = spaces.
+ */
 export function normalizeFrenchInput(value: string): string {
   return value
-    .trim()
     .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[''`]/g, "'")
-    .replace(/[.,!?;:…]+$/g, '')
-    .replace(/\s+/g, ' ')
+    .replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'")
+    .replace(/\s*'\s*/g, "'")
+    .replace(/[.,!?;:\u2026«»"“”()\u2013\u2014-]+/g, ' ')
+    .replace(/[\s\u00A0\u202F]+/g, ' ')
+    .trim()
 }
 
 const UNITS = ['zero', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize']
@@ -48,10 +55,26 @@ export function frenchNumberValue(text: string): number | null {
   return parts.length ? total : null
 }
 
+/** English answers: "6 p.m." = "6pm", "it's" = "it is", "neighbor" = "neighbour". */
+function looseEnglish(text: string): string {
+  return text
+    .replace(/\b([ap]) m\b/g, '$1m')
+    .replace(/(\d) ([ap]m)\b/g, '$1$2')
+    .replace(/\bsix ([ap]m)\b/g, '6$1')
+    .replace(/\b(it|that|what|there|he|she)'s\b/g, '$1 is')
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/\b(you|we|they)'re\b/g, '$1 are')
+    .replace(/\b(do|does|is|are|can)n't\b/g, '$1 not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/our\b/g, 'or')
+    .replace(/^the /, '')
+}
+
 function textMatches(answers: string[], input: string): boolean {
   const normalized = normalizeFrenchInput(input)
   if (!normalized) return false
   if (answers.some((answer) => normalizeFrenchInput(answer) === normalized)) return true
+  if (answers.some((answer) => looseEnglish(normalizeFrenchInput(answer)) === looseEnglish(normalized))) return true
   // Numbers: accept digits for a number written in words (52 = cinquante-deux), and the reverse.
   const typed = frenchNumberValue(normalized)
   return typed !== null && answers.some((answer) => frenchNumberValue(answer) === typed)

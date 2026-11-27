@@ -133,7 +133,7 @@ export const M4U5: UnitSpec = {
     '*Il est chaud* is wrong for the weather: *Il fait chaud*.',
     '*Je suis froid* is wrong for “I’m cold”: *J’ai froid*.',
     '*en printemps* is wrong: *au printemps* (the other three take *en*).',
-    '*Il fait du soleil* is wrong: *Il y a du soleil* (or *il fait soleil*, heard but less common).',
+    '*Il fait du soleil* is heard in casual speech; the standard way is *Il y a du soleil*.',
     '*le temps* = the weather here, but also time: *Je n’ai pas le temps* = I don’t have time.',
   ],
   reading: [

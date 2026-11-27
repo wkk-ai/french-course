@@ -443,7 +443,7 @@ export const TENSE_GOALS: TenseGoal[] = [
     steps: [
       { title: 'Likely: si + présent, then futur / présent / impératif', body: 'The “if” part is in the present. The result can be future, present or a command.', example: { fr: 'Si tu viens, on mangera ensemble.', en: "If you come, we'll eat together." } },
       { title: 'Unlikely or imaginary: si + imparfait, then conditionnel', body: 'The “if” part is in the imparfait. The result is in the conditionnel.', example: { fr: 'Si j’avais le temps, je voyagerais.', en: 'If I had time, I would travel.' } },
-      { title: 'Never put the future or conditionnel right after si', body: 'Si j’aurais is wrong. Always si + present or imparfait.' },
+      { title: 'Never put the future or conditionnel right after si (= if)', body: 'Si j’aurais is wrong. Always si + present or imparfait. (When si means “whether”, the future is fine: Je ne sais pas s’il viendra.)' },
     ],
     life: [
       { fr: "S'il pleut, on reste à la maison.", en: "If it rains, we stay home." },
@@ -457,7 +457,7 @@ export const TENSE_GOALS: TenseGoal[] = [
       { fr: 'Si nous avions plus de budget, nous embaucherions deux personnes.', en: 'If we had more budget, we would hire two people.' },
     ],
     traps: [
-      'Never put the future or conditionnel right after si.',
+      'Never put the future or conditionnel right after si when it means “if”.',
       'si + il = s’il, si + ils = s’ils. si + elle stays si elle.',
       'For the past (“if I had known…”) see “Say what would have happened”.',
       'Si tu veux is a friendly everyday offer.',
@@ -487,7 +487,7 @@ export const TENSE_GOALS: TenseGoal[] = [
     ],
     steps: [
       { title: 'Use que + subject + subjonctif', body: 'The trigger (il faut, je veux, je suis content) is followed by que.' },
-      { title: 'Make the form from ils', body: 'Take ils from the present, drop -ent, add -e, -es, -e, -ions, -iez, -ent. ils parlent → que je parle · ils finissent → que je finisse.' },
+      { title: 'Make the form from ils and nous', body: 'je, tu, il, ils: take ils from the present, drop -ent, add -e, -es, -e, -ent (ils prennent → que je prenne). nous and vous: they look like the imparfait (que nous prenions, que vous preniez).' },
       { title: 'Learn the irregulars', body: 'être sois · avoir aie · aller aille · faire fasse · pouvoir puisse · vouloir veuille · savoir sache.' },
       { title: 'Same subject? Use the infinitive', body: 'Je veux partir (I want to leave). Je veux que tu partes (I want you to leave).' },
     ],

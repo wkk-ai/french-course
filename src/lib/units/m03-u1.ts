@@ -191,7 +191,7 @@ export const M3U1: UnitSpec = {
     e.cloze('Je ___ habille vite.', ['m’', "m'"], 'Before a vowel, *me* becomes *m’*.', 'reflexive'),
     e.cloze('Ils ___ douchent le matin.', ['se'], '*ils / elles* → *se*.', 'reflexive'),
     e.mcq('“I brush my teeth.” Which is right?', 'Je me brosse les dents.', ['Je brosse mes dents.', 'Je me brosse mes dents.'], 'Self verb + *les* with body parts.', 'reflexive'),
-    e.mcq('“I am eating breakfast.” Which is right?', 'Je mange le petit-déjeuner.', ['Je suis mange le petit-déjeuner.', 'Je suis manger le petit-déjeuner.'], 'The French present = “I eat” and “I am eating”.'),
+    e.mcq('“I am eating bread.” Which is right?', 'Je mange du pain.', ['Je suis mange du pain.', 'Je suis manger du pain.'], 'The French present = “I eat” and “I am eating”.'),
     e.read('« Il se douche pendant cinq minutes. » How long?', 'Five minutes', ['Fifteen minutes', 'Seven minutes'], '*pendant* = for (a time), *cinq* = five.'),
     e.read('« Elle prend le bus à sept heures et quart. » When?', 'At 7:15', ['At 7:30', 'At 6:45'], '*et quart* = quarter past.'),
     e.read('« Il reste en pyjama jusqu’à neuf heures. » What does he do?', 'He stays in pyjamas until nine.', ['He gets dressed at nine.', 'He goes to bed at nine.'], '*rester* = to stay, *jusqu’à* = until.'),

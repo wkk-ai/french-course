@@ -94,3 +94,35 @@ test('typed answers: digits count for numbers written in words', async () => {
   assert.ok(isExerciseCorrect(cloze, { kind: 'text', value: 'Cinquante deux' }))
   assert.ok(!isExerciseCorrect(cloze, { kind: 'text', value: '53' }))
 })
+
+test('typed answers: iPhone apostrophe and French spacing before ? are accepted', async () => {
+  const { isExerciseCorrect } = await import('../src/lib/exercises/grading')
+  const ex = { id: 't', type: 'translate', direction: 'en-fr', category: 'x', prompt: 'p', answers: ["Ça s'écrit comment"], explanation: 'e' } as never
+  assert.ok(isExerciseCorrect(ex, { kind: 'text', value: 'Ça s’écrit comment ?' }))
+})
+
+test('conjugation engine: reflexive and être verbs', async () => {
+  const { conjugateVerb } = await import('../src/lib/french-conjugations')
+  const { conjugationPhrase } = await import('../src/lib/tenses/format')
+  const phrases = (verb: string, tense: string) =>
+    conjugateVerb({ id: verb, word: verb, base_translation: '', part_of_speech: 'verb', register: 'Courant' } as never)
+      .filter((row) => row.tense === tense)
+      .map(conjugationPhrase)
+  assert.equal(phrases('se lever', 'Présent')[0], 'je me lève')
+  assert.equal(phrases('se lever', 'Passé composé')[0], 'je me suis levé(e)')
+  assert.equal(phrases('s\'habiller', 'Présent')[0], "je m'habille")
+  assert.equal(phrases('arriver', 'Passé composé')[0], 'je suis arrivé(e)')
+  assert.equal(phrases('courir', 'Présent')[2], 'il / elle / on court')
+  assert.equal(phrases('habiter', 'Présent')[0], "j'habite")
+})
+
+test('hand-written lessons send only their core words to Review (no names)', async () => {
+  const { resolveUnitLesson } = await import('../src/lib/units/lessons')
+  const { lemmaIdsFromLesson } = await import('../src/lib/review/lemmas-from-lesson')
+  const { BUNDLED_VOCABULARY } = await import('../src/lib/bundled-vocabulary')
+  const lesson = resolveUnitLesson('22222222-0000-0000-0000-000000000201')!
+  const words = lemmaIdsFromLesson(lesson).map((id) => BUNDLED_VOCABULARY.find((w) => w.id === id)?.word)
+  assert.ok(words.includes('habiter'))
+  assert.ok(!words.includes('Marco') && !words.includes('Bernard'))
+  assert.ok(!lesson.brief!.body.includes('Marco'), 'story-only names stay out of the brief')
+})

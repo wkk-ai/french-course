@@ -24,6 +24,23 @@ export const UNIT_SPECS: UnitSpec[] = [M1U5, M2U1, M2U2, M2U3, M2U4, M2U5,
 ]
 
 
+/** Split "city; town" into meanings, but never inside brackets: "letter (of the alphabet; a letter you send)". */
+function splitMeanings(english: string): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let current = ''
+  for (const ch of english) {
+    if (ch === '(') depth += 1
+    if (ch === ')') depth = Math.max(0, depth - 1)
+    if (ch === ';' && depth === 0) {
+      parts.push(current.trim())
+      current = ''
+    } else current += ch
+  }
+  if (current.trim()) parts.push(current.trim())
+  return parts
+}
+
 function wordId(key: string, index: number): string {
   const [, module, unit] = key.match(/^m(\d+)u(\d+)$/) ?? ['', '0', '0']
   return `50000000-0000-0000-${module.padStart(4, '0')}-${(Number(unit) * 1000 + index).toString().padStart(12, '0')}`
@@ -32,14 +49,15 @@ function wordId(key: string, index: number): string {
 /** Dictionary entries for every word the hand-written units teach. Written to index.generated.ts by scripts/emit-unit-index.ts. */
 export const UNIT_VOCABULARY_SOURCE: VocabularyWord[] = UNIT_SPECS.flatMap((spec) =>
   spec.words
-    .flatMap((group) => group.items)
+    .flatMap((group) => group.items.map((item) => ({ ...item, story: group.group === 'Also in the story' })))
     .map((word, index) => ({
       id: wordId(spec.key, index),
       word: word.fr,
       base_translation: word.en,
-      meanings: word.en.split(';').map((meaning) => meaning.trim()),
+      meanings: splitMeanings(word.en),
       ...(word.example ? { example: { french: word.example[0], english: word.example[1] } } : {}),
-      part_of_speech: word.pos,
+      // Names in a story (Marco, Bernard, Mercière) are not vocabulary to review.
+      part_of_speech: word.story && /^[A-ZÀ-Ý]/.test(word.fr) ? 'proper noun' : word.pos,
       gender: word.gender ?? null,
       register: 'Courant',
       ipa_pronunciation: null,

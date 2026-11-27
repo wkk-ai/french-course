@@ -60,6 +60,8 @@ export const M2U1: UnitSpec = {
     {
       group: 'Also in the story',
       items: [
+        { fr: 'vivant', en: 'lively; alive', pos: 'adjective' },
+        { fr: 'plein', en: 'full (plein de = full of)', pos: 'adjective' },
         { fr: 'mais', en: 'but', pos: 'conjunction' },
         { fr: 'son', en: 'his; her; its (+ masculine noun)', pos: 'determiner', note: 'sa + feminine, ses + plural' },
         { fr: 'sa', en: 'his; her; its (+ feminine noun)', pos: 'determiner' },
@@ -150,7 +152,7 @@ export const M2U1: UnitSpec = {
   ruleSlugs: [],
   reading: [
     'Lucas est brésilien. Il vient de São Paulo, une très grande ville au Brésil. Maintenant, il habite en France, à Lyon. Il travaille dans une entreprise près du centre.',
-    'Son appartement est dans un grand immeuble, rue Mercière, au troisième étage. Le quartier est calme et très joli. Il y a une boulangerie en bas et un café au coin de la rue.',
+    'Son appartement est dans un grand immeuble, rue Mercière, au troisième étage. Le quartier est vivant et très joli, plein de restaurants. Il y a une boulangerie en bas et un café au coin de la rue.',
     'Samedi matin, Lucas rencontre ses voisins. Madame Bernard habite au deuxième étage. Elle est française et elle habite ici depuis trente ans. Elle dit : « Bonjour, monsieur. Bienvenue ! Vous venez d’où ? » Lucas répond : « Je viens du Brésil. J’habite ici depuis lundi. »',
     'Au quatrième étage, il y a Chloé et son ami Marco. Chloé est canadienne : elle vient de Montréal, au Canada. Marco est italien, il vient de Rome, en Italie. Chloé demande : « Salut ! Tu habites au troisième ? » Lucas dit : « Oui, je suis le nouveau voisin. »',
     'Chloé et Marco travaillent loin d’ici, à Villeurbanne, mais ils aiment le quartier. Marco dit : « Nous habitons à Lyon depuis deux ans. Le quartier est super, et la boulangerie en bas est excellente ! »',
@@ -186,7 +188,7 @@ export const M2U1: UnitSpec = {
     e.cloze('Chloé habite ___ Canada.', ['au'], '*le Canada* is masculine, so *au Canada*.', 'places'),
     e.cloze('Marco vient de Rome, ___ Italie.', ['en'], '*l’Italie* is feminine, so *en Italie*.', 'places'),
     e.cloze('Ils travaillent ___ États-Unis.', ['aux'], '*les États-Unis* is plural, so *aux*.', 'places'),
-    e.mcq('You live in Brazil. Which is right?', 'Il habite au Brésil.', ['Il habite en Brésil.', 'Il habite à Brésil.'], '*le Brésil* is masculine: *au Brésil*.', 'places'),
+    e.mcq('Your friend lives in Brazil. Which is right?', 'Il habite au Brésil.', ['Il habite en Brésil.', 'Il habite à Brésil.'], '*le Brésil* is masculine: *au Brésil*.', 'places'),
     e.mcq('Mexico is “le Mexique”. Where do you live?', 'J’habite au Mexique.', ['J’habite en Mexique.', 'J’habite à Mexique.'], 'It ends in -e but it is masculine, so *au*.', 'places'),
     e.cloze('Je viens ___ Brésil.', ['du'], 'de + le Brésil = *du Brésil*.', 'venir-de'),
     e.cloze('Elle vient ___ France.', ['de'], 'Feminine country after *venir*: *de France*.', 'venir-de'),
@@ -205,7 +207,7 @@ export const M2U1: UnitSpec = {
     e.order('J’habite à Lyon depuis deux ans', 'I have lived in Lyon for two years', '*depuis* + time comes after the place.'),
     e.order('Je viens du Brésil', 'I come from Brazil', 'venir + du + masculine country.'),
     e.toFrench('I live in France.', ['J’habite en France', "J'habite en France"], 'Feminine country: *en France*.'),
-    e.toFrench('She comes from Italy.', ['Elle vient d’Italie', "Elle vient d'Italie", 'Elle vient de l’Italie', "Elle vient de l'Italie"], 'Before a vowel, *de* becomes *d’*: *d’Italie*.'),
+    e.toFrench('She comes from Italy.', ['Elle vient d’Italie', "Elle vient d'Italie"], 'Before a vowel, *de* becomes *d’*: *d’Italie*.'),
     e.toEnglish('Mon voisin est canadien.', ['My neighbour is Canadian', 'My neighbor is Canadian'], '*voisin* = neighbour, *canadien* = Canadian.'),
     e.spot('Chloé est canadien et elle habite à Lyon.', 'canadien', 'Chloé is a woman: *canadienne*.'),
   ],

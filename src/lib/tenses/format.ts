@@ -30,8 +30,10 @@ export function conjugationPhrase(row: Pick<VerbConjugation, 'tense' | 'pronoun'
 
   let form = row.form
   if (COMPOUND_TENSES.has(row.tense)) {
-    const [aux, ...rest] = form.replace(/^j'/, '').split(' ')
-    if (ETRE_AUX.has(aux) && rest.length) form = `${row.form.startsWith("j'") ? "j'" : ''}${aux} ${rest.join(' ')}${agreementSuffix(row.pronoun)}`
+    // Reflexive verbs: "me suis levé", "t'es levé", "nous nous sommes levé".
+    const reflexive = form.match(/^((?:me|te|se|nous|vous) |[mts]')/)?.[0] ?? ''
+    const [aux, ...rest] = form.slice(reflexive.length).replace(/^j'/, '').split(' ')
+    if (ETRE_AUX.has(aux) && rest.length) form = `${row.form.startsWith("j'") ? "j'" : ''}${reflexive}${aux} ${rest.join(' ')}${agreementSuffix(row.pronoun)}`
   }
 
   if (row.pronoun === 'je') {

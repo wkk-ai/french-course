@@ -142,7 +142,7 @@ export function FrenchText({ text, className }: { text: string; className?: stri
               <button
                 type="button"
                 onClick={(event) => { event.preventDefault(); event.stopPropagation(); ctx.open(word) }}
-                className="-my-1 rounded-[4px] py-1 underline decoration-primary/35 decoration-dotted underline-offset-4 hover:bg-primary-fixed/60 active:bg-primary-fixed"
+                className="inline -my-1 rounded-[4px] py-1 underline decoration-primary/35 decoration-dotted underline-offset-4 hover:bg-primary-fixed/60 active:bg-primary-fixed"
               >
                 {piece.text}
               </button>

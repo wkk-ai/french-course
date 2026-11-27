@@ -127,7 +127,7 @@ export const M2U4: UnitSpec = {
     },
   ],
   traps: [
-    '*Est-ce que tu es…* : before a vowel, *que* becomes *qu’*: *Est-ce qu’il habite ici ?*',
+    'Before *il*, *elle* or *on*, *que* becomes *qu’*: *Est-ce qu’il habite ici ?* (but *Est-ce que tu…* stays as it is).',
     'Do not translate “do”: *Do you like…?* is *Tu aimes… ?*, not *Fais-tu aimer…*',
     '*pourquoi* (why) and *parce que* (because) are different words. Answer *pourquoi* with *parce que*.',
     '*Quel âge as-tu ?* / *Tu as quel âge ?*: age uses *avoir*, not *être*. Never *Tu es quel âge ?*',
