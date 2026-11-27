@@ -151,6 +151,7 @@ const PRIORITY_FORMS: [string, string[]][] = [
   ['sortir', ['sors', 'sort', 'sortons', 'sortez', 'sortent']],
   ['dormir', ['dors', 'dort', 'dormons', 'dormez', 'dorment']],
   ['préparer', ['prépare', 'prépares', 'préparons', 'préparez', 'préparent']],
+  ['écrire', ['écris', 'écrit', 'écrivons', 'écrivez', 'écrivent']],
 ]
 
 /** Resolve lemma id: full surface, then elision-stripped base, then hyphen clitic. */
