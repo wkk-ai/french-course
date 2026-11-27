@@ -679,8 +679,11 @@ export function buildLemmaLookup(vocabulary: VocabularyWord[]) {
       phraseLemmas[norm] = word.id
     }
   }
+  // Hard-coded ids above can drift; a real dictionary entry with the same text always wins.
+  const idByWord = new Map(vocabulary.map((word) => [normalizeLookup(word.word), word.id]))
   for (const [phrase, id] of Object.entries(phraseLemmas)) {
-    map.set(normalizeLookup(phrase), id)
+    const key = normalizeLookup(phrase)
+    map.set(key, idByWord.get(key) ?? idByWord.get(key.replace(/ /g, '-')) ?? id)
   }
 
   const proper = new Map<string, string>()
