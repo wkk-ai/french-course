@@ -335,9 +335,9 @@ export default function ReviewClient() {
         <section className="tactile-card space-y-4 p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-headline-md">{pool.length} words to keep fresh</h2>
+              <h2 className="text-headline-md">{preview?.dueCount ? `${preview.dueCount} words due today` : 'Keep your words fresh'}</h2>
               <p className="mt-1 text-sm text-on-surface-variant">
-                Due now: {preview?.dueCount ?? 0} · Weak spots: {weakCount} · ~{preview?.estimatedMinutes ?? 0} min session
+                About {Math.max(1, preview?.estimatedMinutes ?? 1)} min · {pool.length} words learned{weakCount ? ` · ${weakCount} to work on` : ''}
               </p>
             </div>
             <InfinityIcon className="size-8 text-primary" aria-hidden />
@@ -349,23 +349,13 @@ export default function ReviewClient() {
             </p>
           ) : (
             <>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => startSession('daily')}
-                  className="tactile-button flex items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary"
-                >
-                  <Play className="size-5" /> Start session
-                </button>
-                <button
-                  type="button"
-                  onClick={() => startSession('continue')}
-                  disabled={pool.length === 0}
-                  className="tactile-button flex items-center justify-center gap-2 rounded-xl bg-surface-container-low py-4 font-bold text-on-surface disabled:opacity-50"
-                >
-                  <InfinityIcon className="size-5" /> Keep reviewing
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => startSession('daily')}
+                className="tactile-button flex min-h-14 w-full items-center justify-center gap-2 bg-primary text-body-ui text-on-primary"
+              >
+                <Play className="size-5" /> Review now
+              </button>
             </>
           )}
           {completedInSession > 0 && (
@@ -405,11 +395,6 @@ export default function ReviewClient() {
             </span>
             <span>{session.mode === 'daily' ? 'Daily mix' : 'Keep going'}</span>
           </div>
-          {task.lessonLabel && (
-            <p className="rounded-lg border border-primary/20 bg-primary-fixed/20 px-3 py-2 text-sm font-semibold text-primary">
-              From {task.lessonLabel}
-            </p>
-          )}
           <ExerciseCard
             key={task.id}
             exercise={task.exercise}
@@ -482,9 +467,9 @@ export default function ReviewClient() {
             type="button"
             onClick={startFlashcards}
             disabled={pool.length === 0}
-            className="tactile-button mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary disabled:opacity-50"
+            className="tactile-button mt-4 flex min-h-12 w-full items-center justify-center gap-2 bg-surface-container-low text-body-ui text-on-surface disabled:opacity-50"
           >
-            <Layers className="size-5" /> Start flashcards · 20 cards
+            <Layers className="size-5" /> Flashcards (20)
           </button>
         </section>
       )}
@@ -492,16 +477,14 @@ export default function ReviewClient() {
       {error && <p role="alert" className="rounded-lg bg-error-container p-3 text-sm text-on-error-container">{error}</p>}
 
       {inActiveSession && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-surface-container-lowest p-4 pb-safe md:left-24">
-          <button
-            type="button"
-            onClick={confirmExitSession}
-            className="tactile-button flex w-full items-center justify-center gap-2 rounded-xl bg-surface-container-low py-3 font-bold text-on-surface"
-          >
-            <LogOut className="size-5" aria-hidden />
-            Exit session
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={confirmExitSession}
+          className="mx-auto flex min-h-11 items-center gap-2 px-4 text-sm font-semibold text-on-surface-variant"
+        >
+          <LogOut className="size-4" aria-hidden />
+          Stop for now
+        </button>
       )}
     </div>
   )

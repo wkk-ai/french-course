@@ -81,7 +81,7 @@ export const TENSES_VOCABULARY: VocabularyWord[] = [
   // adjectives and small words
   v(70, 'présent', 'present; here', 'adjective', null, 'Tout le monde est présent.', 'Everyone is here.'),
   v(71, 'quelque', 'some (quelque chose = something)', 'determiner', null, 'Tu veux quelque chose ?', 'Do you want something?'),
-  v(72, 'dès', 'from; as soon as (dès que)', 'preposition', null, 'Dès que tu arrives, appelle-moi.', 'As soon as you arrive, call me.'),
+  v(72, 'dès', 'from; as soon as (dès que)', 'preposition', null, 'Dès que tu arriveras, appelle-moi.', 'As soon as you arrive, call me.'),
   v(73, 'tous', 'all; every (m. pl.)', 'determiner', null, 'Je travaille tous les jours.', 'I work every day.'),
   v(74, 'cent', 'one hundred', 'number', null, 'Cent euros, s’il vous plaît.', 'One hundred euros, please.'),
   v(75, 'heureux', 'happy (m.)', 'adjective', null, 'Je suis très heureux.', 'I am very happy.'),

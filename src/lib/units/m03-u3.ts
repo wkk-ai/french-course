@@ -96,7 +96,7 @@ export const M3U3: UnitSpec = {
         '- *et demie* = half past: *Il est huit heures et demie.* (8:30)',
         '- *moins le quart* = quarter to: *Il est neuf heures moins le quart.* (8:45)',
         '- minutes after: *huit heures dix* (8:10); minutes before: *neuf heures moins dix* (8:50)',
-        '- *midi* = noon, *minuit* = midnight: *Il est midi et demi.*',
+        '- *midi* = noon, *minuit* = midnight: *Il est midi et demi.* (after midi and minuit, *demi* has no -e)',
       ],
     },
     {
@@ -138,9 +138,9 @@ export const M3U3: UnitSpec = {
   reading: [
     'Mardi matin, Lucas a mal aux dents. Il appelle le cabinet du docteur Moreau, un dentiste près de son bureau. La secrétaire répond : « Cabinet du docteur Moreau, bonjour. » Lucas dit : « Bonjour, madame. Je voudrais un rendez-vous, s’il vous plaît. C’est urgent : j’ai très mal. »',
     'La secrétaire regarde l’agenda. « Le docteur est disponible jeudi à dix heures, ou aujourd’hui à dix-sept heures quinze. » Lucas réfléchit. Il travaille de neuf heures à dix-huit heures, mais il a mal. « Aujourd’hui à dix-sept heures quinze, c’est parfait. » « Très bien. Le rendez-vous dure trente minutes. Arrivez à l’heure, s’il vous plaît. »',
-    'L’après-midi, Lucas regarde souvent sa montre. À seize heures trente, sa directrice commence une réunion. La réunion dure longtemps. Il est dix-sept heures moins le quart, puis dix-sept heures. Lucas est stressé : il va être en retard !',
+    'L’après-midi, Lucas regarde souvent sa montre. À seize heures trente, sa directrice commence une réunion. La réunion dure longtemps. Il est seize heures quarante-cinq, puis dix-sept heures. Lucas est stressé : il va être en retard !',
     'Il quitte la réunion, il court au métro. Mais le métro est en panne ! Il attend dix minutes. Il appelle le cabinet : « Bonjour, c’est Lucas, j’ai rendez-vous à dix-sept heures quinze. Je suis désolé, je suis en retard. J’arrive vers dix-sept heures trente. » La secrétaire répond : « Pas de problème, monsieur. Le docteur a aussi un peu de retard. »',
-    'À dix-sept heures trente-cinq, Lucas arrive enfin dans la salle d’attente. Il y a deux autres patients. Il attend encore quinze minutes. À dix-huit heures moins dix, le docteur Moreau appelle : « Monsieur Lucas ? »',
+    'À dix-sept heures trente-cinq, Lucas arrive enfin dans la salle d’attente. Il y a deux autres patients. Il attend encore quinze minutes. À dix-sept heures cinquante, le docteur Moreau appelle : « Monsieur Silva ? »',
     'Le soir, Lucas raconte sa journée à Chloé. Elle rit : « En France, on dit qu’il faut arriver à l’heure chez le médecin… mais le médecin, lui, est toujours en retard ! »',
   ],
   dialogue: {
@@ -180,7 +180,7 @@ export const M3U3: UnitSpec = {
     e.read('« Le docteur est disponible jeudi à dix heures. » When is he free?', 'Thursday at 10:00', ['Tuesday at 10:00', 'Thursday at 2:00'], '*jeudi* = Thursday, *dix heures* = 10:00.'),
     e.read('« Le rendez-vous dure trente minutes. » What does this mean?', 'The appointment lasts thirty minutes.', ['The appointment is in thirty minutes.', 'The appointment starts at 3:30.'], '*durer* = to last.'),
     e.read('« Le métro est en panne. » What is the problem?', 'The metro has broken down.', ['The metro is full.', 'The metro is late by one minute.'], '*en panne* = broken down.'),
-    e.tf('« Il est dix-sept heures moins le quart » is 16:45.', true, 'Quarter to five p.m. = 16:45.'),
+    e.tf('« Il est seize heures quarante-cinq » is 16:45.', true, 'With the 24-hour clock, just read the numbers: 16h45.'),
     e.tf('« J’arrive vers dix-sept heures trente » means I arrive exactly at 17:30.', false, '*vers* = around.'),
     e.tf('« Arrivez à l’heure » means arrive on time.', true, '*à l’heure* = on time.'),
     e.reply('You arrive 10 minutes late to a meeting with a client.', 'You say:', 'Désolé, je suis en retard.', ['Désolé, je suis tard.', 'Pas de problème, je suis en avance.'], 'Late for something: *en retard*.'),

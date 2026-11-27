@@ -7,12 +7,18 @@ export function lemmaIdsFromLesson(lesson: LessonContent | null | undefined): st
   if (!lesson) return []
   const byId = new Map(BUNDLED_VOCABULARY.map((word) => [word.id, word]))
   const ids = new Set<string>()
-  const add = (lemmaId: string | undefined) => {
+  const add = (lemmaId: string | undefined, skipSmallWords = true) => {
     if (!lemmaId) return
     const word = byId.get(lemmaId)
     if (!word) return
     if (!isReviewablePartOfSpeech(word.part_of_speech)) return
+    if (skipSmallWords && /^(determiner|pronoun|preposition|conjunction|article|number|interjection)$/i.test(word.part_of_speech ?? '')) return
     ids.add(lemmaId)
+  }
+  // Hand-written lessons say which words they teach: review those, not every little word read.
+  if (lesson.coreLemmaIds?.length) {
+    for (const id of lesson.coreLemmaIds) add(id, false)
+    return [...ids]
   }
   for (const paragraph of lesson.reading ?? []) {
     for (const token of paragraph.tokens) add(token.lemmaId)

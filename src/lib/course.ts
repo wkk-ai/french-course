@@ -32,6 +32,8 @@ export type ConversationLine = {
 }
 
 export type LessonContent = {
+  /** The words this lesson teaches (hand-written units). Review queues these, not every word read. */
+  coreLemmaIds?: string[]
   brief?: {
     title: string
     body: string

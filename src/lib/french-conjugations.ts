@@ -612,6 +612,16 @@ function indreVerb(infinitive: string): IrregularBundle {
 }
 
 const EXTRA_IRREGULAR: Record<string, () => IrregularBundle> = {
+  courir: () => ({
+    present: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
+    imparfait: ['courais', 'courais', 'courait', 'courions', 'couriez', 'couraient'],
+    futur: ['courrai', 'courras', 'courra', 'courrons', 'courrez', 'courront'],
+    conditionnel: ['courrais', 'courrais', 'courrait', 'courrions', 'courriez', 'courraient'],
+    subjonctif: ['coure', 'coures', 'coure', 'courions', 'couriez', 'courent'],
+    participePasse: 'couru',
+    auxiliaire: 'avoir',
+    imperatif: ['cours', 'courons', 'courez'],
+  }),
   devenir: () => fromModel(IRREGULAR.venir, 'v', 'dev'),
   prévenir: () => fromModel(IRREGULAR.venir, 'v', 'prév', { auxiliaire: 'avoir' }),
   tenir: () => fromModel(IRREGULAR.venir, 'v', 't', { auxiliaire: 'avoir' }),
@@ -762,12 +772,62 @@ function rowsForTense(vocabId: string, infinitive: string, tense: Tense, bundle:
   }
 }
 
-/** Build full conjugation tables for a vocabulary verb. */
+/** Verbs that take être in the passé composé (movement / change of state). */
+const ETRE_VERBS = new Set([
+  'aller', 'venir', 'revenir', 'devenir', 'arriver', 'partir', 'repartir', 'rester', 'entrer', 'rentrer',
+  'sortir', 'tomber', 'naître', 'mourir', 'monter', 'descendre', 'retourner', 'passer', 'apparaître',
+])
+
+const REFLEXIVE = ['me', 'te', 'se', 'nous', 'vous', 'se']
+const IMPERATIVE_PRONOUN = ['toi', 'nous', 'vous']
+
+function startsWithVowelSound(form: string) {
+  return /^[aeiouyàâäéèêëïîôùûüh]/i.test(form)
+}
+
+function withReflexive(pronoun: string, form: string) {
+  if ((pronoun === 'me' || pronoun === 'te' || pronoun === 'se') && startsWithVowelSound(form)) return `${pronoun[0]}'${form}`
+  return `${pronoun} ${form}`
+}
+
+/** lever → je lève, je lèverai (e becomes è when the next syllable is silent). */
+function accentMuteE(bundle: IrregularBundle, infinitive: string): IrregularBundle {
+  const match = infinitive.match(/^(.*)e([lmnprsv])er$/)
+  if (!match || /(?:eler|eter)$/.test(infinitive) && ['appeler', 'jeter', 'rappeler', 'épeler'].includes(infinitive)) return bundle
+  const stem = `${match[1]}e${match[2]}`
+  const accented = `${match[1]}è${match[2]}`
+  const fix = (form: string) => (form.startsWith(`${stem}e`) && !form.startsWith(`${stem}ez`) ? accented + form.slice(stem.length) : form)
+  return {
+    ...bundle,
+    present: bundle.present.map(fix),
+    futur: bundle.futur.map(fix),
+    conditionnel: bundle.conditionnel.map(fix),
+    subjonctif: bundle.subjonctif.map(fix),
+    imperatif: bundle.imperatif.map(fix),
+  }
+}
+
+/** Build full conjugation tables for a vocabulary verb (also se lever, s’habiller…). */
 export function conjugateVerb(word: VocabularyWord): VerbConjugation[] {
   if (!isConjugableVerb(word)) return []
-  const bundle = resolveBundle(word.word)
+  const infinitive = word.word.normalize('NFC').toLowerCase().replace(/’/g, "'")
+  const reflexive = infinitive.match(/^(?:se |s')(.+)$/)
+  const base = reflexive ? reflexive[1] : infinitive
+  let bundle = resolveBundle(base)
   if (!bundle) return []
-  return TENSES.flatMap((tense) => rowsForTense(word.id, word.word, tense, bundle))
+  bundle = accentMuteE(bundle, base)
+  if (reflexive || ETRE_VERBS.has(base)) bundle = { ...bundle, auxiliaire: 'être' }
+  const rows = TENSES.flatMap((tense) => rowsForTense(word.id, base, tense, bundle))
+  if (!reflexive) return rows
+  return rows.map((row) => {
+    if (row.tense === 'Impératif') {
+      const index = ['tu', 'nous', 'vous'].indexOf(row.pronoun)
+      return { ...row, form: `${row.form}-${IMPERATIVE_PRONOUN[index]}` }
+    }
+    const index = PRONOUNS.indexOf(row.pronoun as (typeof PRONOUNS)[number])
+    const form = row.form.replace(/^j'/, '')
+    return { ...row, form: withReflexive(REFLEXIVE[index] ?? 'se', form) }
+  })
 }
 
 export function conjugationsForWord(word: VocabularyWord, authored: VerbConjugation[] = []) {

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ExerciseAnswer, LessonExercise } from '@/lib/exercises/types'
 import { exerciseType } from '@/lib/exercises/types'
-import { correctAnswerLabel, isExerciseCorrect } from '@/lib/exercises/grading'
+import { correctAnswerLabel, isExerciseCorrect, normalizeFrenchInput } from '@/lib/exercises/grading'
 import { InlineText } from '@/components/RichText'
 
 function shuffle<T>(items: T[]): T[] {
@@ -33,6 +33,15 @@ function seededOrder(length: number, seed: string): number[] {
     return order.map((_, index) => (index + 1) % length)
   }
   return order
+}
+
+/** Correct but typed without accents (cafe for café): show the proper spelling. */
+function spellingHint(exercise: LessonExercise, typed: string): string | null {
+  if (!('answers' in exercise) || !Array.isArray(exercise.answers)) return null
+  const keepAccents = (text: string) => text.toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/[.,!?;:…«»"()-]+/g, ' ').replace(/\s+/g, ' ').trim()
+  const match = exercise.answers.find((candidate) => normalizeFrenchInput(candidate) === normalizeFrenchInput(typed))
+  if (!match || keepAccents(match) === keepAccents(typed)) return null
+  return match
 }
 
 function optionClasses(locked: boolean, isSelected: boolean, isCorrectOption: boolean, userCorrect: boolean) {
@@ -220,7 +229,7 @@ export function ExerciseCard({
   return (
     <article className="tactile-card p-5">
       <p className="text-label-caps text-primary">
-        {exerciseType(exercise)} · {index + 1} of {total}{sourceLabel}
+        {exerciseType(exercise)}{sourceLabel}
       </p>
       <h2 className="mt-2 text-body-ui font-bold"><InlineText text={exercise.prompt} /></h2>
 
@@ -348,7 +357,6 @@ export function ExerciseCard({
 
       {exercise.type === 'spot-error' && (
         <div className="mt-4">
-          <p className="mb-3 text-sm text-on-surface-variant">Tap the incorrect word.</p>
           <div className="flex flex-wrap gap-2">
             {exercise.words.map((word, wordIndex) => {
               const isSelected = answer?.kind === 'index' && answer.value === wordIndex
@@ -532,6 +540,9 @@ export function ExerciseCard({
         <div className="mt-4 space-y-3">
           <div role="status" className={`rounded-xl p-3.5 text-sm ${correct ? 'bg-success/15 text-tertiary' : 'bg-error-container/60 text-on-error-container'}`}>
             <p className="font-bold">{correct ? 'Correct!' : 'Not quite'}</p>
+            {correct && answer?.kind === 'text' && spellingHint(exercise, answer.value) && (
+              <p className="mt-1">Watch the accents: <span className="font-semibold">{spellingHint(exercise, answer.value)}</span></p>
+            )}
             {!correct && answer?.kind === 'text' && <p className="mt-1">You wrote: <span className="font-semibold">{answer.value}</span></p>}
             {!correct && <p className="mt-1">Answer: <span className="font-semibold">{correctAnswerLabel(exercise)}</span></p>}
             <p className="mt-1 text-on-surface"><InlineText text={exercise.explanation} /></p>

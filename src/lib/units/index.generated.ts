@@ -93,8 +93,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "lettre",
   "base_translation": "letter (of the alphabet; also a letter you send)",
   "meanings": [
-   "letter (of the alphabet",
-   "also a letter you send)"
+   "letter (of the alphabet; also a letter you send)"
   ],
   "part_of_speech": "noun",
   "gender": "feminine",
@@ -267,8 +266,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "accent",
   "base_translation": "accent (mark on a letter; also a way of speaking)",
   "meanings": [
-   "accent (mark on a letter",
-   "also a way of speaking)"
+   "accent (mark on a letter; also a way of speaking)"
   ],
   "part_of_speech": "noun",
   "gender": "masculine",
@@ -466,7 +464,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Wright (English surname)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -614,10 +612,9 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "Daniel",
   "base_translation": "Daniel (man’s first name; D comme Daniel)",
   "meanings": [
-   "Daniel (man’s first name",
-   "D comme Daniel)"
+   "Daniel (man’s first name; D comme Daniel)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -768,7 +765,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Dubois (family name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -783,7 +780,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Marie-Hélène (woman’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -799,7 +796,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
    "Christmas",
    "Noël (first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -814,7 +811,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter B"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -829,7 +826,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter O"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -844,7 +841,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter I"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -859,7 +856,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter S"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -874,7 +871,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter U"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -889,7 +886,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter D"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -904,7 +901,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the letter E"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -1471,6 +1468,37 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0002-000000001034",
+  "word": "vivant",
+  "base_translation": "lively; alive",
+  "meanings": [
+   "lively",
+   "alive"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0002-000000001035",
+  "word": "plein",
+  "base_translation": "full (plein de = full of)",
+  "meanings": [
+   "full (plein de = full of)"
+  ],
+  "part_of_speech": "adjective",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0002-000000001036",
   "word": "mais",
   "base_translation": "but",
   "meanings": [
@@ -1485,7 +1513,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001035",
+  "id": "50000000-0000-0000-0002-000000001037",
   "word": "son",
   "base_translation": "his; her; its (+ masculine noun)",
   "meanings": [
@@ -1502,7 +1530,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001036",
+  "id": "50000000-0000-0000-0002-000000001038",
   "word": "sa",
   "base_translation": "his; her; its (+ feminine noun)",
   "meanings": [
@@ -1519,7 +1547,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001037",
+  "id": "50000000-0000-0000-0002-000000001039",
   "word": "ses",
   "base_translation": "his; her; its (+ plural noun)",
   "meanings": [
@@ -1536,7 +1564,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001038",
+  "id": "50000000-0000-0000-0002-000000001040",
   "word": "maman",
   "base_translation": "mum; mom",
   "meanings": [
@@ -1552,7 +1580,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001039",
+  "id": "50000000-0000-0000-0002-000000001041",
   "word": "madame",
   "base_translation": "Mrs; madam",
   "meanings": [
@@ -1572,7 +1600,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001040",
+  "id": "50000000-0000-0000-0002-000000001042",
   "word": "cœur",
   "base_translation": "heart",
   "meanings": [
@@ -1587,7 +1615,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001041",
+  "id": "50000000-0000-0000-0002-000000001043",
   "word": "excellent",
   "base_translation": "excellent",
   "meanings": [
@@ -1602,7 +1630,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001042",
+  "id": "50000000-0000-0000-0002-000000001044",
   "word": "quatrième",
   "base_translation": "fourth",
   "meanings": [
@@ -1617,7 +1645,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001043",
+  "id": "50000000-0000-0000-0002-000000001045",
   "word": "gentil",
   "base_translation": "kind; nice",
   "meanings": [
@@ -1633,7 +1661,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001044",
+  "id": "50000000-0000-0000-0002-000000001046",
   "word": "maintenant",
   "base_translation": "now",
   "meanings": [
@@ -1648,43 +1676,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000001045",
+  "id": "50000000-0000-0000-0002-000000001047",
   "word": "Montréal",
   "base_translation": "Montreal (city in Canada)",
   "meanings": [
    "Montreal (city in Canada)"
   ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0002-000000001046",
-  "word": "Rome",
-  "base_translation": "Rome (capital of Italy)",
-  "meanings": [
-   "Rome (capital of Italy)"
-  ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0002-000000001047",
-  "word": "São Paulo",
-  "base_translation": "São Paulo (city in Brazil)",
-  "meanings": [
-   "São Paulo (city in Brazil)"
-  ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -1694,12 +1692,12 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0002-000000001048",
-  "word": "Mercière",
-  "base_translation": "Mercière (a street in old Lyon)",
+  "word": "Rome",
+  "base_translation": "Rome (capital of Italy)",
   "meanings": [
-   "Mercière (a street in old Lyon)"
+   "Rome (capital of Italy)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -1709,12 +1707,12 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0002-000000001049",
-  "word": "Villeurbanne",
-  "base_translation": "Villeurbanne (town next to Lyon)",
+  "word": "São Paulo",
+  "base_translation": "São Paulo (city in Brazil)",
   "meanings": [
-   "Villeurbanne (town next to Lyon)"
+   "São Paulo (city in Brazil)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -1724,12 +1722,12 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0002-000000001050",
-  "word": "Marco",
-  "base_translation": "Marco (man’s first name)",
+  "word": "Mercière",
+  "base_translation": "Mercière (a street in old Lyon)",
   "meanings": [
-   "Marco (man’s first name)"
+   "Mercière (a street in old Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -1739,12 +1737,42 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0002-000000001051",
+  "word": "Villeurbanne",
+  "base_translation": "Villeurbanne (town next to Lyon)",
+  "meanings": [
+   "Villeurbanne (town next to Lyon)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0002-000000001052",
+  "word": "Marco",
+  "base_translation": "Marco (man’s first name)",
+  "meanings": [
+   "Marco (man’s first name)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0002-000000001053",
   "word": "Bernard",
   "base_translation": "Bernard (family name)",
   "meanings": [
    "Bernard (family name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -2611,8 +2639,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "plus",
   "base_translation": "more (ne… plus = no longer; plus loin = further on)",
   "meanings": [
-   "more (ne… plus = no longer",
-   "plus loin = further on)"
+   "more (ne… plus = no longer; plus loin = further on)"
   ],
   "part_of_speech": "adverb",
   "gender": null,
@@ -2722,7 +2749,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Croix-Rousse (a hill neighbourhood in Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -3375,7 +3402,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Martin (family name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -3390,7 +3417,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Inès (woman’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -3405,7 +3432,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Durand (family name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -3695,8 +3722,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "portugais",
   "base_translation": "Portuguese (language; man)",
   "meanings": [
-   "Portuguese (language",
-   "man)"
+   "Portuguese (language; man)"
   ],
   "part_of_speech": "noun",
   "gender": "masculine",
@@ -3972,7 +3998,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the Alps"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -4095,7 +4121,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Ana (woman’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -4110,7 +4136,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Pedro (man’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -4168,8 +4194,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "cher",
   "base_translation": "dear (at the start of a letter; also: expensive)",
   "meanings": [
-   "dear (at the start of a letter",
-   "also: expensive)"
+   "dear (at the start of a letter; also: expensive)"
   ],
   "part_of_speech": "adjective",
   "gender": null,
@@ -4309,6 +4334,21 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0002-000000005012",
+  "word": "grâce à",
+  "base_translation": "thanks to",
+  "meanings": [
+   "thanks to"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0002-000000005013",
   "word": "papa",
   "base_translation": "dad",
   "meanings": [
@@ -4323,7 +4363,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005013",
+  "id": "50000000-0000-0000-0002-000000005014",
   "word": "tout",
   "base_translation": "everything; all",
   "meanings": [
@@ -4339,7 +4379,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005014",
+  "id": "50000000-0000-0000-0002-000000005015",
   "word": "bien",
   "base_translation": "well; good",
   "meanings": [
@@ -4355,7 +4395,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005015",
+  "id": "50000000-0000-0000-0002-000000005016",
   "word": "vendredi",
   "base_translation": "Friday",
   "meanings": [
@@ -4370,7 +4410,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005016",
+  "id": "50000000-0000-0000-0002-000000005017",
   "word": "enfin",
   "base_translation": "finally; at last",
   "meanings": [
@@ -4386,7 +4426,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005017",
+  "id": "50000000-0000-0000-0002-000000005018",
   "word": "meuble",
   "base_translation": "piece of furniture",
   "meanings": [
@@ -4401,7 +4441,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005018",
+  "id": "50000000-0000-0000-0002-000000005019",
   "word": "drôle",
   "base_translation": "funny",
   "meanings": [
@@ -4416,7 +4456,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005019",
+  "id": "50000000-0000-0000-0002-000000005020",
   "word": "mes",
   "base_translation": "my (+ plural noun)",
   "meanings": [
@@ -4431,7 +4471,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005020",
+  "id": "50000000-0000-0000-0002-000000005021",
   "word": "tes",
   "base_translation": "your (+ plural noun, tu)",
   "meanings": [
@@ -4446,7 +4486,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005021",
+  "id": "50000000-0000-0000-0002-000000005022",
   "word": "soixante-dix",
   "base_translation": "seventy",
   "meanings": [
@@ -4461,7 +4501,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005022",
+  "id": "50000000-0000-0000-0002-000000005023",
   "word": "long",
   "base_translation": "long",
   "meanings": [
@@ -4476,7 +4516,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005023",
+  "id": "50000000-0000-0000-0002-000000005024",
   "word": "derrière",
   "base_translation": "behind",
   "meanings": [
@@ -4491,7 +4531,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005024",
+  "id": "50000000-0000-0000-0002-000000005025",
   "word": "compliqué",
   "base_translation": "complicated",
   "meanings": [
@@ -4506,13 +4546,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0002-000000005025",
+  "id": "50000000-0000-0000-0002-000000005026",
   "word": "Rio",
   "base_translation": "Rio (Rio de Janeiro, city in Brazil)",
   "meanings": [
    "Rio (Rio de Janeiro, city in Brazil)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -5953,7 +5993,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Édouard-Herriot (a big hospital in Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -6242,7 +6282,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Paul (man’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -6257,7 +6297,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Sophie (woman’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -6272,7 +6312,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Yuki (woman’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -6321,8 +6361,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "quart",
   "base_translation": "quarter (et quart = quarter past; moins le quart = quarter to)",
   "meanings": [
-   "quarter (et quart = quarter past",
-   "moins le quart = quarter to)"
+   "quarter (et quart = quarter past; moins le quart = quarter to)"
   ],
   "part_of_speech": "noun",
   "gender": "masculine",
@@ -6738,7 +6777,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Silva (family name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -6768,7 +6807,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "République (rue de la République, main street in Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -6964,7 +7003,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Moreau (family name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -7208,8 +7247,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "jouer",
   "base_translation": "to play (jouer au foot = play football; jouer de la guitare = play the guitar)",
   "meanings": [
-   "to play (jouer au foot = play football",
-   "jouer de la guitare = play the guitar)"
+   "to play (jouer au foot = play football; jouer de la guitare = play the guitar)"
   ],
   "part_of_speech": "verb",
   "gender": null,
@@ -7735,7 +7773,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "the Rhône (river in Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -7825,7 +7863,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "OL (Olympique Lyonnais, Lyon’s football club)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -8261,7 +8299,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Brazilian person (man)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": "masculine",
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -8871,8 +8909,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "y",
   "base_translation": "there (il y a = there is; j’y vais = I go there)",
   "meanings": [
-   "there (il y a = there is",
-   "j’y vais = I go there)"
+   "there (il y a = there is; j’y vais = I go there)"
   ],
   "part_of_speech": "pronoun",
   "gender": null,
@@ -9223,7 +9260,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Ana (woman’s first name)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -9238,7 +9275,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Bellecour (big square in the centre of Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -9659,6 +9696,21 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0004-000000002027",
+  "word": "allers simples",
+  "base_translation": "one-way tickets (plural of aller simple)",
+  "meanings": [
+   "one-way tickets (plural of aller simple)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000002028",
   "word": "repartir",
   "base_translation": "to leave again; to go back",
   "meanings": [
@@ -9674,13 +9726,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002028",
+  "id": "50000000-0000-0000-0004-000000002029",
   "word": "Saxe-Gambetta",
   "base_translation": "Saxe-Gambetta (metro station in Lyon)",
   "meanings": [
    "Saxe-Gambetta (metro station in Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -9689,7 +9741,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002029",
+  "id": "50000000-0000-0000-0004-000000002030",
   "word": "général",
   "base_translation": "general (en général = usually)",
   "meanings": [
@@ -9704,7 +9756,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002030",
+  "id": "50000000-0000-0000-0004-000000002031",
   "word": "se promener",
   "base_translation": "to go for a walk",
   "meanings": [
@@ -9719,7 +9771,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002031",
+  "id": "50000000-0000-0000-0004-000000002032",
   "word": "horaire",
   "base_translation": "timetable; schedule",
   "meanings": [
@@ -9735,7 +9787,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002032",
+  "id": "50000000-0000-0000-0004-000000002033",
   "word": "carnet",
   "base_translation": "book of tickets (carnet de dix)",
   "meanings": [
@@ -9750,13 +9802,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002033",
-  "word": "Oullins",
-  "base_translation": "Oullins (town south of Lyon)",
+  "id": "50000000-0000-0000-0004-000000002034",
+  "word": "Saint-Genis-Laval",
+  "base_translation": "Saint-Genis-Laval (town south of Lyon, end of metro line B)",
   "meanings": [
-   "Oullins (town south of Lyon)"
+   "Saint-Genis-Laval (town south of Lyon, end of metro line B)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -9765,7 +9817,37 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002034",
+  "id": "50000000-0000-0000-0004-000000002035",
+  "word": "dix-neuf",
+  "base_translation": "nineteen",
+  "meanings": [
+   "nineteen"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000002036",
+  "word": "vingt-huit",
+  "base_translation": "twenty-eight",
+  "meanings": [
+   "twenty-eight"
+  ],
+  "part_of_speech": "number",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000002037",
   "word": "oublier",
   "base_translation": "to forget",
   "meanings": [
@@ -9780,7 +9862,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002035",
+  "id": "50000000-0000-0000-0004-000000002038",
   "word": "séjour",
   "base_translation": "stay (bon séjour = enjoy your stay)",
   "meanings": [
@@ -9795,7 +9877,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002036",
+  "id": "50000000-0000-0000-0004-000000002039",
   "word": "aéroport",
   "base_translation": "airport",
   "meanings": [
@@ -9810,7 +9892,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002037",
+  "id": "50000000-0000-0000-0004-000000002040",
   "word": "valise",
   "base_translation": "suitcase",
   "meanings": [
@@ -9825,7 +9907,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002038",
+  "id": "50000000-0000-0000-0004-000000002041",
   "word": "navette",
   "base_translation": "shuttle",
   "meanings": [
@@ -9840,7 +9922,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002039",
+  "id": "50000000-0000-0000-0004-000000002042",
   "word": "contrôleur",
   "base_translation": "ticket inspector",
   "meanings": [
@@ -9855,7 +9937,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002040",
+  "id": "50000000-0000-0000-0004-000000002043",
   "word": "amende",
   "base_translation": "fine (to pay)",
   "meanings": [
@@ -9870,7 +9952,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002041",
+  "id": "50000000-0000-0000-0004-000000002044",
   "word": "appli",
   "base_translation": "app (casual)",
   "meanings": [
@@ -9885,7 +9967,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002042",
+  "id": "50000000-0000-0000-0004-000000002045",
   "word": "téléphone",
   "base_translation": "phone",
   "meanings": [
@@ -9900,7 +9982,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002043",
+  "id": "50000000-0000-0000-0004-000000002046",
   "word": "rapide",
   "base_translation": "fast; quick",
   "meanings": [
@@ -9916,7 +9998,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002044",
+  "id": "50000000-0000-0000-0004-000000002047",
   "word": "cher",
   "base_translation": "expensive",
   "meanings": [
@@ -9931,58 +10013,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000002045",
+  "id": "50000000-0000-0000-0004-000000002048",
   "word": "Part-Dieu",
   "base_translation": "Part-Dieu (Lyon’s main train station)",
   "meanings": [
    "Part-Dieu (Lyon’s main train station)"
   ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0004-000000002046",
-  "word": "Saint-Exupéry",
-  "base_translation": "Saint-Exupéry (Lyon airport)",
-  "meanings": [
-   "Saint-Exupéry (Lyon airport)"
-  ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0004-000000002047",
-  "word": "Vaise",
-  "base_translation": "Vaise (end of metro line D)",
-  "meanings": [
-   "Vaise (end of metro line D)"
-  ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0004-000000002048",
-  "word": "Rhônexpress",
-  "base_translation": "Rhônexpress (tram between the airport and the city)",
-  "meanings": [
-   "Rhônexpress (tram between the airport and the city)"
-  ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -9992,12 +10029,12 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0004-000000002049",
-  "word": "D",
-  "base_translation": "D (metro line D)",
+  "word": "Saint-Exupéry",
+  "base_translation": "Saint-Exupéry (Lyon airport)",
   "meanings": [
-   "D (metro line D)"
+   "Saint-Exupéry (Lyon airport)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -10007,12 +10044,12 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0004-000000002050",
-  "word": "A",
-  "base_translation": "A (metro line A)",
+  "word": "Vaise",
+  "base_translation": "Vaise (end of metro line D)",
   "meanings": [
-   "A (metro line A)"
+   "Vaise (end of metro line D)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -10022,12 +10059,57 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0004-000000002051",
+  "word": "Rhônexpress",
+  "base_translation": "Rhônexpress (tram between the airport and the city)",
+  "meanings": [
+   "Rhônexpress (tram between the airport and the city)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000002052",
+  "word": "D",
+  "base_translation": "D (metro line D)",
+  "meanings": [
+   "D (metro line D)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000002053",
+  "word": "A",
+  "base_translation": "A (metro line A)",
+  "meanings": [
+   "A (metro line A)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000002054",
   "word": "Cordeliers",
   "base_translation": "Cordeliers (metro station in central Lyon)",
   "meanings": [
    "Cordeliers (metro station in central Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -10345,6 +10427,36 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0004-000000003020",
+  "word": "rendre",
+  "base_translation": "to give back (rendre visite à quelqu’un = to visit someone)",
+  "meanings": [
+   "to give back (rendre visite à quelqu’un = to visit someone)"
+  ],
+  "part_of_speech": "verb",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000003021",
+  "word": "rendre visite à",
+  "base_translation": "to visit (a person)",
+  "meanings": [
+   "to visit (a person)"
+  ],
+  "part_of_speech": "phrase",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": true,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000003022",
   "word": "porte",
   "base_translation": "door",
   "meanings": [
@@ -10359,7 +10471,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003021",
+  "id": "50000000-0000-0000-0004-000000003023",
   "word": "chien",
   "base_translation": "dog",
   "meanings": [
@@ -10374,7 +10486,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003022",
+  "id": "50000000-0000-0000-0004-000000003024",
   "word": "étroit",
   "base_translation": "narrow",
   "meanings": [
@@ -10389,7 +10501,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003023",
+  "id": "50000000-0000-0000-0004-000000003025",
   "word": "haut",
   "base_translation": "top; high (en haut = at the top)",
   "meanings": [
@@ -10405,7 +10517,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003024",
+  "id": "50000000-0000-0000-0004-000000003026",
   "word": "toit",
   "base_translation": "roof",
   "meanings": [
@@ -10420,7 +10532,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003025",
+  "id": "50000000-0000-0000-0004-000000003027",
   "word": "jusqu’aux",
   "base_translation": "as far as the (plural)",
   "meanings": [
@@ -10435,7 +10547,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003026",
+  "id": "50000000-0000-0000-0004-000000003028",
   "word": "secret",
   "base_translation": "secret",
   "meanings": [
@@ -10450,7 +10562,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003027",
+  "id": "50000000-0000-0000-0004-000000003029",
   "word": "magique",
   "base_translation": "magical",
   "meanings": [
@@ -10465,13 +10577,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003028",
+  "id": "50000000-0000-0000-0004-000000003030",
   "word": "Lyonnais",
   "base_translation": "people from Lyon",
   "meanings": [
    "people from Lyon"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": "masculine",
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -10480,7 +10592,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003029",
+  "id": "50000000-0000-0000-0004-000000003031",
   "word": "basilique",
   "base_translation": "basilica (big church)",
   "meanings": [
@@ -10495,7 +10607,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003030",
+  "id": "50000000-0000-0000-0004-000000003032",
   "word": "cathédrale",
   "base_translation": "cathedral",
   "meanings": [
@@ -10510,12 +10622,12 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003031",
+  "id": "50000000-0000-0000-0004-000000003033",
   "word": "quartier",
-  "base_translation": "neighbourhood; old town",
+  "base_translation": "neighbourhood; district",
   "meanings": [
    "neighbourhood",
-   "old town"
+   "district"
   ],
   "part_of_speech": "noun",
   "gender": "masculine",
@@ -10526,7 +10638,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003032",
+  "id": "50000000-0000-0000-0004-000000003034",
   "word": "ruelle",
   "base_translation": "alley; narrow street",
   "meanings": [
@@ -10542,7 +10654,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003033",
+  "id": "50000000-0000-0000-0004-000000003035",
   "word": "traboule",
   "base_translation": "traboule (secret passage through buildings in Lyon)",
   "meanings": [
@@ -10557,7 +10669,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003034",
+  "id": "50000000-0000-0000-0004-000000003036",
   "word": "plan",
   "base_translation": "map (of a town)",
   "meanings": [
@@ -10572,7 +10684,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003035",
+  "id": "50000000-0000-0000-0004-000000003037",
   "word": "batterie",
   "base_translation": "battery",
   "meanings": [
@@ -10587,7 +10699,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003036",
+  "id": "50000000-0000-0000-0004-000000003038",
   "word": "vide",
   "base_translation": "empty; flat (battery)",
   "meanings": [
@@ -10603,7 +10715,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003037",
+  "id": "50000000-0000-0000-0004-000000003039",
   "word": "vue",
   "base_translation": "view",
   "meanings": [
@@ -10618,7 +10730,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003038",
+  "id": "50000000-0000-0000-0004-000000003040",
   "word": "magnifique",
   "base_translation": "magnificent; beautiful",
   "meanings": [
@@ -10634,7 +10746,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003039",
+  "id": "50000000-0000-0000-0004-000000003041",
   "word": "funiculaire",
   "base_translation": "funicular (cable railway up a hill)",
   "meanings": [
@@ -10649,7 +10761,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003040",
+  "id": "50000000-0000-0000-0004-000000003042",
   "word": "gentil",
   "base_translation": "kind; nice",
   "meanings": [
@@ -10665,43 +10777,13 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "idiom_explanation": null
  },
  {
-  "id": "50000000-0000-0000-0004-000000003041",
+  "id": "50000000-0000-0000-0004-000000003043",
   "word": "Fourvière",
   "base_translation": "Fourvière (hill and basilica in Lyon)",
   "meanings": [
    "Fourvière (hill and basilica in Lyon)"
   ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0004-000000003042",
-  "word": "Saint-Jean",
-  "base_translation": "Saint-Jean (cathedral and old district of Lyon)",
-  "meanings": [
-   "Saint-Jean (cathedral and old district of Lyon)"
-  ],
-  "part_of_speech": "noun",
-  "gender": null,
-  "register": "Courant",
-  "ipa_pronunciation": null,
-  "is_idiom": false,
-  "is_slang": false,
-  "idiom_explanation": null
- },
- {
-  "id": "50000000-0000-0000-0004-000000003043",
-  "word": "Saône",
-  "base_translation": "the Saône (river in Lyon)",
-  "meanings": [
-   "the Saône (river in Lyon)"
-  ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -10711,12 +10793,42 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
  },
  {
   "id": "50000000-0000-0000-0004-000000003044",
+  "word": "Saint-Jean",
+  "base_translation": "Saint-Jean (cathedral and old district of Lyon)",
+  "meanings": [
+   "Saint-Jean (cathedral and old district of Lyon)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000003045",
+  "word": "Saône",
+  "base_translation": "the Saône (river in Lyon)",
+  "meanings": [
+   "the Saône (river in Lyon)"
+  ],
+  "part_of_speech": "proper noun",
+  "gender": null,
+  "register": "Courant",
+  "ipa_pronunciation": null,
+  "is_idiom": false,
+  "is_slang": false,
+  "idiom_explanation": null
+ },
+ {
+  "id": "50000000-0000-0000-0004-000000003046",
   "word": "Vieux Lyon",
   "base_translation": "Vieux Lyon (the old town of Lyon)",
   "meanings": [
    "Vieux Lyon (the old town of Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -11015,8 +11127,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "word": "livre",
   "base_translation": "half a kilo (une livre; also: le livre = book)",
   "meanings": [
-   "half a kilo (une livre",
-   "also: le livre = book)"
+   "half a kilo (une livre; also: le livre = book)"
   ],
   "part_of_speech": "noun",
   "gender": "feminine",
@@ -11520,7 +11631,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Croix-Rousse (hill neighbourhood in Lyon)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -12372,7 +12483,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "Annecy (town on a lake in the Alps)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,
@@ -12387,7 +12498,7 @@ export const UNIT_VOCABULARY: VocabularyWord[] = [
   "meanings": [
    "São Paulo (city in Brazil)"
   ],
-  "part_of_speech": "noun",
+  "part_of_speech": "proper noun",
   "gender": null,
   "register": "Courant",
   "ipa_pronunciation": null,

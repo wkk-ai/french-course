@@ -124,11 +124,15 @@ export function ex(key: string) {
   }
 }
 
+/** Words only needed to read the story: in the dictionary, not in the brief or in Review. */
+export const STORY_GROUP = 'Also in the story'
+
 function briefBody(spec: UnitSpec): string {
   const out: string[] = [`What you will be able to do: ${spec.goal}`, '']
   let n = 1
-  out.push(`**${n++}. Words to learn first (meanings)**`, '', 'Read each word and its meaning before the grammar. Tap any French word later in the lesson to see it again.', '')
-  for (const group of spec.words) {
+  out.push(`**${n++}. Words to learn first (meanings)**`, '', 'The words this lesson is about. Read each one with its meaning; you can tap any word later to see it again.', '')
+  // Story-only words (names, numbers, one-off nouns) are left out: tap them in the reading instead.
+  for (const group of spec.words.filter((item) => item.group !== STORY_GROUP)) {
     out.push(`${group.group}:`)
     for (const word of group.items) out.push(`- *${word.fr}* = ${word.en}${word.note ? ` (${word.note})` : ''}`)
     out.push('')
@@ -153,7 +157,14 @@ export function buildUnitLesson(spec: UnitSpec, vocabulary: VocabularyWord[]): L
   const reading = readingParagraphs(spec.key, spec.reading, vocabulary)
   const lines = spec.dialogue.lines.map(([speaker, text], i) => conversationLine(speaker, text, `${spec.key}-l${i}`, vocabulary))
   const wordCount = spec.reading.join(' ').split(/\s+/).filter((w) => /[A-Za-zÀ-ÿ]/.test(w)).length
+  const byWord = new Map(vocabulary.map((word) => [word.word.normalize('NFC').toLowerCase(), word.id]))
+  const coreLemmaIds = spec.words
+    .filter((group) => group.group !== STORY_GROUP)
+    .flatMap((group) => group.items)
+    .map((word) => byWord.get(word.fr.normalize('NFC').toLowerCase()))
+    .filter((id): id is string => Boolean(id))
   return {
+    coreLemmaIds: [...new Set(coreLemmaIds)],
     brief: { title: spec.title, body: briefBody(spec), ruleSlugs: spec.ruleSlugs ?? [] },
     reading,
     conversation: { title: spec.dialogue.title, setting: spec.dialogue.setting, lines },
