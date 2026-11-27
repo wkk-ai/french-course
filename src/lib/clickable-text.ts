@@ -775,13 +775,23 @@ const IRREGULAR_PARTICIPLES: Record<string, string> = {
   connu: 'connaître', 'vécu': 'vivre', ouvert: 'ouvrir', offert: 'offrir', couvert: 'couvrir',
   souffert: 'souffrir', suivi: 'suivre', ri: 'rire', souri: 'sourire', plu: 'plaire', cru: 'croire',
 }
+/** Participles that take être; they must not open parti (party), mort (dead) or né as other words. */
+const ETRE_PARTICIPLES: Record<string, string> = {
+  'allé': 'aller', venu: 'venir', 'arrivé': 'arriver', parti: 'partir', 'resté': 'rester', 'rentré': 'rentrer',
+  sorti: 'sortir', 'entré': 'entrer', 'monté': 'monter', descendu: 'descendre', 'tombé': 'tomber',
+  'retourné': 'retourner', revenu: 'revenir', devenu: 'devenir', 'né': 'naître', mort: 'mourir', reparti: 'repartir',
+  'passé': 'passer', 'remonté': 'remonter', redescendu: 'redescendre',
+}
+const ETRE_AUX = new Set(['suis', 'es', 'est', 'sommes', 'êtes', 'sont', 'êtes-vous', 'es-tu', 'est-il', 'est-elle', 'sommes-nous', 'sont-ils', 'sont-elles'])
 const AVOIR_AUX = new Set(['ai', 'as', 'a', 'avons', 'avez', 'ont', 'avez-vous', 'as-tu', 'a-t-il', 'a-t-elle', 'avons-nous', 'ont-ils', 'ont-elles'])
-const BETWEEN_AUX = new Set(['pas', 'jamais', 'rien', 'déjà', 'bien', 'mal', 'tout', 'encore', 'trop', 'beaucoup', 'plus', 'toujours', 'souvent', 'vraiment', 'aussi', 'assez', 'enfin', '-', '–', 'vous', 'tu', 'il', 'elle', 'on', 'nous', 'ils', 'elles', 't'])
+const BETWEEN_AUX = new Set(['pas', 'jamais', 'rien', 'déjà', 'bien', 'mal', 'tout', 'encore', 'trop', 'beaucoup', 'plus', 'toujours', 'souvent', 'vraiment', 'aussi', 'assez', 'enfin', '-', '–', 'vous', 'tu', 'il', 'elle', 'on', 'nous', 'ils', 'elles', 't', 'y', 'en'])
 
-function isAvoirAux(text: string) {
+function auxOf(text: string): 'avoir' | 'être' | null {
   const key = normalizeLookup(text)
   const base = key.replace(/^(j|n|l|m|t|s|qu)'/, '').replace(/^(n|l)'/, '')
-  return AVOIR_AUX.has(key) || AVOIR_AUX.has(base)
+  if (AVOIR_AUX.has(key) || AVOIR_AUX.has(base)) return 'avoir'
+  if (ETRE_AUX.has(key) || ETRE_AUX.has(base)) return 'être'
+  return null
 }
 
 /** After avoir (j'ai reçu, nous avons été), a participle belongs to its verb, not to a look-alike noun. */
@@ -792,8 +802,14 @@ function participleVerbs(tokens: WordToken[], lookup: Map<string, string>, vocab
     let back = index - 1
     let steps = 0
     while (back >= 0 && steps < 4 && BETWEEN_AUX.has(normalizeLookup(tokens[back].text))) { back -= 1; steps += 1 }
-    if (back < 0 || !isAvoirAux(tokens[back].text)) return token
+    const aux = back >= 0 ? auxOf(tokens[back].text) : null
+    if (!aux) return token
     const word = normalizeLookup(token.text)
+    if (aux === 'être') {
+      const root = ETRE_PARTICIPLES[word] ?? ETRE_PARTICIPLES[word.replace(/(e|s|es)$/, '')]
+      const id = root ? lookup.get(normalizeLookup(root)) : undefined
+      return isVerb(id) ? { ...token, lemmaId: id, syntax: syntaxForLemma(id, vocabularyById) } : token
+    }
     const candidates: string[] = []
     if (IRREGULAR_PARTICIPLES[word]) candidates.push(IRREGULAR_PARTICIPLES[word])
     const m = word.match(/^(.+?)(é|ée|és|ées)$/)
