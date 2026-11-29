@@ -153,6 +153,7 @@ const PRIORITY_FORMS: [string, string[]][] = [
   ['préparer', ['prépare', 'prépares', 'préparons', 'préparez', 'préparent']],
   ['écrire', ['écris', 'écrit', 'écrivons', 'écrivez', 'écrivent']],
   ['se souvenir', ['souviens', 'souvient', 'souvenons', 'souvenez', 'souviennent', 'souvenais', 'souvenait']],
+  ['gérer', ['gère', 'gères', 'gèrent']],
   ['reprendre', ['reprends', 'reprend', 'reprenons', 'reprenez', 'reprennent', 'repris']],
 ]
 
@@ -827,6 +828,43 @@ function participleVerbs(tokens: WordToken[], lookup: Map<string, string>, vocab
   })
 }
 
+/** Dictionary words for object pronouns. Their text never matches a token, so they never hijack the articles. */
+export const OBJECT_PRONOUN_WORDS = {
+  cod: 'le / la / les (pronoun)',
+  coi: 'lui / leur (pronoun)',
+  en: 'en (pronoun)',
+} as const
+const OBJECT_PRONOUN_OF: Record<string, keyof typeof OBJECT_PRONOUN_WORDS> = { le: 'cod', la: 'cod', les: 'cod', leur: 'coi', en: 'en' }
+const BEFORE_OBJECT = new Set(['je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'ne', "n'", 'me', 'te', 'se', "m'", "t'", "s'", 'y', 'le', 'la', 'les', 'lui', 'leur', '-', '–'])
+const BETWEEN_OBJECT = new Set(['me', 'te', 'se', 'nous', 'vous', 'lui', 'leur', 'y', 'en', 'le', 'la', 'les', "m'", "t'", "s'", "l'", '-', '–'])
+
+/** Je le prends, je leur téléphone, il y en a: these are pronouns before a verb, not "the", "their" or "in". */
+function objectPronouns(tokens: WordToken[], vocabularyById: Map<string, VocabularyWord>) {
+  const idOf: Partial<Record<keyof typeof OBJECT_PRONOUN_WORDS, string>> = {}
+  for (const word of vocabularyById.values()) {
+    for (const [kind, text] of Object.entries(OBJECT_PRONOUN_WORDS)) if (word.word === text) idOf[kind as keyof typeof OBJECT_PRONOUN_WORDS] = word.id
+  }
+  if (!Object.keys(idOf).length) return tokens
+  const isVerb = (id: string | undefined) => !!id && /verb/i.test(vocabularyById.get(id)?.part_of_speech ?? '')
+  return tokens.map((token, index) => {
+    const raw = normalizeLookup(token.text)
+    const elided = raw.match(/^(j|n|m|t|s|qu)'(en)$/)
+    const word = elided ? elided[2] : raw
+    const kind = OBJECT_PRONOUN_OF[word]
+    if (!kind || !idOf[kind]) return token
+    let next = index + 1
+    while (next < tokens.length && BETWEEN_OBJECT.has(normalizeLookup(tokens[next].text))) next += 1
+    const after = tokens[next]
+    if (!after || !isVerb(after.lemmaId) || /ant$/.test(normalizeLookup(after.text))) return token
+    const prev = index > 0 ? normalizeLookup(tokens[index - 1].text) : ''
+    const beforeInfinitive = kind !== 'coi' && isVerb(tokens[index - 1]?.lemmaId) && /(er|ir|re|oir)$/.test(normalizeLookup(after.text))
+    const prevOk = !!elided || index === 0 || BEFORE_OBJECT.has(prev) || beforeInfinitive
+    if (!prevOk) return token
+    const id = idOf[kind]!
+    return { ...token, lemmaId: id, syntax: syntaxForLemma(id, vocabularyById) }
+  })
+}
+
 /** Merge multi-word idioms and attach missing lemmaIds from vocabulary. */
 export function enrichTokens(tokens: WordToken[], vocabulary: VocabularyWord[]): WordToken[] {
   const lookup = buildLemmaLookup(vocabulary)
@@ -915,7 +953,7 @@ export function enrichTokens(tokens: WordToken[], vocabulary: VocabularyWord[]):
     i += 1
   }
 
-  return participleVerbs(merged, lookup, vocabularyById)
+  return objectPronouns(participleVerbs(merged, lookup, vocabularyById), vocabularyById)
 }
 
 /** Rebuild French text from stored tokens using the same spacing as the lesson screen. */
