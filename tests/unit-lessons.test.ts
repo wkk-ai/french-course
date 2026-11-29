@@ -153,3 +153,14 @@ test('participles after être open their movement verb', async () => {
   assert.equal(lemmaOf('Elle est allée à Paris.', 'allée'), 'aller')
   assert.equal(lemmaOf('Il est très fatigué.', 'fatigué'), lemmaOf('Je suis fatigué.', 'fatigué'))
 })
+
+test('object pronouns before a verb open the pronoun, articles stay articles', async () => {
+  const { resolveUnitLesson } = await import('../src/lib/units/lessons')
+  const { BUNDLED_VOCABULARY } = await import('../src/lib/bundled-vocabulary')
+  const lesson = resolveUnitLesson('22222222-0000-0000-0000-000000001101')!
+  const byId = new Map(BUNDLED_VOCABULARY.map((w) => [w.id, w.word]))
+  const tokens = lesson.reading!.flatMap((p) => p.tokens)
+  const words = tokens.map((t, i) => `${t.text}|${tokens[i + 1]?.text}|${t.lemmaId ? byId.get(t.lemmaId) : ''}`)
+  assert.ok(words.some((w) => w.startsWith('le|prends') === false && /^le\|(porter|descendre|laisser)/.test(w) && w.endsWith('(pronoun)')))
+  assert.ok(words.some((w) => w.startsWith('le|canapé|') && !w.endsWith('(pronoun)')))
+})
