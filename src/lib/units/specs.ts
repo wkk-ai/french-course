@@ -89,7 +89,8 @@ function wordId(key: string, index: number): string {
 }
 
 /** Dictionary entries for every word the hand-written units teach. Written to index.generated.ts by scripts/emit-unit-index.ts. */
-export const UNIT_VOCABULARY_SOURCE: VocabularyWord[] = UNIT_SPECS.flatMap((spec) =>
+export function specVocabulary(spec: UnitSpec): VocabularyWord[] {
+  return (
   spec.words
     .flatMap((group) => group.items.map((item) => ({ ...item, story: group.group === 'Also in the story' })))
     .map((word, index) => ({
@@ -106,5 +107,8 @@ export const UNIT_VOCABULARY_SOURCE: VocabularyWord[] = UNIT_SPECS.flatMap((spec
       is_idiom: word.pos === 'phrase',
       is_slang: false,
       idiom_explanation: null,
-    })),
-)
+    }))
+  )
+}
+
+export const UNIT_VOCABULARY_SOURCE: VocabularyWord[] = UNIT_SPECS.flatMap(specVocabulary)
