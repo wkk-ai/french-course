@@ -43,3 +43,17 @@ and note them here in the "New facts" list of your report.
 - Sep 2026 arrival · Oct–Nov work, class, Paris weekend, Ana's visit, Annecy trip planned · Dec 2026 Chloé moves,
   Festival of Lights (8 Dec), Christmas Eve at Chloé's with the neighbours.
 - From Module 12 follow the month given in docs/SYLLABUS_12_36.md.
+
+## Facts added by Modules 12–33 (keep consistent)
+
+- **Madame Bernard:** birth name Morel (Bernard = nom d'usage); husband Jean dreamt of Brazil; studied philosophy in terminale; read Maupassant at lycée and gave Lucas her collection (Apr 2028); short white hair, looks strict, generous; flower boxes at her window. Great-grandfather Claude Rey, canut, born Lyon 3 Mar 1865. Grandchildren **Léa (11) and Noé (9 in Apr 2027)** are Julie's children.
+- **Thomas (Montréal):** partner Geneviève, children **Rosalie (10) and Samuel (7)**.
+- **Lucas:** rent 714 €; CDI signed 2026; home insurance since 2026; GP Dr Leroy (flu Feb 2027); titre de séjour expires Feb 2029, renewal filed 14 Nov 2028; passport valid to 2031; mock C1 on 28 Oct 2028; heating broke 18 Dec 2028, fixed 22 Dec; letting agency manages his flat from 1 Jan 2029.
+- **Hugo:** licence in IT; studio at the Croix-Rousse (owner Mme Perrin); mother in Grenoble; birthday party 20 May 2028 (friend Yanis); wants to be tech lead; "développeur confirmé" from 1 Jan 2029 (avenant signed 15 Dec 2028).
+- **Chloé:** sold her skis before moving; renews her titre de séjour spring 2029; Canadian passport expires 2029.
+- **Inès:** did prépa; "always checks everything"; runs steering committees alone by June 2029.
+- **Others:** Ana's boyfriend Pedro; Awa Sarr from Dakar; Rafael's wedding 16 Oct 2027; Marco can vote in municipal + European elections; Nadia's neighbourhood association (newsletter); Madame Petit at the régie; Monsieur Faure (4th floor); Monsieur Roux (letting agent); Greta (architect) new flat at the Croix-Rousse, lease signed 1 Dec 2028 (Visale); Clément (designer, joined Jul 2028); CEO Madame Hélène Fabre; journalist Romain Delorme.
+- **Sophie:** book club Saturdays (Apr + Oct 2028), café philo Saturdays in July 2028; Sophie and Lucas still say vous.
+- **Work timeline:** cloud migration + outage; Garnier delivery slipped to 12 May 2028; Garnier app update 20 Oct 2028 (retro 23 Oct); Projet Atlas kick-off 4 Sep 2028, first release 15 Dec 2028, documents area 19 Jan 2029; annual reviews in September.
+- **Fiction:** Gazette de la Presqu'île ("Grand format" from Jan 2029); all companies and press texts are invented.
+- **Modules 34–36 (Feb–Apr 2029):** Brussels client (Nathalie Dubois, vous) and Lausanne partner (Julien Rochat, vous); Lucas's title "responsable d'équipe"; Awa Sarr returns 14 Feb 2029 with Didier Kouassi (Ivorian, tu); Chloé's cousin Émilie LeBlanc (Acadian, Moncton); Alliance française francophonie evening 24 Feb 2029. Madame Bernard writes the family book « Les Rey de la Croix-Rousse » in March 2029 and gives Lucas a bound copy at the April party. Madame Durand leaves in June 2029 for Paris; Lucas takes over her post from 1 July 2029; new residence permit ready 27 Apr 2029; Sophie's final exam passed 24 Apr; Sophie and Lucas switch to tu at the party.

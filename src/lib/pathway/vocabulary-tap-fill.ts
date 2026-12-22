@@ -440,4 +440,10 @@ export const TAP_FILL_VOCABULARY: VocabularyWord[] = [
   v(969, 'consonnes', 'consonants', 'noun', 'feminine'),
   v(970, 'consonne', 'consonant', 'noun', 'feminine'),
   v(971, 'malade', 'sick / ill', 'adjective'),
+  v(972, 'A1', 'level A1 (European language scale: A = beginner, B = independent, C = advanced)', 'proper noun'),
+  v(973, 'A2', 'level A2 (European language scale: A = beginner, B = independent, C = advanced)', 'proper noun'),
+  v(974, 'B1', 'level B1 (European language scale: A = beginner, B = independent, C = advanced)', 'proper noun'),
+  v(975, 'B2', 'level B2 (European language scale: A = beginner, B = independent, C = advanced)', 'proper noun'),
+  v(976, 'C1', 'level C1 (European language scale: A = beginner, B = independent, C = advanced)', 'proper noun'),
+  v(977, 'C2', 'level C2 (European language scale: A = beginner, B = independent, C = advanced)', 'proper noun'),
 ]

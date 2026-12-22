@@ -17,8 +17,10 @@ export function dedupeVocabularySurfaces(words: VocabularyWord[]): VocabularyWor
       [...word.word].length === 1 && /[A-Za-zÀ-ÿ]/.test(word.word)
         ? `letter:${word.word}`
         : word.word.normalize('NFC').toLowerCase().replace(/’/g, "'")
-    if (seen.has(key)) continue
-    seen.add(key)
+    // A verb and a noun can share a spelling (conseiller = to advise / an adviser): keep both, so the verb's forms tap.
+    const fullKey = word.part_of_speech === 'verb' ? `${key}:verb` : key
+    if (seen.has(fullKey)) continue
+    seen.add(fullKey)
     out.push(word)
   }
   return out

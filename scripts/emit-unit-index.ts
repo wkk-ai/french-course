@@ -5,6 +5,29 @@
  */
 import { writeFileSync } from 'node:fs'
 import { UNIT_SPECS, UNIT_VOCABULARY_SOURCE } from '../src/lib/units/specs'
+import type { UnitSpec } from '../src/lib/units/kit'
+import { estimateLessonMinutes } from '../src/lib/streak'
+
+function countWords(text: string): number {
+  return text.split(/\s+/).filter((word) => /[A-Za-zÀ-ÿ]/.test(word)).length
+}
+
+/** Honest "~N min" from the unit's raw content (cheap: no tokenizing, so Home builds fast). */
+export function specMinutes(spec: UnitSpec): number {
+  const brief = [
+    spec.goal,
+    ...spec.words.flatMap((group) => group.items.map((item) => `${item.fr} ${item.en}`)),
+    ...spec.chunks.flat(),
+    ...spec.sections.flatMap((section) => [section.title, ...section.lines]),
+    ...spec.traps,
+  ].join(' ')
+  return estimateLessonMinutes({
+    briefWords: countWords(brief),
+    readingWords: countWords(spec.reading.join(' ')),
+    dialogueLines: spec.dialogue.lines.length,
+    exercises: spec.exercises.length,
+  })
+}
 
 export function unitIndexSource(): string {
   return [
@@ -16,6 +39,9 @@ export function unitIndexSource(): string {
     '',
     '/** Home titles for hand-written units. */',
     `export const HAND_WRITTEN_UNIT_TITLES: Record<string, { title?: string; focus?: string }> = ${JSON.stringify(Object.fromEntries(UNIT_SPECS.filter((spec) => spec.homeTitle || spec.homeFocus).map((spec) => [spec.id, { title: spec.homeTitle, focus: spec.homeFocus }])), null, 2)}`,
+    '',
+    '/** Estimated minutes per hand-written unit (from scripts/emit-unit-index.ts). */',
+    `export const HAND_WRITTEN_UNIT_MINUTES: Record<string, number> = ${JSON.stringify(Object.fromEntries(UNIT_SPECS.map((spec) => [spec.id, specMinutes(spec)])), null, 2)}`,
     '',
     '/** Modules that are fully hand-written (no "Draft" label). Module 1 was written by hand before the unit kit. */',
     'export const REWRITTEN_MODULE_ORDERS = new Set<number>([1])',

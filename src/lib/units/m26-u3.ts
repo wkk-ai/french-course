@@ -1,0 +1,191 @@
+// Sources (WebSearch only; verlan and slang meanings):
+// https://en.wikipedia.org/wiki/Verlan (verlan reverses the syllables of a word; the name comes from « l’envers »)
+// https://blog.duolingo.com/verlan-french-slang-words/ (common verlan words: ouf, relou, chelou, meuf, teuf, vénère, zarbi)
+// https://www.connexionfrance.com/article/Mag/Language/Jourbon!-What-is-France-s-backwards-slang-Verlan (what verlan is, everyday examples)
+// https://usa.francealumni.fr/en/learn-french/get-your-verlan-on-the-basics-of-this-french-slang-25571 (basics of verlan)
+// https://www.digischool.fr/articles/fle/francais-familier-argot-quotidien/ (everyday familiar words: mec, pote, kiffer, la flemme, bosser)
+// https://en.wikibooks.org/wiki/French/Appendices/Slang (French slang list)
+// No other real-world facts. Cast: docs/CAST.md and Module 18 unit 3 (Hugo lives in a furnished studio on the 5th floor, no lift,
+// in the Croix-Rousse); Inès (tu); Madame Durand (manager, vous); client Monsieur Garnier. Module 26 units 1–2 (bosser, idioms).
+// New cast facts: Hugo celebrates his birthday on Saturday 20 May 2028 (age not given); his friend Yanis.
+// Calendar check: 20 May 2028 is a Saturday.
+import { ex, type UnitSpec } from '@/lib/units/kit'
+
+const e = ex('m26u3')
+
+export const M26U3: UnitSpec = {
+  id: '22222222-0000-0000-0000-000000002603',
+  key: 'm26u3',
+  homeTitle: 'C’est ouf, cette teuf',
+  homeFocus: 'Slang and verlan decoder (ouf, relou, chelou, meuf): understand, don’t overuse',
+  title: 'Slang and verlan: a decoder',
+  goal: 'decode the most common verlan words and everyday slang, answer people who use them, and know why you should understand them more than use them.',
+  words: [
+    {
+      group: 'Verlan (the word turned back to front)',
+      items: [
+        { fr: 'verlan', en: 'back slang: the syllables of a word are reversed (from l’envers = the reverse)', pos: 'noun', gender: 'masculine' },
+        { fr: 'ouf', en: 'crazy; amazing (verlan of fou) — c’est ouf = it’s crazy / amazing', pos: 'adjective', example: ['C’est ouf, cette vue !', 'This view is amazing!'] },
+        { fr: 'relou', en: 'annoying; tiresome (verlan of lourd)', pos: 'adjective' },
+        { fr: 'chelou', en: 'weird; dodgy (verlan of louche)', pos: 'adjective' },
+        { fr: 'meuf', en: 'woman; girlfriend (verlan of femme) — very familiar, can sound rude', pos: 'noun', gender: 'feminine' },
+        { fr: 'teuf', en: 'party (verlan of fête)', pos: 'noun', gender: 'feminine' },
+        { fr: 'vénère', en: 'angry; wound up (verlan of énervé)', pos: 'adjective' },
+        { fr: 'zarbi', en: 'weird (verlan of bizarre)', pos: 'adjective' },
+      ],
+    },
+    {
+      group: 'Everyday slang (argot)',
+      items: [
+        { fr: 'argot', en: 'slang', pos: 'noun', gender: 'masculine' },
+        { fr: 'mec', en: 'guy (familier)', pos: 'noun', gender: 'masculine' },
+        { fr: 'pote', en: 'mate; buddy (familier)', pos: 'noun', gender: 'masculine' },
+        { fr: 'kiffer', en: 'to love; to be really into (familier)', pos: 'verb', example: ['Je kiffe cette musique.', 'I love this music.'] },
+        { fr: 'kiffer grave', en: 'to totally love (familier: grave = totally)', pos: 'phrase' },
+        { fr: 'avoir la flemme', en: 'to not be bothered; to feel too lazy (avoir la flemme de + infinitive)', pos: 'phrase', example: ['J’ai la flemme de sortir.', 'I can’t be bothered to go out.'] },
+      ],
+    },
+    {
+      group: 'Also in the story',
+      items: [
+        { fr: 'Yanis', en: 'Yanis (a friend of Hugo’s)', pos: 'noun' },
+        { fr: 'vingtaine', en: 'about twenty (une vingtaine de = about twenty)', pos: 'noun', gender: 'feminine' },
+        { fr: 'garçon', en: 'boy; young man', pos: 'noun', gender: 'masculine' },
+        { fr: 'électro', en: 'electronic music; electro', pos: 'noun', gender: 'feminine' },
+        { fr: 'à voix basse', en: 'in a low voice; quietly', pos: 'phrase' },
+        { fr: 'du dessous', en: 'downstairs; below (le voisin du dessous = the downstairs neighbour)', pos: 'phrase' },
+        { fr: 'taper', en: 'to bang; to hit; to knock', pos: 'verb' },
+        { fr: 'plafond', en: 'ceiling', pos: 'noun', gender: 'masculine' },
+        { fr: 'chapeau', en: 'hat', pos: 'noun', gender: 'masculine' },
+        { fr: 'bosser', en: 'to work (familier for travailler)', pos: 'verb' },
+        { fr: 'la flemme', en: 'laziness; can’t-be-bothered feeling (avoir la flemme = to not be bothered)', pos: 'phrase' },
+        { fr: 'à part', en: 'aside (prendre quelqu’un à part = to take someone aside)', pos: 'phrase' },
+        { fr: 'd’ailleurs', en: 'by the way; in fact; besides', pos: 'phrase' },
+        { fr: 'inverser', en: 'to reverse; to swap round', pos: 'verb' },
+        { fr: 'syllabe', en: 'syllable', pos: 'noun', gender: 'feminine' },
+        { fr: 'à l’envers', en: 'backwards; the wrong way round; inside out', pos: 'phrase' },
+        { fr: 'envers', en: 'the reverse side (à l’envers = backwards)', pos: 'noun', gender: 'masculine' },
+        { fr: 'fou', en: 'crazy; mad (feminine: folle)', pos: 'adjective' },
+        { fr: 'pénible', en: 'tiresome; annoying; hard to bear', pos: 'adjective' },
+        { fr: 'louche', en: 'shady; dodgy; suspicious', pos: 'adjective' },
+        { fr: 'suspect', en: 'suspicious; suspect', pos: 'adjective' },
+        { fr: 'copine', en: 'girlfriend; female friend', pos: 'noun', gender: 'feminine' },
+        { fr: 'énervé', en: 'angry; irritated; wound up', pos: 'adjective' },
+        { fr: 'obligé', en: 'obliged (être obligé de = to have to)', pos: 'adjective' },
+        { fr: 'vexer', en: 'to offend; to hurt someone’s feelings', pos: 'verb' },
+        { fr: 'poche', en: 'pocket', pos: 'noun', gender: 'feminine' },
+        { fr: 'simplement', en: 'simply; just', pos: 'adverb' },
+        { fr: 'envie', en: 'wish; desire (avoir envie de = to feel like)', pos: 'noun', gender: 'feminine' },
+        { fr: 'effort', en: 'effort', pos: 'noun', gender: 'masculine' },
+        { fr: 'trop fort', en: 'brilliant! amazing! (familier; trop = very)', pos: 'phrase' },
+      ],
+    },
+  ],
+  chunks: [
+    ['C’est ouf !', 'It’s crazy! / It’s amazing!'],
+    ['Il est un peu chelou.', 'He’s a bit weird.'],
+    ['Il est relou.', 'He’s annoying.'],
+    ['J’ai la flemme.', 'I can’t be bothered.'],
+    ['Je kiffe grave.', 'I totally love it.'],
+    ['C’est du verlan.', 'It’s verlan (back slang).'],
+    ['Pardon, je suis perdu. Ça veut dire quoi ?', 'Sorry, I’m lost. What does that mean?'],
+  ],
+  sections: [
+    {
+      title: 'How verlan works',
+      lines: [
+        '**Split the word into syllables, then swap them**: *louche* → *lou-che* → *che-lou* → ***chelou***. *lourd* → ***relou***. *bizarre* → *bi-zarre* → ***zarbi***. *énervé* → ***vénère***.',
+        'One-syllable words are turned around by sound: *fou* → ***ouf***, *fête* → ***teuf***, *femme* → ***meuf***.',
+        'The name itself is verlan: *l’envers* (the reverse) → *vers-l’en* → ***verlan***.',
+        'To decode a strange word, **say it backwards** and listen: *ouf* → *fou* (crazy).',
+      ],
+    },
+    {
+      title: 'Slang that is not verlan',
+      lines: [
+        'Many familiar words are just different words: *un mec* (a guy), *un pote* (a mate), *bosser* (to work), *le boulot* (work).',
+        '*kiffer* is a regular -er verb: *je kiffe, tu kiffes, j’ai kiffé*. With *grave* (= totally): *Je kiffe grave !*',
+        '*avoir la flemme* (de + infinitive): *J’ai la flemme de redescendre.* (I can’t be bothered to go back down.)',
+        'In familiar speech, *trop* often means **very**, not “too”: *C’est trop bien !* = It’s really great!',
+      ],
+    },
+    {
+      title: 'Understand it, don’t overuse it',
+      lines: [
+        'You will hear slang with friends, at parties, in films and series. **Understanding it** is the goal.',
+        'Using it is risky: from a learner it can sound **forced**, and some words (*meuf*) can sound **disrespectful**.',
+        '**Never at work** or in an email. The best answer to slang is often in the registre courant: *C’est ouf !* → *Oui, c’est incroyable !*',
+      ],
+    },
+  ],
+  traps: [
+    '*Ouf !* alone is also an old, normal interjection: **phew!** (*Ouf, j’ai fini !*). *C’est ouf* = it’s crazy.',
+    '*C’est trop bien* does not mean “too good”: in familiar French, *trop* = very.',
+    '*J’ai le flemme* is wrong: *la flemme* is feminine → *j’ai la flemme*.',
+    'Past of *kiffer*: *j’ai kiffé* (with *avoir*), never *j’ai kiffer*.',
+    'Do not use *meuf*, *mec* or *relou* with a client or a manager, even as a joke.',
+  ],
+  reading: [
+    'Le samedi 20 mai 2028, Hugo fête son anniversaire dans son studio de la Croix-Rousse, au cinquième étage, sans ascenseur. Lucas et Inès montent l’escalier avec un gâteau au chocolat. En haut, la musique est forte et le studio est plein : il y a une vingtaine de personnes, surtout des amis de Hugo.',
+    'Un grand garçon ouvre la porte. Il dit : « Salut ! Moi, c’est Yanis. Entrez, la teuf a déjà commencé ! Vous kiffez l’électro ? » Lucas sourit, mais il n’est pas sûr d’avoir compris. Inès lui explique à voix basse : « La teuf, c’est la fête. C’est du verlan. Et kiffer, c’est aimer beaucoup. »',
+    'Pendant une heure, Lucas écoute les conversations autour de lui. Les phrases vont très vite :\n- C’est ouf, cette vue sur Lyon !\n- Le voisin du dessous est relou, il tape déjà au plafond.\n- Tu as vu le mec avec le chapeau ? Il est un peu chelou.\n- Ma meuf arrive plus tard, elle bosse ce soir.\n- J’ai la flemme de redescendre les cinq étages !',
+    'Lucas comprend les mots familiers comme « bosser », mais pas les autres. Il prend Inès à part. Il dit : « Pardon, je suis perdu. Ouf, relou, chelou, meuf, ça veut dire quoi ? » Inès rit et prend une serviette en papier. Elle dit : « Le verlan, c’est simple : on inverse les syllabes. D’ailleurs, verlan, c’est l’envers à l’envers ! » Puis elle écrit une petite liste :\n- fou, ouf : incroyable\n- lourd, relou : pénible\n- louche, chelou : bizarre, un peu suspect\n- femme, meuf : une femme, une copine\n- fête, teuf : une fête\n- énervé, vénère : en colère',
+    'Elle ajoute : « Attention, ces mots sont très familiers. Tu dois les comprendre, mais tu n’es pas obligé de les utiliser. Le mot meuf, par exemple, peut vexer. Et jamais au bureau ! » Lucas garde la serviette dans sa poche, comme un petit dictionnaire.',
+    'À minuit, Hugo coupe le gâteau. Lucas lève son verre et dit : « Joyeux anniversaire, Hugo ! Ta teuf est ouf ! » Tout le monde applaudit. Yanis crie : « Trop fort, le chef de Hugo parle verlan ! » Le lundi suivant, au bureau, Lucas pense à la serviette et à la règle d’Inès. Quand Madame Durand lui demande comment s’est passé son week-end, il répond simplement : « Très bien, merci. C’était une soirée incroyable. »',
+  ],
+  dialogue: {
+    title: 'Le lendemain de la teuf',
+    setting: 'Monday morning, Hugo asks Lucas about the party. Team members: tu.',
+    lines: [
+      ['Hugo', 'Alors, ma teuf, tu as kiffé ?'],
+      ['Lucas', 'Oui, c’était super. Enfin… c’était ouf, comme vous dites !'],
+      ['Hugo', 'Carrément ! Mais tu as tout compris, avec mes potes ?'],
+      ['Lucas', 'Pas tout. Inès m’a aidé. « Chelou », par exemple, je ne connaissais pas.'],
+      ['Hugo', 'C’est « louche » à l’envers. Ça veut dire bizarre, un peu suspect.'],
+      ['Lucas', 'Et « relou », c’est « lourd » ?'],
+      ['Hugo', 'Exactement. Quelqu’un de relou, il est pénible.'],
+      ['Lucas', 'Je peux le dire en réunion, avec monsieur Garnier ?'],
+      ['Hugo', 'Surtout pas ! Avec un client, on reste dans le registre courant.'],
+      ['Lucas', 'D’accord. Et « la flemme », c’est du verlan aussi ?'],
+      ['Hugo', 'Non, c’est de l’argot normal. J’ai la flemme, ça veut dire que je n’ai pas envie de faire un effort.'],
+      ['Lucas', 'Comme moi ce matin, avec le rapport à finir.'],
+      ['Hugo', 'Allez, courage, chef ! Ce n’est pas la mer à boire.'],
+      ['Lucas', 'Tu vois, toi aussi, tu utilises des expressions de ta grand-mère !'],
+    ],
+  },
+  exercises: [
+    e.match(
+      [['ouf', 'crazy; amazing'], ['relou', 'annoying'], ['chelou', 'weird; dodgy'], ['une teuf', 'a party'], ['vénère', 'angry'], ['un pote', 'a mate']],
+      'Say the verlan word backwards to find the original: ouf → fou, relou → lourd, chelou → louche, teuf → fête, vénère → énervé.',
+    ),
+    e.read('« Le voisin du dessous est relou, il tape déjà au plafond. » What does it mean?', 'The downstairs neighbour is annoying, he is already banging on the ceiling.', ['The downstairs neighbour is heavy, he is already on the ceiling.', 'The upstairs neighbour is nice, he is already dancing.'], '*relou* = verlan of *lourd* → annoying; *du dessous* = downstairs.'),
+    e.read('« Tu as vu le mec avec le chapeau ? Il est un peu chelou. » What does it mean?', 'Did you see the guy with the hat? He is a bit weird.', ['Did you see the guy with the hat? He is a bit drunk.', 'Did you see my friend with the hat? He is very cool.'], '*un mec* = a guy; *chelou* = verlan of *louche* → weird, dodgy.'),
+    e.read('« J’ai la flemme de redescendre les cinq étages ! » What does it mean?', 'I can’t be bothered to go back down the five floors!', ['I am afraid of going back down the five floors!', 'I am too tired to go back up the five floors!'], '*avoir la flemme de* + infinitive = can’t be bothered to.'),
+    e.tf('Verlan reverses the syllables of a word.', true, '*louche* → *chelou*, *bizarre* → *zarbi*. Even *verlan* comes from *l’envers*.', 'meaning', 'grammar'),
+    e.tf('In « C’est trop bien ! », trop means “too much”.', false, 'In familiar French, *trop* = very: It’s really great!', 'meaning', 'grammar'),
+    e.mcq('What is the verlan of « fête »?', 'une teuf', ['une feut', 'une tefê'], '*fête* turned around by sound → *teuf*.', 'meaning'),
+    e.mcq('A friend says « Il était vénère ». He means…', 'He was angry.', ['He was venerable.', 'He was poisoned.'], '*vénère* = verlan of *énervé* (angry, wound up).', 'meaning'),
+    e.mcq('A friend says « C’est ouf ! » about a concert. The best answer in the registre courant is…', 'Oui, c’est incroyable !', ['Ouf, j’ai fini !', 'Oui, c’est relou !'], 'Answer slang with courant French. (*Ouf !* alone = phew!)', 'register'),
+    e.mcq('Which word should you NOT use about a woman you don’t know well?', 'meuf', ['femme', 'dame'], '*meuf* is very familiar and can sound disrespectful.', 'register'),
+    e.cloze('Ce mec est bizarre, il est un peu ___ . (verlan of louche)', ['chelou'], '*louche* → *chelou*.', 'meaning'),
+    e.cloze('Je n’ai pas envie de sortir ce soir, j’ai la ___ .', ['flemme'], '*avoir la flemme* = can’t be bothered.', 'meaning'),
+    e.cloze('Ce voisin qui frappe au plafond est vraiment ___ ! (verlan of lourd)', ['relou'], '*lourd* → *relou* (annoying).', 'meaning'),
+    e.cloze('Le verlan, c’est l’envers à l’___ !', ['envers'], '*à l’envers* = backwards; *verlan* comes from *l’envers*.', 'meaning'),
+    e.conj('kiffer', 'Présent', 'je', ['je kiffe', 'kiffe'], 'Regular -er verb: *je kiffe*.'),
+    e.conj('kiffer', 'Passé composé', 'tu', ['tu as kiffé', 'as kiffé', 'tu as kiffe'], '*avoir* + *kiffé*: *Tu as kiffé la soirée ?*'),
+    e.conj('bosser', 'Présent', 'elle', ['elle bosse', 'bosse'], '*Elle bosse ce soir.* (familier for *elle travaille*)'),
+    e.reply('At a party, someone says: « Tu kiffes l’électro ? » You don’t know the verb.', 'You ask:', 'Pardon, kiffer, ça veut dire quoi ?', ['Pardon, kiffer, ça dit quoi ?', 'Oui, je kiffer beaucoup.'], 'Repair phrase: *ça veut dire quoi ?*'),
+    e.reply('A friend texts: « On fait une teuf samedi, tu viens ? »', 'You answer:', 'Oui, avec plaisir ! C’est où ?', ['Oui, je fête une teuf samedi.', 'Je me permets de vous informer que je viendrai.'], 'Simple, friendly answer. The formal sentence sounds ironic with a friend.'),
+    e.register('On Monday, your manager (vous) asks about your weekend at a party.', 'Très bien, merci. C’était une soirée incroyable.', ['C’était ouf, j’ai kiffé grave !', 'La teuf était ouf, je kiffe grave !'], 'At work, answer in the registre courant. Slang stays with friends.'),
+    e.order('Le verlan inverse les syllabes des mots', 'Verlan reverses the syllables of words', 'Subject + verb + object.'),
+    e.order('J’ai la flemme de sortir ce soir', 'I can’t be bothered to go out tonight', '*avoir la flemme de* + infinitive.'),
+    e.toFrench('This guy is weird. (familiar, use verlan)', ['Ce mec est chelou', 'Ce mec il est chelou', 'Il est chelou, ce mec'], '*un mec* + *chelou* (verlan of *louche*).'),
+    e.toFrench('I can’t be bothered.', ['J’ai la flemme', "J'ai la flemme"], '*avoir la flemme*.'),
+    e.toFrench('I totally love this song. (familiar)', ['Je kiffe grave cette chanson', 'Je kiffe trop cette chanson', 'Je kiffe vraiment cette chanson', 'Je kiffe à fond cette chanson'], '*kiffer* + *grave* (= totally).'),
+    e.toEnglish('C’est ouf, cette vue !', ['This view is amazing', 'This view is crazy', 'This view is incredible', 'This view is insane', 'It’s amazing, this view', "It's amazing, this view", 'It’s crazy, this view', "It's crazy, this view", 'What an amazing view', 'What a view', 'The view is amazing', 'The view is crazy', 'The view is incredible'], '*ouf* = verlan of *fou*: crazy, amazing.'),
+    e.mcq('Spiral (unit 2): « Il m’a posé un lapin. » means…', 'He stood me up.', ['He gave me a rabbit.', 'He asked me a question.'], '*poser un lapin* = not to turn up.', 'spiral'),
+    e.mcq('Spiral (unit 1): Which is the registre familier version?', 'Je peux pas venir, j’ai trop de boulot.', ['Je ne peux pas venir, j’ai beaucoup de travail.', 'Je ne pourrai malheureusement pas me rendre à la réunion.'], 'Familier: no *ne*, *boulot*.', 'spiral'),
+    e.spot('Ce soir, j’ai le flemme de faire la cuisine.', 'le', '*la flemme* (feminine): *j’ai **la** flemme*.'),
+    e.spot('Hier, j’ai kiffer la musique de la teuf.', 'kiffer', 'Past participle: *j’ai **kiffé***.'),
+  ],
+}

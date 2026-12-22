@@ -139,7 +139,8 @@ function registerFrenchInflections(map: Map<string, string>, word: VocabularyWor
 
 const PRIORITY_FORMS: [string, string[]][] = [
   ['être', ['suis', 'es', 'est', 'sommes', 'êtes', 'sont', "n'est"]],
-  ['avoir', ['ai', 'as', 'a', 'avons', 'avez', 'ont', "j'ai"]],
+  ['avoir', ['ai', 'as', 'a', 'avons', 'avez', 'ont', "j'ai", 'avais', 'avait', 'avions', 'aviez', 'avaient', "j'avais"]],
+  ['petit', ['petits']],
   ['aller', ['vais', 'vas', 'va', 'allons', 'allez', 'vont']],
   ['faire', ['fais', 'fait', 'faisons', 'faites', 'font']],
   ['présenter', ['présente', 'présentes', 'présentent']],
@@ -401,7 +402,7 @@ export function buildLemmaLookup(vocabulary: VocabularyWord[]) {
       for (const form of ['un', 'une', 'des']) map.set(normalizeLookup(form), word.id)
     }
     if (word.word === 'mon') {
-      for (const form of ['mon', 'ma', 'mes', 'ton', 'ta', 'son', 'sa', 'ses', 'notre', 'votre', 'leur']) map.set(normalizeLookup(form), word.id)
+      for (const form of ['mon', 'ma', 'mes', 'ton', 'ta', 'son', 'sa', 'ses', 'notre', 'votre', 'leur']) if (!map.has(normalizeLookup(form))) map.set(normalizeLookup(form), word.id)
     }
     if (word.word === 'semaine') {
       for (const form of ['semaines']) map.set(normalizeLookup(form), word.id)
@@ -602,7 +603,8 @@ export function buildLemmaLookup(vocabulary: VocabularyWord[]) {
     }
   }
 
-  for (const word of vocabulary) {
+  const reflexiveFirst = [...vocabulary].sort((a, b) => Number(!/^(se |s'|s’)/.test(a.word)) - Number(!/^(se |s'|s’)/.test(b.word)))
+  for (const word of reflexiveFirst) {
     if (!isConjugableVerb(word)) continue
     const rows = conjugateVerb(word)
     // Gérondif (parlant) and passé simple (parla) taps resolve to the infinitive too.
@@ -760,9 +762,11 @@ let cachedPhrases: string[] = MULTIWORD
 /** Fixed list plus every dictionary entry written with a space (près de, en bas, São Paulo). Longest first. */
 function multiwordPhrases(vocabulary: VocabularyWord[]): string[] {
   if (cachedPhraseVocab === vocabulary) return cachedPhrases
+  // Short lowercase hyphen compounds (petite-fille, en-tête) are merged by the hyphen pass; as phrases they would eat "petite fille".
   const extra = vocabulary
+    .filter((word) => / /.test(word.word.trim()) || /[A-ZÀ-Ý]/.test(word.word) || word.word.split('-').length > 2)
     .map((word) => word.word.replace(/’/g, "'").replace(/-/g, ' ').trim())
-    .filter((word) => / /.test(word) && word.split(' ').length <= 4 && !/[…().,;:!?]/.test(word))
+    .filter((word) => / /.test(word) && word.split(' ').length <= 6 && !/[…().,;:!?]/.test(word))
   const all = [...new Set([...MULTIWORD, ...extra])]
   cachedPhrases = all.sort((a, b) => b.split(' ').length - a.split(' ').length)
   cachedPhraseVocab = vocabulary
@@ -889,7 +893,10 @@ export function enrichTokens(tokens: WordToken[], vocabulary: VocabularyWord[]):
           cursor += 1
           continue
         }
-        if (normalizeLookup(token.text) !== normalizeLookup(parts[partIndex])) break
+        const tokenKey = normalizeLookup(token.text)
+        const partKey = normalizeLookup(parts[partIndex])
+        const elidedMatch = partIndex === 0 && !/'/.test(partKey) && tokenKey.replace(/^(l|d|j|qu|n|s|m|t|c)'/, '') === partKey
+        if (tokenKey !== partKey && !elidedMatch) break
         consumed.push(token)
         cursor += 1
         partIndex += 1
@@ -988,7 +995,7 @@ export function tokenizeFrench(text: string, prefix: string, vocabulary: Vocabul
   // Split glued camelCase (BonjourLuc). ASCII A-Z only — À-Ÿ includes lowercase é/ç/ô.
   const unglued = text.replace(/([a-zà-ÿœæ])([A-Z])/g, '$1 $2')
   // Include œ/æ — they sit outside À-ÿ and otherwise split words like sœur.
-  const parts = unglued.match(/[A-Za-zÀ-ÿŒœÆæ’']+|[^A-Za-zÀ-ÿŒœÆæ’'\s]+|\s+/g) ?? [unglued]
+  const parts = unglued.match(/\b[A-C][12]\b|[A-Za-zÀ-ÿŒœÆæ’']+|[^A-Za-zÀ-ÿŒœÆæ’'\s]+|\s+/g) ?? [unglued]
   const rough: WordToken[] = []
   let index = 0
   for (const part of parts) {

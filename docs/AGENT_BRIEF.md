@@ -60,6 +60,7 @@ cannot fix in your final message instead of editing shared code.
 - Each module's unit 5 is a mini review / scorecard of the module (mixed items from units 1–4) unless the syllabus says otherwise.
 
 ## Facts and neutrality
+- **Never use WebFetch** (it makes the owner approve every site). Use **WebSearch only** and cite the result URLs. If search results don't confirm a fact, leave it out.
 - Any real-world fact (prices, laws, dates, institutions, history, culture) must be checked with WebSearch / WebFetch
   on an official or reliable source. Put the sources as a comment at the top of the file:
   `// Sources: https://… (what it supports)`. If you cannot verify a fact, leave it out.

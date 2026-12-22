@@ -423,6 +423,22 @@ function regularEr(infinitive: string): IrregularBundle {
   const softC = stem.endsWith('c')
   const softStem = softG ? `${stem}e` : softC ? `${stem.slice(0, -1)}ç` : stem
 
+  // jeter / rejeter / feuilleter: double the t before a silent e (jette, feuillette)
+  if (/(?:jeter|feuilleter|cacheter)$/.test(lower)) {
+    const sgStem = `${stem}t`
+    const fut = `${sgStem}er`
+    return {
+      present: [`${sgStem}e`, `${sgStem}es`, `${sgStem}e`, `${stem}ons`, `${stem}ez`, `${sgStem}ent`],
+      imparfait: sixFrom(stem, ['ais', 'ais', 'ait', 'ions', 'iez', 'aient']),
+      futur: sixFrom(fut, ['ai', 'as', 'a', 'ons', 'ez', 'ont']),
+      conditionnel: sixFrom(fut, ['ais', 'ais', 'ait', 'ions', 'iez', 'aient']),
+      subjonctif: [`${sgStem}e`, `${sgStem}es`, `${sgStem}e`, `${stem}ions`, `${stem}iez`, `${sgStem}ent`],
+      participePasse: `${stem}é`,
+      auxiliaire: 'avoir',
+      imperatif: [`${sgStem}e`, `${stem}ons`, `${stem}ez`],
+    }
+  }
+
   if (isEter && stem.length > 1) {
     const cons = stem.slice(-1)
     const base = stem.slice(0, -1).replace(/é$/, 'è').replace(/e$/, 'è')
@@ -611,7 +627,70 @@ function indreVerb(infinitive: string): IrregularBundle {
   }
 }
 
+/** Compact irregular verb: six present forms, then stems for imparfait / future / subjunctive. */
+function irregular(present: string[], imp: string, fut: string, subj: [string, string], participePasse: string, imperatif?: string[]): IrregularBundle {
+  return {
+    present,
+    imparfait: sixFrom(imp, ['ais', 'ais', 'ait', 'ions', 'iez', 'aient']),
+    futur: sixFrom(fut, ['ai', 'as', 'a', 'ons', 'ez', 'ont']),
+    conditionnel: sixFrom(fut, ['ais', 'ais', 'ait', 'ions', 'iez', 'aient']),
+    subjonctif: [`${subj[0]}e`, `${subj[0]}es`, `${subj[0]}e`, `${subj[1]}ions`, `${subj[1]}iez`, `${subj[0]}ent`],
+    participePasse,
+    auxiliaire: 'avoir',
+    imperatif: imperatif ?? [present[0], present[3], present[4]],
+  }
+}
+
 const EXTRA_IRREGULAR: Record<string, () => IrregularBundle> = {
+  croire: () => irregular(['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'], 'croy', 'croir', ['croi', 'croy'], 'cru'),
+  suffire: () => irregular(['suffis', 'suffis', 'suffit', 'suffisons', 'suffisez', 'suffisent'], 'suffis', 'suffir', ['suffis', 'suffis'], 'suffi'),
+  vivre: () => irregular(['vis', 'vis', 'vit', 'vivons', 'vivez', 'vivent'], 'viv', 'vivr', ['viv', 'viv'], 'vécu'),
+  survivre: () => irregular(['survis', 'survis', 'survit', 'survivons', 'survivez', 'survivent'], 'surviv', 'survivr', ['surviv', 'surviv'], 'survécu'),
+  plaire: () => irregular(['plais', 'plais', 'plaît', 'plaisons', 'plaisez', 'plaisent'], 'plais', 'plair', ['plais', 'plais'], 'plu'),
+  taire: () => irregular(['tais', 'tais', 'tait', 'taisons', 'taisez', 'taisent'], 'tais', 'tair', ['tais', 'tais'], 'tu'),
+  valoir: () => ({ ...irregular(['vaux', 'vaux', 'vaut', 'valons', 'valez', 'valent'], 'val', 'vaudr', ['vaill', 'val'], 'valu'), subjonctif: ['vaille', 'vailles', 'vaille', 'valions', 'valiez', 'vaillent'] }),
+  paraître: () => irregular(['parais', 'parais', 'paraît', 'paraissons', 'paraissez', 'paraissent'], 'paraiss', 'paraîtr', ['paraiss', 'paraiss'], 'paru'),
+  apparaître: () => ({ ...irregular(['apparais', 'apparais', 'apparaît', 'apparaissons', 'apparaissez', 'apparaissent'], 'apparaiss', 'apparaîtr', ['apparaiss', 'apparaiss'], 'apparu'), auxiliaire: 'être' }),
+  disparaître: () => irregular(['disparais', 'disparais', 'disparaît', 'disparaissons', 'disparaissez', 'disparaissent'], 'disparaiss', 'disparaîtr', ['disparaiss', 'disparaiss'], 'disparu'),
+  reconnaître: () => irregular(['reconnais', 'reconnais', 'reconnaît', 'reconnaissons', 'reconnaissez', 'reconnaissent'], 'reconnaiss', 'reconnaîtr', ['reconnaiss', 'reconnaiss'], 'reconnu'),
+  convaincre: () => irregular(['convaincs', 'convaincs', 'convainc', 'convainquons', 'convainquez', 'convainquent'], 'convainqu', 'convaincr', ['convainqu', 'convainqu'], 'convaincu'),
+  vaincre: () => irregular(['vaincs', 'vaincs', 'vainc', 'vainquons', 'vainquez', 'vainquent'], 'vainqu', 'vaincr', ['vainqu', 'vainqu'], 'vaincu'),
+  résoudre: () => irregular(['résous', 'résous', 'résout', 'résolvons', 'résolvez', 'résolvent'], 'résolv', 'résoudr', ['résolv', 'résolv'], 'résolu'),
+  battre: () => irregular(['bats', 'bats', 'bat', 'battons', 'battez', 'battent'], 'batt', 'battr', ['batt', 'batt'], 'battu'),
+  débattre: () => irregular(['débats', 'débats', 'débat', 'débattons', 'débattez', 'débattent'], 'débatt', 'débattr', ['débatt', 'débatt'], 'débattu'),
+  combattre: () => irregular(['combats', 'combats', 'combat', 'combattons', 'combattez', 'combattent'], 'combatt', 'combattr', ['combatt', 'combatt'], 'combattu'),
+  conduire: () => irregular(['conduis', 'conduis', 'conduit', 'conduisons', 'conduisez', 'conduisent'], 'conduis', 'conduir', ['conduis', 'conduis'], 'conduit'),
+  craindre: () => irregular(['crains', 'crains', 'craint', 'craignons', 'craignez', 'craignent'], 'craign', 'craindr', ['craign', 'craign'], 'craint'),
+  cueillir: () => irregular(['cueille', 'cueilles', 'cueille', 'cueillons', 'cueillez', 'cueillent'], 'cueill', 'cueiller', ['cueill', 'cueill'], 'cueilli'),
+  accueillir: () => irregular(['accueille', 'accueilles', 'accueille', 'accueillons', 'accueillez', 'accueillent'], 'accueill', 'accueiller', ['accueill', 'accueill'], 'accueilli'),
+  fuir: () => irregular(['fuis', 'fuis', 'fuit', 'fuyons', 'fuyez', 'fuient'], 'fuy', 'fuir', ['fui', 'fuy'], 'fui'),
+  acquérir: () => irregular(['acquiers', 'acquiers', 'acquiert', 'acquérons', 'acquérez', 'acquièrent'], 'acquér', 'acquerr', ['acquièr', 'acquér'], 'acquis'),
+  conquérir: () => irregular(['conquiers', 'conquiers', 'conquiert', 'conquérons', 'conquérez', 'conquièrent'], 'conquér', 'conquerr', ['conquièr', 'conquér'], 'conquis'),
+  asseoir: () => irregular(['assieds', 'assieds', 'assied', 'asseyons', 'asseyez', 'asseyent'], 'assey', 'assiér', ['assey', 'assey'], 'assis'),
+  mouvoir: () => irregular(['meus', 'meus', 'meut', 'mouvons', 'mouvez', 'meuvent'], 'mouv', 'mouvr', ['meuv', 'mouv'], 'mû'),
+  émouvoir: () => irregular(['émeus', 'émeus', 'émeut', 'émouvons', 'émouvez', 'émeuvent'], 'émouv', 'émouvr', ['émeuv', 'émouv'], 'ému'),
+  peindre: () => irregular(['peins', 'peins', 'peint', 'peignons', 'peignez', 'peignent'], 'peign', 'peindr', ['peign', 'peign'], 'peint'),
+  admettre: () => fromModel(IRREGULAR.mettre, 'm', 'adm'),
+  soumettre: () => fromModel(IRREGULAR.mettre, 'm', 'soum'),
+  transmettre: () => fromModel(IRREGULAR.mettre, 'm', 'transm'),
+  compromettre: () => fromModel(IRREGULAR.mettre, 'm', 'comprom'),
+  omettre: () => fromModel(IRREGULAR.mettre, 'm', 'om'),
+  convenir: () => fromModel(IRREGULAR.venir, 'v', 'conv', { auxiliaire: 'avoir' }),
+  intervenir: () => fromModel(IRREGULAR.venir, 'v', 'interv'),
+  parvenir: () => fromModel(IRREGULAR.venir, 'v', 'parv'),
+  souvenir: () => fromModel(IRREGULAR.venir, 'v', 'souv'),
+  contenir: () => fromModel(IRREGULAR.venir, 'v', 'cont', { auxiliaire: 'avoir' }),
+  relire: () => fromModel(IRREGULAR.lire, 'l', 'rel'),
+  élire: () => fromModel(IRREGULAR.lire, 'l', 'él'),
+  réélire: () => fromModel(IRREGULAR.lire, 'l', 'réél'),
+  réécrire: () => fromModel(IRREGULAR['écrire'], 'é', 'réé'),
+  prescrire: () => fromModel(IRREGULAR['écrire'], 'écr', 'prescr'),
+  reprendre: () => fromModel(IRREGULAR.prendre, 'p', 'rep'),
+  surprendre: () => fromModel(IRREGULAR.prendre, 'p', 'surp'),
+  entreprendre: () => fromModel(IRREGULAR.prendre, 'p', 'entrep'),
+  revoir: () => fromModel(IRREGULAR.voir, 'v', 'rev'),
+  décevoir: () => irregular(['déçois', 'déçois', 'déçoit', 'décevons', 'décevez', 'déçoivent'], 'décev', 'décevr', ['déçoiv', 'décev'], 'déçu'),
+  apercevoir: () => irregular(['aperçois', 'aperçois', 'aperçoit', 'apercevons', 'apercevez', 'aperçoivent'], 'apercev', 'apercevr', ['aperçoiv', 'apercev'], 'aperçu'),
   courir: () => ({
     present: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
     imparfait: ['courais', 'courais', 'courait', 'courions', 'couriez', 'couraient'],
@@ -807,6 +886,17 @@ function accentMuteE(bundle: IrregularBundle, infinitive: string): IrregularBund
   }
 }
 
+/** préférer → je préfère, ils préfèrent (é becomes è when the ending is silent). Future keeps é. */
+function accentClosedE(bundle: IrregularBundle, infinitive: string): IrregularBundle {
+  const match = infinitive.match(/^(.*)é([^aeiouyéèêëàâîïôûü]+)er$/)
+  if (!match) return bundle
+  const stem = `${match[1]}é${match[2]}`
+  const accented = `${match[1]}è${match[2]}`
+  const silent = (form: string) => form.startsWith(stem) && /^(e|es|ent)$/.test(form.slice(stem.length))
+  const fix = (form: string) => (silent(form) ? accented + form.slice(stem.length) : form)
+  return { ...bundle, present: bundle.present.map(fix), subjonctif: bundle.subjonctif.map(fix), imperatif: bundle.imperatif.map(fix) }
+}
+
 /** Build full conjugation tables for a vocabulary verb (also se lever, s’habiller…). */
 export function conjugateVerb(word: VocabularyWord): VerbConjugation[] {
   if (!isConjugableVerb(word)) return []
@@ -815,7 +905,7 @@ export function conjugateVerb(word: VocabularyWord): VerbConjugation[] {
   const base = reflexive ? reflexive[1] : infinitive
   let bundle = resolveBundle(base)
   if (!bundle) return []
-  bundle = accentMuteE(bundle, base)
+  bundle = accentClosedE(accentMuteE(bundle, base), base)
   if (reflexive || ETRE_VERBS.has(base)) bundle = { ...bundle, auxiliaire: 'être' }
   const rows = TENSES.flatMap((tense) => rowsForTense(word.id, base, tense, bundle))
   if (!reflexive) return rows

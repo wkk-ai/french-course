@@ -99,7 +99,7 @@ test('past participles after avoir open their verb, not a look-alike word', asyn
   assert.equal(lemmaOf('Je n’ai pas tout compris.', 'compris'), 'comprendre')
   assert.equal(lemmaOf('Nous avons marché au bord du Rhône.', 'marché'), 'marcher')
   assert.equal(lemmaOf('Vous voulez le reçu ?', 'reçu'), 'reçu')
-  assert.equal(lemmaOf('Il fait chaud en été.', 'été'), 'été')
+  assert.equal(lemmaOf('C’est un bel été pour nous.', 'été'), 'été')
 })
 
 test('typed answers: digits count for numbers written in words', async () => {
