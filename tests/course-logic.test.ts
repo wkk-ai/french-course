@@ -702,15 +702,16 @@ test('bundled vocabulary ids are unique', async () => {
   assert.equal(collisions.length, 0, collisions.slice(0, 10).join('; '))
 })
 
-test('bundled vocabulary has one row per lemma surface', async () => {
+test('bundled vocabulary has one row per lemma surface (a verb may share a noun\'s spelling)', async () => {
   const { BUNDLED_VOCABULARY } = await import('../src/lib/bundled-vocabulary')
   const seen = new Map<string, string>()
   const dups: string[] = []
   for (const word of BUNDLED_VOCABULARY) {
-    const key =
+    const surface =
       [...word.word].length === 1 && /[A-Za-zÀ-ÿ]/.test(word.word)
         ? `letter:${word.word}`
         : word.word.normalize('NFC').toLowerCase().replace(/’/g, "'")
+    const key = word.part_of_speech === 'verb' ? `${surface}:verb` : surface
     const prior = seen.get(key)
     if (prior) dups.push(`${key}: ${prior} vs ${word.id}`)
     else seen.set(key, word.id)
@@ -805,4 +806,25 @@ test('lesson page and Home do not import AuthGate or getUser', async () => {
   assert.equal(home.includes('getUser'), false)
   assert.equal(mainLayout.includes('AuthGate'), false)
   assert.equal(lesson.includes('complete_chapter'), false)
+})
+
+test('streak: a lesson or 10+ review cards counts; one rest day a week', async () => {
+  const { computeStreak, isActiveDay, weekDots, estimateLessonMinutes } = await import('../src/lib/streak')
+  assert.equal(isActiveDay({ lessons: 0, reviews: 9 }), false)
+  assert.equal(isActiveDay({ lessons: 0, reviews: 10 }), true, 'a review-only day keeps the streak')
+  assert.equal(isActiveDay({ lessons: 1, reviews: 0 }), true)
+  // Wed 2026-12-16 .. Sat 2026-12-19 done, today Sun 2026-12-20 still open: 4 days.
+  const run = new Set(['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19'])
+  assert.equal(computeStreak(run, '2026-12-20').days, 4, 'today does not break the streak')
+  // One missed day (Thu) in the week is a rest day: the streak holds but the day does not add.
+  const withGap = new Set(['2026-12-15', '2026-12-16', '2026-12-18', '2026-12-19'])
+  const gap = computeStreak(withGap, '2026-12-19')
+  assert.equal(gap.days, 4)
+  assert.deepEqual(gap.restDates, ['2026-12-17'])
+  // Two missed days in the same week: the second one ends the streak.
+  const twoGaps = new Set(['2026-12-14', '2026-12-16', '2026-12-18', '2026-12-19'])
+  assert.equal(computeStreak(twoGaps, '2026-12-19').days, 3)
+  const dots = weekDots(withGap, gap.restDates, '2026-12-19')
+  assert.deepEqual(dots.map((dot) => dot.state), ['missed', 'done', 'done', 'rest', 'done', 'done', 'future'])
+  assert.equal(estimateLessonMinutes({ briefWords: 565, readingWords: 242, dialogueLines: 13, exercises: 28 }), 35)
 })

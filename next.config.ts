@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   assetPrefix: basePath ? `${basePath}/` : undefined,
   trailingSlash: true,
   images: { unoptimized: true },
+  // Home resolves all 180 units at build time ("~N min" per lesson): well over the 60 s default.
+  staticPageGenerationTimeout: 600,
 };
 
 export default nextConfig;

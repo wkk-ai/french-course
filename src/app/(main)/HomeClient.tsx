@@ -1,17 +1,35 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
-import { Check, ChevronDown, ChevronRight, Play } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, Flag, Flame, Play } from 'lucide-react'
 import { PATHWAY_BY_MODULE_ID } from '@/lib/pathway/catalog'
 import { completedUnitIds, unitLessonsForModule, type UnitLesson } from '@/lib/pathway/units'
 import { HAND_WRITTEN_UNIT_IDS, REWRITTEN_MODULE_ORDERS } from '@/lib/units/index.generated'
-import { mergeCompletedChapterIds, readLocalCompletedChapters, readLocalDailyWords, readLocalStreak, readInProgressPercents, subscribeCompletedChapters } from '@/lib/local-progress'
+import { mergeCompletedChapterIds, readInProgressPercents, readLocalCompletedChapters, readTodayPlan, subscribeCompletedChapters, type TodayPlan } from '@/lib/local-progress'
+import { getAllLocalVocabulary } from '@/lib/local-vocab-vault'
+import { readSavedScores, type SavedScore } from '@/lib/progress-stats'
+import { REVIEW_CARDS_FOR_DAY, type WeekDot } from '@/lib/streak'
 import { AccountMenu } from '@/components/auth/AccountMenu'
+import { FirstRun, markFirstRunDone, readDailyPlan, readFirstRunDone, type DailyPlan, type Goal } from '@/components/onboarding/FirstRun'
 import { getCachedUser } from '@/lib/cloud/auth'
 import { TRACKS, trackForModuleOrder, unitsForTrack, type TrackId } from '@/lib/pathway/tracks'
 
 const TRACK_PREF_KEY = 'french-course:home-track'
+/** Module check (P0-2): /check/[moduleId]/. False shows the row as "Soon". */
+const MODULE_CHECK_READY = true
+const MODULE_CHECK_MINUTES = 10
+/** Business vocabulary leans on the past tenses taught up to Conversation module 7. */
+const BUSINESS_AFTER_MODULE = 8
+
+const LEVEL_NAMES: Record<string, string> = {
+  A1: 'Beginner',
+  A2: 'Elementary',
+  B1: 'Intermediate',
+  B2: 'Upper intermediate',
+  C1: 'Advanced',
+  C2: 'Mastery',
+}
 
 type Module = {
   id: string
@@ -30,39 +48,49 @@ type Chapter = {
   lesson_content: unknown
 }
 
-type Progress = { chapter_id: string; status: 'not-started' | 'in-progress' | 'completed' }
-
 const HAND_WRITTEN = new Set(HAND_WRITTEN_UNIT_IDS)
 
-function isRewritten(moduleOrder: number, units: UnitLesson[]) {
-  return REWRITTEN_MODULE_ORDERS.has(moduleOrder) || units.every((unit) => HAND_WRITTEN.has(unit.id))
+/** A module can be opened only when all its units are hand-written; otherwise it shows "Coming soon". */
+function isPlayableModule(moduleOrder: number, units: UnitLesson[]) {
+  return REWRITTEN_MODULE_ORDERS.has(moduleOrder) || (units.length > 0 && units.every((unit) => HAND_WRITTEN.has(unit.id)))
 }
 
-function LessonRow({
-  unit,
-  done,
-  percent,
-  isNext,
-}: {
-  unit: UnitLesson
-  done: boolean
-  percent?: number
-  isNext: boolean
-}) {
+/** Unit 5 "Bilan" lessons revise the module: label them "Review". */
+function isReviewUnit(unit: UnitLesson) {
+  return /^bilan\b/i.test(unit.title) || (unit.unitIndex === 5 && /\breview\b/i.test(unit.focus))
+}
+
+function plural(count: number, word: string) {
+  return `${count} ${word}${count === 1 ? '' : 's'}`
+}
+
+function StatusIcon({ state }: { state: 'done' | 'next' | 'todo' }) {
+  if (state === 'done') {
+    return (
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success text-white">
+        <Check className="size-4" strokeWidth={3} />
+      </span>
+    )
+  }
+  if (state === 'next') {
+    return (
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+        <Play className="size-3 fill-white" />
+      </span>
+    )
+  }
+  return <span className="m-0.5 size-6 shrink-0 rounded-full shadow-[inset_0_0_0_2px_var(--color-outline-variant)]" />
+}
+
+function LessonRow({ unit, done, percent, isNext, minutes }: { unit: UnitLesson; done: boolean; percent?: number; isNext: boolean; minutes?: number }) {
   const shown = Math.max(0, Math.min(99, percent ?? 0))
   const started = !done && shown > 0
-  const meta = done ? 'Done' : started ? `${shown}% done` : unit.focus
-  const icon = done ? (
-    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success text-white"><Check className="size-4" strokeWidth={3} /></span>
-  ) : started || isNext ? (
-    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-white"><Play className="size-3 fill-white" /></span>
-  ) : (
-    <span className="m-0.5 size-6 shrink-0 rounded-full shadow-[inset_0_0_0_2px_var(--color-outline-variant)]" />
-  )
+  const kind = isReviewUnit(unit) ? 'Review' : 'Lesson'
+  const meta = done ? 'Done' : started ? `${shown}% done` : minutes ? `${kind} · ~${minutes} min` : kind
   return (
     <Link href={`/lesson/${unit.id}/`} className="rounded-xl hover:bg-surface-container">
       <div className="flex min-h-14 items-center gap-3 px-4 py-2">
-        {icon}
+        <StatusIcon state={done ? 'done' : started || isNext ? 'next' : 'todo'} />
         <div className="min-w-0 flex-1">
           <p className={`truncate text-body-ui ${isNext ? 'font-bold' : 'font-semibold'}`}>{unit.unitIndex}. {unit.title}</p>
           <p className="truncate text-xs text-on-surface-variant">{meta}</p>
@@ -72,61 +100,176 @@ function LessonRow({
   )
 }
 
+function CheckRow({ moduleId, score, unitsDone }: { moduleId: string; score?: SavedScore; unitsDone: boolean }) {
+  const percent = score ? Math.round((score.firstTry / score.total) * 100) : null
+  const passed = Boolean(score?.passed)
+  const body = (
+    <div className="flex min-h-14 items-center gap-3 px-4 py-2">
+      {passed ? (
+        <StatusIcon state="done" />
+      ) : (
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant">
+          <Flag className="size-3.5" />
+        </span>
+      )}
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-body-ui font-semibold">Module check</p>
+        <p className="truncate text-xs text-on-surface-variant">
+          {passed && percent !== null
+            ? `Passed · ${percent}%`
+            : percent !== null
+              ? `${percent}% · Need 70%`
+              : MODULE_CHECK_READY && !unitsDone
+                ? 'Finish the 5 lessons first'
+                : `Check · ${MODULE_CHECK_MINUTES} min`}
+        </p>
+      </div>
+      {!MODULE_CHECK_READY && !score ? (
+        <span className="shrink-0 rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">Soon</span>
+      ) : null}
+    </div>
+  )
+  if (MODULE_CHECK_READY && (unitsDone || score)) {
+    return (
+      <Link href={`/check/${moduleId}/`} className="rounded-xl hover:bg-surface-container">
+        {body}
+      </Link>
+    )
+  }
+  return <div aria-disabled="true" className={score ? '' : 'opacity-60'}>{body}</div>
+}
+
+function WeekDots({ week }: { week: WeekDot[] }) {
+  const style: Record<WeekDot['state'], string> = {
+    done: 'bg-white text-primary',
+    today: 'text-white shadow-[inset_0_0_0_2px_#fff]',
+    rest: 'bg-white/35 text-white',
+    missed: 'bg-white/10 text-white/60',
+    future: 'bg-white/10 text-white/60',
+  }
+  const names: Record<WeekDot['state'], string> = { done: 'done', today: 'today', rest: 'rest day', missed: 'missed', future: 'later' }
+  return (
+    <ol className="flex justify-between" aria-label="This week">
+      {week.map((dot) => (
+        <li key={dot.date} aria-label={`${dot.date}: ${names[dot.state]}`} className={`flex size-8 items-center justify-center rounded-full text-xs font-semibold ${style[dot.state]}`}>
+          {dot.state === 'done' ? <Check className="size-4" strokeWidth={3} /> : dot.label}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function PlanRow({
+  href,
+  done,
+  label,
+  title,
+  last,
+}: {
+  href?: string
+  done: boolean
+  label: string
+  title: string
+  last?: boolean
+}) {
+  const body = (
+    <span className={`flex min-h-16 items-center gap-3 px-4 py-3 ${last ? '' : 'border-b border-surface-container-high'}`}>
+      {done ? (
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success text-white">
+          <Check className="size-4" strokeWidth={3} />
+        </span>
+      ) : (
+        <span className="m-0.5 size-6 shrink-0 rounded-full shadow-[inset_0_0_0_2px_var(--color-outline-variant)]" />
+      )}
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-xs text-on-surface-variant">{label}</span>
+        <span className="block truncate text-body-ui font-semibold">{title}</span>
+      </span>
+      {href ? <ChevronRight className="size-5 shrink-0 text-primary" /> : null}
+    </span>
+  )
+  return href ? (
+    <Link href={href} className="block hover:bg-surface-container-low">
+      {body}
+    </Link>
+  ) : (
+    <div>{body}</div>
+  )
+}
+
+function countReview(unreviewable: Set<string>): { due: number; words: number } {
+  const now = Date.now()
+  const words = getAllLocalVocabulary().filter((item) => !unreviewable.has(item.vocab_id))
+  return { due: words.filter((item) => new Date(item.next_review_at).getTime() <= now).length, words: words.length }
+}
+
 export default function HomeClient({
   modules: courseModules,
+  unitMinutes = {},
+  unreviewableIds = [],
 }: {
   modules: Module[]
-  chapters: Chapter[]
+  chapters?: Chapter[]
+  /** "~N min" per playable unit, estimated at build time from its content. */
+  unitMinutes?: Record<string, number>
+  /** Lemma ids Review never quizzes (proper nouns), so the due count matches Review. */
+  unreviewableIds?: string[]
 }) {
-  const [progressByChapter, setProgressByChapter] = useState<Map<string, Progress['status']>>(new Map())
+  const [completedRaw, setCompletedRaw] = useState<Set<string>>(new Set())
   const [inProgressPercents, setInProgressPercents] = useState<Record<string, number>>({})
-  const [wordsRead, setWordsRead] = useState(0)
   const [progressReady, setProgressReady] = useState(false)
   const [trackId, setTrackId] = useState<TrackId>('conversation')
-  const [streak, setStreak] = useState(0)
+  const [plan, setPlan] = useState<TodayPlan | null>(null)
+  const [dueCount, setDueCount] = useState(0)
+  const [reviewWords, setReviewWords] = useState(0)
+  const [scores, setScores] = useState<SavedScore[]>([])
   const [firstName, setFirstName] = useState('')
+  const [showFirstRun, setShowFirstRun] = useState(false)
+  const [dailyPlan, setDailyPlan] = useState<DailyPlan>('lesson-review')
+  const [jump, setJump] = useState<'up' | 'down' | null>(null)
+  const currentModuleRef = useRef<HTMLDetailsElement | null>(null)
+  const unreviewable = useMemo(() => new Set(unreviewableIds), [unreviewableIds])
 
   useEffect(() => {
-    void Promise.resolve().then(() => {
-      const map = new Map<string, Progress['status']>()
-      for (const id of mergeCompletedChapterIds([])) map.set(id, 'completed')
-      setProgressByChapter(map)
+    const refresh = () => {
+      setCompletedRaw(new Set([...mergeCompletedChapterIds([]), ...readLocalCompletedChapters()]))
       setInProgressPercents(readInProgressPercents())
-      setWordsRead(readLocalDailyWords())
-      setStreak(readLocalStreak())
+      setPlan(readTodayPlan())
+      const review = countReview(unreviewable)
+      setDueCount(review.due)
+      setReviewWords(review.words)
+      setScores(readSavedScores())
+    }
+    void Promise.resolve().then(() => {
+      refresh()
       setFirstName((getCachedUser()?.name || '').split(' ')[0] || '')
+      setDailyPlan(readDailyPlan())
       try {
         const saved = localStorage.getItem(TRACK_PREF_KEY)
         if (saved === 'conversation' || saved === 'business' || saved === 'advanced') setTrackId(saved)
       } catch {
         // storage blocked: default track
       }
+      if (!readFirstRunDone()) {
+        // Learners who already have progress skip the intro.
+        if (mergeCompletedChapterIds([]).size > 0) markFirstRunDone()
+        else setShowFirstRun(true)
+      }
       setProgressReady(true)
     })
-  }, [])
+    const unsubscribe = subscribeCompletedChapters(refresh)
+    const onFocus = () => refresh()
+    window.addEventListener('focus', onFocus)
+    window.addEventListener('french-course-vault', onFocus)
+    return () => {
+      unsubscribe()
+      window.removeEventListener('focus', onFocus)
+      window.removeEventListener('french-course-vault', onFocus)
+    }
+  }, [unreviewable])
 
-  useEffect(() => {
-    return subscribeCompletedChapters(() => {
-      setProgressByChapter((current) => {
-        const next = new Map(current)
-        for (const id of readLocalCompletedChapters()) {
-          next.set(id, 'completed')
-        }
-        return next
-      })
-      setInProgressPercents(readInProgressPercents())
-    })
-  }, [])
+  const completedIds = useMemo(() => completedUnitIds(completedRaw), [completedRaw])
 
-  const DAILY_GOAL = 300
-  const completedIds = useMemo(
-    () => completedUnitIds([...progressByChapter].filter(([, status]) => status === 'completed').map(([id]) => id)),
-    [progressByChapter],
-  )
-  const track = TRACKS.find((item) => item.id === trackId) ?? TRACKS[0]
-  const trackUnits = useMemo(() => unitsForTrack(trackId), [trackId])
-  const completedPlayable = trackUnits.filter((unit) => completedIds.has(unit.id)).length
-  const mastery = trackUnits.length ? Math.round((completedPlayable / trackUnits.length) * 100) : 0
   const chooseTrack = (next: TrackId) => {
     setTrackId(next)
     try {
@@ -135,20 +278,115 @@ export default function HomeClient({
       // ignore
     }
   }
-  const visibleModules = courseModules.filter((module) => trackForModuleOrder(module.order_index) === trackId)
-    .sort((a, b) => track.moduleOrders.indexOf(a.order_index) - track.moduleOrders.indexOf(b.order_index))
-  const authoredTotal = trackUnits.length
-  const authoredDone = completedPlayable
-  const dailyPct = Math.min(100, Math.round((wordsRead / DAILY_GOAL) * 100))
-  // Only hand-written lessons can be opened; modules still being rewritten are shown as "Coming soon".
-  const nextUnit = trackUnits.find((unit) => !completedIds.has(unit.id) && isRewritten(unit.moduleOrder, [unit])) ?? null
-  const nextId = nextUnit?.id ?? null
-  const nextModuleId = nextUnit?.moduleId
-  const ringLength = 2 * Math.PI * 26
+
+  const finishFirstRun = (choice: { goal?: Goal; plan?: DailyPlan }) => {
+    markFirstRunDone(choice)
+    if (choice.goal) chooseTrack(choice.goal)
+    if (choice.plan) setDailyPlan(choice.plan)
+    setShowFirstRun(false)
+  }
+
+  const track = TRACKS.find((item) => item.id === trackId) ?? TRACKS[0]
+
+  /** Track modules in path order, with their units and whether they can be played yet. */
+  const path = useMemo(() => {
+    return courseModules
+      .filter((module) => trackForModuleOrder(module.order_index) === trackId)
+      .sort((a, b) => track.moduleOrders.indexOf(a.order_index) - track.moduleOrders.indexOf(b.order_index))
+      .map((module) => {
+        const pathwayModule = PATHWAY_BY_MODULE_ID.get(module.id)
+        const units = pathwayModule ? unitLessonsForModule(pathwayModule) : []
+        return { module, units, playable: isPlayableModule(module.order_index, units) }
+      })
+  }, [courseModules, trackId, track])
+
+  const playableUnits = path.filter((item) => item.playable).flatMap((item) => item.units)
+  const doneCount = playableUnits.filter((unit) => completedIds.has(unit.id)).length
+  const nextUnit = playableUnits.find((unit) => !completedIds.has(unit.id)) ?? null
+  const comingSoonLeft = path.some((item) => !item.playable)
+  const nextModuleId = nextUnit?.moduleId ?? null
+
+  // Today's lesson: the next one on this tab, else the next playable one on any track (Conversation first).
+  const todayUnit = useMemo(() => {
+    if (nextUnit) return nextUnit
+    for (const other of TRACKS) {
+      const units = courseModules
+        .filter((module) => trackForModuleOrder(module.order_index) === other.id)
+        .sort((a, b) => other.moduleOrders.indexOf(a.order_index) - other.moduleOrders.indexOf(b.order_index))
+        .flatMap((module) => {
+          const pathwayModule = PATHWAY_BY_MODULE_ID.get(module.id)
+          const list = pathwayModule ? unitLessonsForModule(pathwayModule) : []
+          return isPlayableModule(module.order_index, list) ? list : []
+        })
+      const found = units.find((unit) => !completedIds.has(unit.id))
+      if (found) return found
+    }
+    return null
+  }, [nextUnit, courseModules, completedIds])
+
+  // Current CEFR stage: the module with the next lesson, else the last playable one.
+  const currentEntry =
+    path.find((item) => item.module.id === nextModuleId) ?? [...path].reverse().find((item) => item.playable) ?? path[0]
+  const stageLevel = currentEntry?.module.cefr_level ?? 'A1'
+  const stageModules = path.filter((item) => item.module.cefr_level === stageLevel)
+  const stagePosition = Math.max(1, stageModules.findIndex((item) => item.module.id === currentEntry?.module.id) + 1)
+  const stageUnits = stageModules.flatMap((item) => item.units)
+  const stagePct = stageUnits.length ? Math.round((stageUnits.filter((unit) => completedIds.has(unit.id)).length / stageUnits.length) * 100) : 0
+
+  const conversationEarly = useMemo(() => {
+    if (trackId !== 'business') return false
+    const early = unitsForTrack('conversation').filter((unit) => unit.moduleOrder < BUSINESS_AFTER_MODULE)
+    return early.some((unit) => !completedIds.has(unit.id))
+  }, [trackId, completedIds])
+
+  const checkScoreByModule = useMemo(() => {
+    const out = new Map<string, SavedScore>()
+    for (const score of scores) {
+      if (score.kind !== 'check') continue
+      const key = score.moduleId ?? path.find((item) => item.module.order_index === score.moduleOrder)?.module.id
+      if (!key) continue
+      const previous = out.get(key)
+      const better = !previous || (score.passed && !previous.passed) || score.firstTry / score.total > previous.firstTry / previous.total
+      if (better) out.set(key, score)
+    }
+    return out
+  }, [scores, path])
+
+  // "Jump back" when the current module is scrolled off-screen (P2-8).
+  useEffect(() => {
+    const node = currentModuleRef.current
+    if (!node || !progressReady) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setJump(null)
+      else setJump(entry.boundingClientRect.top < 0 ? 'up' : 'down')
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [progressReady, nextModuleId, trackId])
+
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  const reviewCards = plan?.reviewCards ?? 0
+  const reviewTitle = plan?.reviewDone
+    ? `${reviewCards} cards done`
+    : reviewCards > 0
+      ? `${reviewCards} of ${REVIEW_CARDS_FOR_DAY} cards`
+      : dueCount > 0
+        ? `${dueCount} due`
+        : reviewWords > 0
+          ? 'Practise 10 cards'
+          : 'Opens after your first lesson'
+  const nextStarted = todayUnit ? (inProgressPercents[todayUnit.id] ?? 0) > 0 : false
+  const lessonLabel = todayUnit
+    ? `${plan?.lessonDone ? 'Next' : nextStarted ? 'Continue' : 'Lesson'} · Module ${todayUnit.moduleOrder}, unit ${todayUnit.unitIndex}${dailyPlan === 'review-on-busy-days' && !plan?.lessonDone ? ' · optional' : ''}`
+    : plan?.lessonDone
+      ? 'Lesson · Done today'
+      : 'Lesson'
+  const firstOfLevel = new Set(path.filter((item, index) => index === 0 || path[index - 1].module.cefr_level !== item.module.cefr_level).map((item) => item.module.id))
 
   return (
     <div className="flex flex-col gap-6">
+      {showFirstRun ? <FirstRun initialGoal={trackId === 'business' ? 'business' : 'conversation'} onDone={finishFirstRun} /> : null}
+
       <header className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm text-on-surface-variant">{today}</p>
@@ -158,27 +396,25 @@ export default function HomeClient({
       </header>
 
       <section aria-label="Today" className="flex flex-col gap-4 rounded-3xl bg-primary p-5 text-on-primary">
-        <div className="flex items-center gap-4">
-          <svg width="60" height="60" viewBox="0 0 60 60" role="img" aria-label={`${wordsRead} of ${DAILY_GOAL} words today`}>
-            <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="6" />
-            <circle cx="30" cy="30" r="26" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeDasharray={ringLength} strokeDashoffset={ringLength * (1 - dailyPct / 100)} transform="rotate(-90 30 30)" />
-          </svg>
-          <div>
-            <p className="text-sm text-white/85">Today{streak > 0 ? ` · ${streak}-day streak` : ''}</p>
-            <p className="text-xl font-bold">{wordsRead} / {DAILY_GOAL} words</p>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-headline-md">Today</p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold" aria-label={`${plan?.streak ?? 0}-day streak`}>
+            <Flame className={`size-4 ${plan?.streak ? 'fill-white' : ''}`} />
+            {plan?.streak ? plural(plan.streak, 'day') : 'No streak yet'}
+          </p>
         </div>
-        {nextId && nextUnit ? (
-          <Link href={`/lesson/${nextId}/`} className="flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-on-surface">
-            <span className="min-w-0">
-              <span className="block text-xs text-on-surface-variant">{completedPlayable ? 'Continue' : 'Start'} · Module {nextUnit.moduleOrder}, unit {nextUnit.unitIndex}</span>
-              <span className="block truncate text-body-ui font-semibold">{nextUnit.title}</span>
-            </span>
-            <ChevronRight className="size-5 shrink-0 text-primary" />
-          </Link>
-        ) : (
-          <p className="rounded-2xl bg-white/15 px-4 py-3 text-sm">Track complete. Pick another track below.</p>
-        )}
+        {plan ? <WeekDots week={plan.week} /> : <div className="h-8" />}
+        <div className="overflow-hidden rounded-2xl bg-white text-on-surface">
+          {todayUnit ? (
+            <PlanRow href={`/lesson/${todayUnit.id}/`} done={Boolean(plan?.lessonDone)} label={lessonLabel} title={todayUnit.title} />
+          ) : comingSoonLeft ? (
+            <PlanRow done={Boolean(plan?.lessonDone)} label={lessonLabel} title="Next module coming soon" />
+          ) : (
+            <PlanRow done={Boolean(plan?.lessonDone)} label={lessonLabel} title="Track complete" />
+          )}
+          <PlanRow href={reviewWords > 0 || reviewCards > 0 ? '/review/' : undefined} done={Boolean(plan?.reviewDone)} label="Review" title={reviewTitle} last />
+        </div>
+        {plan?.restUsed ? <p className="-mt-1 text-xs text-white/85">Rest day used this week</p> : null}
       </section>
 
       <div role="tablist" aria-label="Tracks" className="grid grid-cols-3 gap-1 rounded-xl bg-surface-container-low p-1">
@@ -199,44 +435,75 @@ export default function HomeClient({
         })}
       </div>
 
-      <div className="-mt-2 flex items-center justify-between gap-3 text-sm text-on-surface-variant">
-        <p className="min-w-0">{track.optional ? 'Optional · skip freely' : track.short}</p>
-        <p className="shrink-0">{authoredDone} of {authoredTotal} · {mastery}%</p>
+      <div className="-mt-2 flex flex-col gap-2">
+        <div className="flex items-baseline justify-between gap-3 text-sm">
+          <p className="min-w-0 font-semibold">{stageLevel} · Module {stagePosition} of {stageModules.length}</p>
+          <p className="shrink-0 text-on-surface-variant">{playableUnits.length ? `${doneCount} of ${playableUnits.length} done` : 'Coming soon'}</p>
+        </div>
+        <div className="h-1 rounded-full bg-surface-container-highest" role="progressbar" aria-label={`${stageLevel} progress`} aria-valuenow={stagePct} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-1 rounded-full bg-primary" style={{ width: `${stagePct}%` }} />
+        </div>
+        {conversationEarly ? (
+          <p className="text-xs text-on-surface-variant">Best after Conversation module {BUSINESS_AFTER_MODULE}</p>
+        ) : track.optional ? (
+          <p className="text-xs text-on-surface-variant">Optional · skip freely</p>
+        ) : null}
       </div>
 
       <section className="flex flex-col gap-3">
         {!progressReady ? (
           <p className="py-8 text-center text-on-surface-variant">Loading…</p>
         ) : (
-          visibleModules.map((module) => {
-            const pathwayModule = PATHWAY_BY_MODULE_ID.get(module.id)
-            const units = pathwayModule ? unitLessonsForModule(pathwayModule) : []
+          path.flatMap(({ module, units, playable }) => {
+            const level = module.cefr_level
+            const header = firstOfLevel.has(module.id) ? (
+              <h2 key={`level-${level}-${module.id}`} className="mt-3 flex items-baseline gap-2 first:mt-0">
+                <span className="text-headline-md">{level}</span>
+                <span className="text-sm text-on-surface-variant">{LEVEL_NAMES[level] ?? ''}</span>
+              </h2>
+            ) : null
             const done = units.filter((unit) => completedIds.has(unit.id)).length
             const pct = units.length ? Math.round((done / units.length) * 100) : 0
-            const open = module.id === nextModuleId
-            const draft = !isRewritten(module.order_index, units)
-            if (draft) {
-              return (
+            const isCurrent = module.id === nextModuleId
+            const checkScore = checkScoreByModule.get(module.id)
+            const checkPct = checkScore?.passed ? Math.round((checkScore.firstTry / checkScore.total) * 100) : null
+            if (!playable) {
+              return [
+                header,
                 <div key={module.id} className="flex min-h-16 items-center gap-3 rounded-[20px] bg-surface-container-low/60 px-4 py-3 opacity-70">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-on-surface-variant">Module {module.order_index} · {module.cefr_level}</p>
-                    <h2 className="truncate text-body-ui font-bold text-on-surface-variant">{module.title}</h2>
+                    <p className="text-xs text-on-surface-variant">Module {module.order_index}</p>
+                    <h3 className="truncate text-body-ui font-bold text-on-surface-variant">{module.title}</h3>
                   </div>
                   <span className="shrink-0 rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">Coming soon</span>
-                </div>
-              )
+                </div>,
+              ]
             }
-            return (
-              <details key={module.id} open={open} className="group rounded-[20px] bg-surface-container-low">
+            return [
+              header,
+              <details
+                key={module.id}
+                id={`module-${module.order_index}`}
+                ref={isCurrent ? currentModuleRef : undefined}
+                open={isCurrent}
+                className="group scroll-mt-6 rounded-[20px] bg-surface-container-low"
+              >
                 <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-on-surface-variant">Module {module.order_index} · {module.cefr_level}</p>
-                    <h2 className="truncate text-body-ui font-bold">{module.title}</h2>
+                    <p className="text-xs text-on-surface-variant">Module {module.order_index}</p>
+                    <h3 className="truncate text-body-ui font-bold">{module.title}</h3>
                     <div className="mt-2 h-1 rounded-full bg-surface-container-highest">
                       <div className="h-1 rounded-full bg-primary" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs text-on-surface-variant">{done}/{units.length}</span>
+                  {checkPct !== null ? (
+                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success">
+                      <Check className="size-3" strokeWidth={3} />
+                      {checkPct}%
+                    </span>
+                  ) : (
+                    <span className="shrink-0 text-xs text-on-surface-variant">{done}/{units.length}</span>
+                  )}
                   <ChevronDown className="size-5 shrink-0 text-on-surface-variant transition-transform group-open:rotate-180" />
                 </summary>
                 <div className="flex flex-col pb-2">
@@ -246,15 +513,28 @@ export default function HomeClient({
                       unit={unit}
                       done={completedIds.has(unit.id)}
                       percent={inProgressPercents[unit.id]}
-                      isNext={unit.id === nextId}
+                      isNext={unit.id === nextUnit?.id}
+                      minutes={unitMinutes[unit.id]}
                     />
                   ))}
+                  <CheckRow moduleId={module.id} score={checkScore} unitsDone={done === units.length} />
                 </div>
-              </details>
-            )
+              </details>,
+            ]
           })
         )}
       </section>
+
+      {jump && nextUnit ? (
+        <button
+          type="button"
+          onClick={() => currentModuleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="fixed bottom-[calc(60px+2.75rem+env(safe-area-inset-bottom,0px))] left-1/2 z-40 flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-full bg-on-surface px-4 text-sm font-semibold text-white shadow-lg md:bottom-8"
+        >
+          {jump === 'up' ? <ArrowUp className="size-4" /> : <ArrowDown className="size-4" />}
+          Jump back
+        </button>
+      ) : null}
     </div>
   )
 }

@@ -3,7 +3,7 @@
  * A unit spec is plain data: words with English meanings first, then grammar, a real-life reading,
  * a dialogue and exercises. `buildUnitLesson` turns it into the LessonContent the app plays.
  */
-import type { LessonContent, LessonExercise, VocabularyWord } from '@/lib/course'
+import type { BriefStep, LessonContent, LessonExercise, VocabularyWord } from '@/lib/course'
 import { conversationLine, readingParagraphs } from '@/lib/lesson-text'
 
 export type WordSpec = {
@@ -149,6 +149,25 @@ function briefBody(spec: UnitSpec): string {
   return out.join('\n')
 }
 
+/** The same brief as `briefBody`, as data for the step cards (one card per screen). */
+function briefSteps(spec: UnitSpec, lemmaId: (fr: string) => string | undefined): BriefStep[] {
+  const steps: BriefStep[] = [{ kind: 'goal', text: spec.goal }]
+  for (const group of spec.words.filter((item) => item.group !== STORY_GROUP)) {
+    steps.push({
+      kind: 'words',
+      group: group.group,
+      items: group.items.map((word) => {
+        const id = lemmaId(word.fr)
+        return { fr: word.fr, en: word.en, ...(word.note ? { note: word.note } : {}), ...(id ? { lemmaId: id } : {}) }
+      }),
+    })
+  }
+  if (spec.chunks.length) steps.push({ kind: 'chunks', items: spec.chunks.map(([fr, en]) => ({ fr, en })) })
+  for (const section of spec.sections) steps.push({ kind: 'pattern', title: section.title, lines: section.lines })
+  if (spec.traps.length) steps.push({ kind: 'traps', items: spec.traps })
+  return steps
+}
+
 export function unitWords(spec: UnitSpec): WordSpec[] {
   return spec.words.flatMap((group) => group.items)
 }
@@ -165,7 +184,12 @@ export function buildUnitLesson(spec: UnitSpec, vocabulary: VocabularyWord[]): L
     .filter((id): id is string => Boolean(id))
   return {
     coreLemmaIds: [...new Set(coreLemmaIds)],
-    brief: { title: spec.title, body: briefBody(spec), ruleSlugs: spec.ruleSlugs ?? [] },
+    brief: {
+      title: spec.title,
+      body: briefBody(spec),
+      ruleSlugs: spec.ruleSlugs ?? [],
+      steps: briefSteps(spec, (fr) => byWord.get(fr.normalize('NFC').toLowerCase())),
+    },
     reading,
     conversation: { title: spec.dialogue.title, setting: spec.dialogue.setting, lines },
     exercises: spec.exercises,

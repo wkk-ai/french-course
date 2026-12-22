@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import type { ExerciseAnswer, LessonExercise } from '@/lib/exercises/types'
-import { exerciseType } from '@/lib/exercises/types'
+import { skillOf } from '@/lib/scorecard'
 import { correctAnswerLabel, isExerciseCorrect, normalizeFrenchInput } from '@/lib/exercises/grading'
 import { InlineText } from '@/components/RichText'
 
@@ -60,6 +60,7 @@ export function ExerciseCard({
   onMistake,
   onRetry,
   allowHints = true,
+  retrying = false,
 }: {
   exercise: LessonExercise
   index: number
@@ -68,8 +69,10 @@ export function ExerciseCard({
   onAnswer: (value: ExerciseAnswer) => void
   onMistake: () => void
   onRetry?: () => void
-  /** Prove (D) turns hints off. */
+  /** Checks turn hints off. */
   allowHints?: boolean
+  /** A second go after "Try again": the first answer already counted. */
+  retrying?: boolean
 }) {
   const locked = answer !== undefined
   const correct = locked && isExerciseCorrect(exercise, answer)
@@ -229,7 +232,7 @@ export function ExerciseCard({
   return (
     <article className="tactile-card p-5">
       <p className="text-label-caps text-primary">
-        {exerciseType(exercise)}{sourceLabel}
+        {skillOf(exercise)}{sourceLabel}{retrying ? ' · Retry' : ''}
       </p>
       <h2 className="mt-2 text-body-ui font-bold"><InlineText text={exercise.prompt} /></h2>
 

@@ -31,6 +31,17 @@ export type ConversationLine = {
   tokens?: WordToken[]
 }
 
+/** One word or phrase in the brief: French, English meaning, optional note and dictionary id. */
+export type BriefWord = { fr: string; en: string; note?: string; lemmaId?: string }
+
+/** The brief as short steps (shown one card per screen). `body` keeps the same content as text. */
+export type BriefStep =
+  | { kind: 'goal'; text: string }
+  | { kind: 'words'; group: string; items: BriefWord[] }
+  | { kind: 'chunks'; items: BriefWord[] }
+  | { kind: 'pattern'; title: string; lines: string[] }
+  | { kind: 'traps'; items: string[] }
+
 export type LessonContent = {
   /** The words this lesson teaches (hand-written units). Review queues these, not every word read. */
   coreLemmaIds?: string[]
@@ -38,6 +49,8 @@ export type LessonContent = {
     title: string
     body: string
     ruleSlugs: string[]
+    /** Structured copy of the body (hand-written units). Older lessons are split from `body`. */
+    steps?: BriefStep[]
   }
   reading?: ReadingParagraph[]
   conversation?: {

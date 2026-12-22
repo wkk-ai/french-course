@@ -22,7 +22,7 @@ export type ReviewMistake = {
   base_translation?: string | null
 }
 
-export type ReviewTaskKind = 'due' | 'overdue' | 'soon' | 'spiral' | 'weak'
+export type ReviewTaskKind = 'due' | 'overdue' | 'soon' | 'spiral' | 'weak' | 'mistake'
 
 export type ReviewTask = {
   id: string
@@ -30,6 +30,8 @@ export type ReviewTask = {
   exercise: LessonExercise
   vocabId?: string
   poolItem?: ReviewPoolItem
+  /** Mistakes-deck card id (lesson question missed earlier). */
+  mistakeId?: string
   /** e.g. "Lesson 1.1 · Bonjour, je m'appelle…" */
   lessonLabel?: string | null
 }

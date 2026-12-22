@@ -1,30 +1,35 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, ChevronRight, MessagesSquare, Volume2, X } from 'lucide-react'
+import { Check, ChevronRight, Flame, Plus, MessagesSquare, Mic, Pause, RotateCcw, Timer, Volume2, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { conjugationPhrase } from '@/lib/tenses/format'
-import type { ExerciseAnswer, GrammarRule, LessonContent, VerbConjugation, VocabularyWord, WordToken } from '@/lib/course'
+import type { BriefWord, ExerciseAnswer, GrammarRule, LessonContent, VerbConjugation, VocabularyWord, WordToken } from '@/lib/course'
 import { ExerciseCard } from '@/components/lesson/ExerciseCard'
-import { buildRemediationExercises } from '@/lib/exercises/remediation'
+import { BriefSteps } from '@/components/lesson/BriefSteps'
+import { YourTurn, pickTurnLines } from '@/components/lesson/YourTurn'
+import { LeaveSheet } from '@/components/review/LeaveSheet'
+import { Scorecard, SkillBars } from '@/components/scorecard/Scorecard'
 import { isExerciseAnswered, isExerciseCorrect } from '@/lib/exercises/grading'
-import { RichText } from '@/components/RichText'
 import { SpeakButton, speakFrenchLines } from '@/components/SpeakButton'
 import { LifeDocuments } from '@/components/visual/LifeDocuments'
 import { getLessonDocuments } from '@/lib/visual/module1-documents'
 import { joinFrenchTokens, isPunctuationToken, tokenizeFrench } from '@/lib/clickable-text'
 import { CONJUGATION_TENSES, conjugationsForWord, isConjugableVerb } from '@/lib/french-conjugations'
-import { calculateLessonScore, didPassProve, PROVE_PASS_SCORE } from '@/lib/lesson-score'
-import { addLocalDailyWords, markLocalChapterCompleted, setLessonInProgress, shouldCountDailyArticle } from '@/lib/local-progress'
-import { bumpLocalMistakeCount, enqueueLocalVocabulary } from '@/lib/local-vocab-vault'
+import { addLocalDailyWords, markLocalChapterCompleted, readLocalStreak, setLessonInProgress, shouldCountDailyArticle } from '@/lib/local-progress'
+import { bumpLocalMistakeCount, enqueueLocalVocabulary, getAllLocalVocabulary } from '@/lib/local-vocab-vault'
 import { BUNDLED_VOCABULARY } from '@/lib/bundled-vocabulary'
-import { PATHWAY_BY_CHAPTER_ID } from '@/lib/pathway/catalog'
-import { UNIT_LESSONS } from '@/lib/pathway/units'
+import { UNIT_BY_ID, UNIT_LESSONS } from '@/lib/pathway/units'
 import { HAND_WRITTEN_UNIT_IDS, REWRITTEN_MODULE_ORDERS } from '@/lib/units/index.generated'
 import { lemmaIdsFromLesson } from '@/lib/review/lemmas-from-lesson'
+import { addLessonMistakes } from '@/lib/review/mistakes'
 import { isReviewablePartOfSpeech } from '@/lib/exercises/validate'
 import type { LessonExercise } from '@/lib/exercises/types'
+import { briefCards, briefStepsOf, quickCheck } from '@/lib/lesson-steps'
+import { bySkillRecord, localDate, recordFirstTry, saveLessonScore, tallyBySkill, type SkillTally } from '@/lib/scorecard'
+import { ruleTitle } from '@/lib/rules/rule-titles'
 
 const DRAFT_KEY = (id: string) => `french-course:lesson-draft:${id}`
 
@@ -44,17 +49,45 @@ function lemmaIdFromExercise(exercise: LessonExercise): string | null {
   return null
 }
 
-function siblingRemediationLinks(chapterId: string): Array<{ id: string; label: string }> {
-  // One lesson per unit now: no separate practice pages to send the learner to.
-  void chapterId
-  return []
-}
-
 type Stage = 'brief' | 'reading' | 'conversation' | 'exercise'
 
 const STAGE_LABEL: Record<Stage, string> = { brief: 'Learn', reading: 'Read', conversation: 'Conversation', exercise: 'Practice' }
 
 const STAGES: Stage[] = ['brief', 'reading', 'conversation', 'exercise']
+
+/** Practice is played in up to 3 rounds with a short result between them. */
+function roundCountFor(total: number) {
+  return total >= 15 ? 3 : total >= 8 ? 2 : 1
+}
+
+/** First index of each round (near-equal sizes: 28 → 10 + 9 + 9). */
+function roundStartsFor(total: number): number[] {
+  const count = roundCountFor(total)
+  const starts: number[] = []
+  for (let r = 0; r < count; r += 1) starts.push(Math.round((r * total) / count))
+  return starts
+}
+
+type Draft = {
+  stage?: Stage
+  answers?: Record<string, ExerciseAnswer>
+  exerciseIndex?: number
+  briefStep?: number
+  firstTry?: Record<string, boolean>
+  activeSeconds?: number
+  spoken?: [number, number]
+}
+
+type Summary = {
+  right: number
+  total: number
+  skills: SkillTally[]
+  words: number
+  minutes: number
+  streak: number
+  missed: LessonExercise[]
+  spoken: [number, number] | null
+}
 
 function isStage(value: string | null | undefined): value is Stage {
   return Boolean(value && (STAGES as string[]).includes(value))
@@ -71,6 +104,39 @@ function registerDisplay(register: string) {
   return REGISTER_LABEL[register] ?? register
 }
 
+function stableHash(text: string): number {
+  let h = 2166136261
+  for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  return h >>> 0
+}
+
+/** A "Not yet" speaking line becomes a Review card: the cue, then pick the right reply. */
+function sayItExercise(lines: { speaker: string; text: string }[], lineIndex: number): LessonExercise | null {
+  const line = lines[lineIndex]
+  const cue = lines[lineIndex - 1]
+  if (!line || !cue) return null
+  const others = [...new Set(lines.filter((other, i) => i !== lineIndex && other.text !== line.text && i > 0).map((other) => other.text))]
+    .sort((a, b) => stableHash(line.text + a) - stableHash(line.text + b))
+    .slice(0, 2)
+  if (others.length < 2) return null
+  const answer = stableHash(line.text) % 3
+  const options = [...others]
+  options.splice(answer, 0, line.text)
+  return {
+    id: `say-${lineIndex}`,
+    type: 'dialogue',
+    category: 'conversation',
+    source: 'dialogue',
+    context: `${cue.speaker}: « ${cue.text} »`,
+    prompt: `What does ${line.speaker} say?`,
+    explanation: `${line.speaker}: « ${line.text} »`,
+    options,
+    answer,
+  }
+}
+
+const BAR = 'fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl'
+
 export default function LessonClient({
   chapterId,
   title,
@@ -85,30 +151,46 @@ export default function LessonClient({
   conjugations: VerbConjugation[]
   rules: GrammarRule[]
 }) {
+  const router = useRouter()
   const [stage, setStage] = useState<Stage>('brief')
-  const xRayEnabled = false
   const [activeWordId, setActiveWordId] = useState<string | null>(null)
   const popupRef = useRef<HTMLDivElement | null>(null)
   const dictAnchorRef = useRef<HTMLButtonElement | null>(null)
   const [conjugationWord, setConjugationWord] = useState<VocabularyWord | null>(null)
   const [conjugationTense, setConjugationTense] = useState<string>('Présent')
   const [answers, setAnswers] = useState<Record<string, ExerciseAnswer>>({})
+  /** Base question id → right on the first answer. Set once; "Try again" never changes it. */
+  const [firstTry, setFirstTry] = useState<Record<string, boolean>>({})
   const [exerciseIndex, setExerciseIndex] = useState(0)
-  const exerciseSectionRef = useRef<HTMLElement>(null)
-  const [remediationCategories] = useState<string[]>([])
+  const [briefStep, setBriefStep] = useState(0)
+  const [roundBreak, setRoundBreak] = useState<number | null>(null)
+  const [talkMode, setTalkMode] = useState<'read' | 'turn'>('read')
+  const [spoken, setSpoken] = useState<[number, number] | null>(null)
+  const [activeSeconds, setActiveSeconds] = useState(0)
+  const [leaveOpen, setLeaveOpen] = useState(false)
+  /** Word ids already in Review (read when a word popup opens). */
+  const [inReview, setInReview] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(false)
-  const nextLessonCandidate = UNIT_LESSONS[UNIT_LESSONS.findIndex((unit) => unit.id === chapterId) + 1]
+  const unit = UNIT_BY_ID.get(chapterId)
+  const nextLessonCandidate = UNIT_LESSONS[UNIT_LESSONS.findIndex((item) => item.id === chapterId) + 1]
   const nextLessonId =
     nextLessonCandidate && (HAND_WRITTEN_UNIT_IDS.includes(nextLessonCandidate.id) || REWRITTEN_MODULE_ORDERS.has(nextLessonCandidate.moduleOrder))
       ? nextLessonCandidate.id
       : undefined
-  const [summary, setSummary] = useState<{ correct: number; total: number; words: number } | null>(null)
+  const [summary, setSummary] = useState<Summary | null>(null)
+  /** After the score: play the missed questions once more (not scored). */
+  const [retry, setRetry] = useState<{ items: LessonExercise[]; index: number } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [gate, setGate] = useState<'loading' | 'ready'>('loading')
   const hasConversation = Boolean(content.conversation?.lines.length)
   const stageSteps = STAGES.filter((item) => item !== 'conversation' || hasConversation)
   const stageIndex = Math.max(0, stageSteps.indexOf(stage))
   const lifeDocuments = useMemo(() => getLessonDocuments(chapterId), [chapterId])
+
+  const briefStepsData = useMemo(() => briefStepsOf(content), [content])
+  const cards = useMemo(() => briefCards(briefStepsData), [briefStepsData])
+  const checkQuestions = useMemo(() => quickCheck(briefStepsData, chapterId), [briefStepsData, chapterId])
+  const ruleChips = useMemo(() => (content.brief?.ruleSlugs ?? []).map((slug) => ({ slug, title: ruleTitle(slug) })), [content.brief?.ruleSlugs])
 
   useEffect(() => {
     if (!activeWordId) return
@@ -133,8 +215,13 @@ export default function LessonClient({
     }
   }, [activeWordId])
 
+  useEffect(() => {
+    if (activeWordId) setInReview(new Set(getAllLocalVocabulary().map((item) => item.vocab_id)))
+  }, [activeWordId])
 
-  // Restore draft answers / stage (URL wins over draft when present)
+  const baseExercises = useMemo(() => content.exercises ?? [], [content.exercises])
+
+  // Restore draft (URL stage wins over the draft stage when present)
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search)
@@ -145,21 +232,34 @@ export default function LessonClient({
       }
       const raw = localStorage.getItem(DRAFT_KEY(chapterId)) ?? sessionStorage.getItem(DRAFT_KEY(chapterId))
       if (raw) {
-        const parsed = JSON.parse(raw) as { stage?: Stage; answers?: Record<string, ExerciseAnswer>; exerciseIndex?: number }
-        if (!isStage(fromUrl) && parsed.stage) setStage(parsed.stage)
-        if (parsed.answers) setAnswers(parsed.answers)
+        const parsed = JSON.parse(raw) as Draft
+        if (!isStage(fromUrl) && isStage(parsed.stage)) setStage(parsed.stage)
+        const restored = parsed.answers ?? {}
+        setAnswers(restored)
+        // Older drafts had no first-try record: their saved answer was the first one.
+        const first: Record<string, boolean> = { ...(parsed.firstTry ?? {}) }
+        for (const exercise of baseExercises) {
+          if (first[exercise.id] === undefined && isExerciseAnswered(exercise, restored[exercise.id])) {
+            first[exercise.id] = isExerciseCorrect(exercise, restored[exercise.id])
+          }
+        }
+        setFirstTry(first)
         if (typeof parsed.exerciseIndex === 'number' && parsed.exerciseIndex >= 0) setExerciseIndex(parsed.exerciseIndex)
+        if (typeof parsed.briefStep === 'number' && parsed.briefStep >= 0) setBriefStep(parsed.briefStep)
+        if (typeof parsed.activeSeconds === 'number') setActiveSeconds(parsed.activeSeconds)
+        if (Array.isArray(parsed.spoken)) setSpoken(parsed.spoken)
       }
     } catch {
       // ignore corrupt draft
     }
     setGate('ready')
-  }, [chapterId, hasConversation])
+  }, [chapterId, hasConversation, baseExercises])
 
   const goToStage = (next: Stage, historyMode: 'push' | 'replace' = 'push') => {
     let target = next
     if (target === 'conversation' && !hasConversation) target = 'exercise'
     setStage(target)
+    setTalkMode('read')
     try {
       const url = new URL(window.location.href)
       url.searchParams.set('stage', target)
@@ -177,7 +277,7 @@ export default function LessonClient({
       const next = isStage(fromState) ? fromState : isStage(fromUrl) ? fromUrl : null
       if (next) {
         setStage(next === 'conversation' && !hasConversation ? 'exercise' : next)
-        return
+        setTalkMode('read')
       }
     }
     window.addEventListener('popstate', onPop)
@@ -194,20 +294,30 @@ export default function LessonClient({
     return () => window.removeEventListener('popstate', onPop)
   }, [hasConversation])
 
-  // Persist draft while working
+  // Time spent with the lesson on screen (for real lesson minutes).
   useEffect(() => {
-    if (gate !== 'ready') return
+    if (gate !== 'ready' || summary) return
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') setActiveSeconds((seconds) => seconds + 15)
+    }, 15000)
+    return () => window.clearInterval(timer)
+  }, [gate, summary])
+
+  // Persist draft while working (not after the lesson is finished)
+  useEffect(() => {
+    if (gate !== 'ready' || summary) return
     try {
-      const payload = JSON.stringify({ stage, answers, exerciseIndex })
+      const draft: Draft = { stage, answers, exerciseIndex, briefStep, firstTry, activeSeconds, ...(spoken ? { spoken } : {}) }
+      const payload = JSON.stringify(draft)
       localStorage.setItem(DRAFT_KEY(chapterId), payload)
       sessionStorage.setItem(DRAFT_KEY(chapterId), payload)
     } catch {
       // quota
     }
-  }, [chapterId, stage, answers, exerciseIndex, gate])
+  }, [chapterId, stage, answers, exerciseIndex, briefStep, firstTry, activeSeconds, spoken, gate, summary])
 
   useEffect(() => {
-    const dirty = Object.keys(answers).length > 0 && stage !== 'brief'
+    const dirty = Object.keys(answers).length > 0 && stage !== 'brief' && !summary
     if (!dirty) return
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault()
@@ -215,7 +325,7 @@ export default function LessonClient({
     }
     window.addEventListener('beforeunload', onBeforeUnload)
     return () => window.removeEventListener('beforeunload', onBeforeUnload)
-  }, [answers, stage])
+  }, [answers, stage, summary])
 
   const dictVocabulary = useMemo(() => {
     const byId = new Map(BUNDLED_VOCABULARY.map((word) => [word.id, word]))
@@ -244,77 +354,68 @@ export default function LessonClient({
       })) ?? [],
     [content.conversation, dictVocabulary],
   )
-  const isProve = PATHWAY_BY_CHAPTER_ID.get(chapterId)?.sub.role === 'D'
-  const baseExercises = useMemo(() => content.exercises ?? [], [content.exercises])
-  const remediationExercises = useMemo(() => {
-    if (isProve) return [] // Prove score must not include rem drills
-    const remediation = buildRemediationExercises(remediationCategories)
-    const existingIds = new Set(baseExercises.map((exercise) => exercise.id))
-    return remediation.filter((exercise) => !existingIds.has(exercise.id))
-  }, [baseExercises, remediationCategories, isProve])
-  // At the end, wrong answers come back once (a second try) before the lesson can finish.
-  const [replayRound, setReplayRound] = useState<LessonExercise[]>([])
-  const exercises = useMemo(() => [...baseExercises, ...remediationExercises, ...replayRound], [baseExercises, remediationExercises, replayRound])
-  const currentExercise = exercises[exerciseIndex]
-  const currentExerciseAnswered = currentExercise
-    ? isExerciseAnswered(currentExercise, answers[currentExercise.id])
-    : false
-  const inReplay = replayRound.length > 0 && exerciseIndex >= exercises.length - replayRound.length
-  const replayable = replayRound.length
-    ? []
-    : [...baseExercises, ...remediationExercises].filter((exercise) => isExerciseAnswered(exercise, answers[exercise.id]) && !isExerciseCorrect(exercise, answers[exercise.id]))
-  const startReplay = () => {
-    setReplayRound(replayable.map((exercise) => ({ ...exercise, id: `${exercise.id}~again` })))
-    setExerciseIndex(exercises.length)
+  const turnLines = useMemo(() => (conversationLines.length >= 6 ? pickTurnLines(conversationLines, 5) : []), [conversationLines])
+
+  // Practice: base questions in rounds. Score = first answers only.
+  const roundStarts = useMemo(() => roundStartsFor(baseExercises.length), [baseExercises.length])
+  const roundCount = roundStarts.length
+  const roundOf = (index: number) => {
+    let round = 0
+    for (let r = 0; r < roundStarts.length; r += 1) if (index >= roundStarts[r]) round = r
+    return round
   }
-  const answeredExerciseCount = exercises.filter((exercise) => isExerciseAnswered(exercise, answers[exercise.id])).length
-  const correctCount = exercises.filter((exercise) => isExerciseCorrect(exercise, answers[exercise.id])).length
-  const isLastExercise = exerciseIndex >= exercises.length - 1
-  const firstUnanswered = Math.max(0, exercises.findIndex((exercise) => !isExerciseAnswered(exercise, answers[exercise.id])))
-  const scoringExercises = baseExercises
-  const answeredAll =
-    scoringExercises.length > 0 &&
-    scoringExercises.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id])) &&
-    remediationExercises.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id])) &&
-    replayRound.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id]))
-  const liveScore = useMemo(() => calculateLessonScore(answers, scoringExercises), [answers, scoringExercises])
-  const provePassed = !isProve || (answeredAll && didPassProve(liveScore))
+  const roundEnd = (round: number) => (round + 1 < roundStarts.length ? roundStarts[round + 1] : baseExercises.length)
+  const inRetry = Boolean(retry)
+  const list = retry ? retry.items : baseExercises
+  const listIndex = retry ? retry.index : exerciseIndex
+  const currentExercise = list[listIndex]
+  const currentExerciseAnswered = currentExercise ? isExerciseAnswered(currentExercise, answers[currentExercise.id]) : false
+  const currentRound = roundOf(exerciseIndex)
+  const roundFrom = roundStarts[currentRound] ?? 0
+  const roundTo = roundEnd(currentRound)
+  const firstTryRight = baseExercises.filter((exercise) => firstTry[exercise.id]).length
+  const answeredAll = baseExercises.length > 0 && baseExercises.every((exercise) => isExerciseAnswered(exercise, answers[exercise.id]))
+  const firstUnanswered = Math.max(0, baseExercises.findIndex((exercise) => !isExerciseAnswered(exercise, answers[exercise.id])))
+  const isLastExercise = listIndex >= list.length - 1
+  const answeredCount = baseExercises.filter((exercise) => firstTry[exercise.id] !== undefined).length
   const progress =
     stage === 'brief' ? 15
     : stage === 'reading' ? 30
     : stage === 'conversation' ? 45
     : answeredAll ? 100
-    : 50 + Math.round((Object.keys(answers).length / Math.max(1, content.exercises?.length ?? 1)) * 45)
-  const remediateLinks = useMemo(() => siblingRemediationLinks(chapterId), [chapterId])
+    : 50 + Math.round((answeredCount / Math.max(1, baseExercises.length)) * 45)
 
   useEffect(() => {
-    if (gate !== 'ready') return
+    if (gate !== 'ready' || summary) return
     setLessonInProgress(chapterId, Math.min(99, Math.max(1, progress)))
-  }, [chapterId, progress, gate])
+  }, [chapterId, progress, gate, summary])
 
   useEffect(() => {
-    if (exercises.length === 0) {
+    if (baseExercises.length === 0) {
       if (exerciseIndex !== 0) setExerciseIndex(0)
       return
     }
-    if (exerciseIndex >= exercises.length) setExerciseIndex(exercises.length - 1)
-  }, [exerciseIndex, exercises.length])
+    if (exerciseIndex >= baseExercises.length) setExerciseIndex(baseExercises.length - 1)
+  }, [exerciseIndex, baseExercises.length])
 
-  // Every new step (stage or question) starts at the top of the screen.
+  // Every new step (stage, card or question) starts at the top of the screen.
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
-  }, [exerciseIndex, stage])
+  }, [exerciseIndex, stage, briefStep, roundBreak, talkMode, retry?.index, summary])
 
-  const syntaxClass = (token: WordToken) => {
-    if (!xRayEnabled) return ''
-    if (token.syntax === 'noun') return 'rounded-sm bg-syntax-noun/15 text-syntax-noun'
-    if (token.syntax === 'verb') return 'rounded-sm bg-syntax-verb/15 text-syntax-verb'
-    if (token.syntax === 'adj') return 'rounded-sm bg-syntax-adj/15 text-syntax-adj'
-    return ''
+  const recordMistake = (vocabId?: string | null) => {
+    if (vocabId) bumpLocalMistakeCount(vocabId)
   }
 
-  const recordMistake = async (_category: string, _context: string, vocabId?: string | null) => {
-    if (vocabId) bumpLocalMistakeCount(vocabId)
+  const onBriefMiss = (word: BriefWord) => {
+    const id = word.lemmaId ?? dictVocabulary.find((item) => item.word.toLowerCase() === word.fr.toLowerCase())?.id
+    if (id) bumpLocalMistakeCount(id)
+  }
+
+  const onTurnRated = (lineIndex: number, ok: boolean) => {
+    if (ok) return
+    const exercise = sayItExercise(conversationLines, lineIndex)
+    if (exercise) addLessonMistakes(chapterId, [exercise])
   }
 
   const needsSpaceBefore = (tokens: WordToken[], index: number) => {
@@ -344,8 +445,8 @@ export default function LessonClient({
             ? ({
                 id: `missing:${token.text.normalize('NFC').toLowerCase()}`,
                 word: token.text,
-                base_translation: 'Not in the dictionary yet — tap reported for fix.',
-                meanings: ['Not in the dictionary yet'],
+                base_translation: 'No entry yet',
+                meanings: ['No entry yet'],
                 part_of_speech: 'unknown',
                 gender: null,
                 register: 'Courant',
@@ -388,12 +489,12 @@ export default function LessonClient({
                   setActiveWordId(active ? null : token.id)
                 }}
                 onContextMenu={(event) => event.preventDefault()}
-                className={`transition-colors select-none [-webkit-user-select:none] ${clickableClass} ${syntaxClass(token)} ${active ? 'bg-primary-fixed' : ''}`}
+                className={`transition-colors select-none [-webkit-user-select:none] ${clickableClass} ${active ? 'bg-primary-fixed' : ''}`}
               >
                 {token.text}
               </button>
             ) : (
-              <span className={syntaxClass(token)}>{token.text}</span>
+              <span>{token.text}</span>
             )}
             {active && word && typeof document !== 'undefined' && createPortal(
               <div
@@ -446,6 +547,24 @@ export default function LessonClient({
                   </div>
                 )}
                 {word.idiom_explanation && <p className="mt-2 text-xs italic text-on-surface-variant">{word.idiom_explanation}</p>}
+                {word.part_of_speech !== 'unknown' && !word.id.startsWith('missing:') && (
+                  inReview.has(word.id) ? (
+                    <p className="mt-4 flex min-h-11 items-center gap-2 text-sm font-semibold text-tertiary">
+                      <Check className="size-4" /> In Review
+                    </p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        enqueueLocalVocabulary([word.id], { stagger: false })
+                        setInReview((current) => new Set(current).add(word.id))
+                      }}
+                      className="mt-4 flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"
+                    >
+                      <Plus className="size-4" /> Add to Review
+                    </button>
+                  )
+                )}
                 {showConjugate && (
                   <button
                     type="button"
@@ -462,7 +581,7 @@ export default function LessonClient({
               </div>,
               document.body,
             )}
-            {nextGlued ? <span className={syntaxClass(tokens[index + 1])}>{`\u202F${tokens[index + 1].text}`}</span> : null}
+            {nextGlued ? <span>{`\u202F${tokens[index + 1].text}`}</span> : null}
             </span>
           </span>
         )
@@ -472,8 +591,9 @@ export default function LessonClient({
 
   const enqueueLessonVocabulary = () => {
     const lemmaIds = lemmaIdsFromLesson(content)
-    if (!lemmaIds.length) return
+    if (!lemmaIds.length) return 0
     enqueueLocalVocabulary(lemmaIds)
+    return lemmaIds.length
   }
 
   const wordsReadInLesson = useMemo(() => {
@@ -495,40 +615,83 @@ export default function LessonClient({
     addLocalDailyWords(words)
   }
 
-  const completeLesson = async () => {
-    if (loading) return
-    if (!answeredAll) return
-    if (isProve && !didPassProve(liveScore)) {
-      setError(
-        `You need ${PROVE_PASS_SCORE}%+ to pass. You scored ${liveScore}%. Open the practice and review chapters below, then try this check again.`,
-      )
-      return
-    }
+  const completeLesson = () => {
+    if (loading || !answeredAll) return
     setLoading(true)
     setError(null)
     try {
-      const wordsRead = wordsReadInLesson
-      for (const exercise of scoringExercises) {
-        if (!isExerciseCorrect(exercise, answers[exercise.id])) {
-          void recordMistake(exercise.category, `Lesson exercise: ${exercise.prompt}`, lemmaIdFromExercise(exercise))
-        }
-      }
-      enqueueLessonVocabulary()
-      recordDailyReading(wordsRead)
+      const isRight = (exercise: LessonExercise) => Boolean(firstTry[exercise.id])
+      const missed = baseExercises.filter((exercise) => !isRight(exercise))
+      for (const exercise of missed) recordMistake(lemmaIdFromExercise(exercise))
+      addLessonMistakes(chapterId, missed)
+      const words = enqueueLessonVocabulary()
+      recordDailyReading(wordsReadInLesson)
       markLocalChapterCompleted(chapterId)
+      const skills = tallyBySkill(baseExercises, isRight)
+      const minutes = Math.max(1, Math.round(activeSeconds / 60))
+      saveLessonScore({
+        unitId: chapterId,
+        date: localDate(),
+        minutes,
+        firstTry: baseExercises.length - missed.length,
+        total: baseExercises.length,
+        bySkill: bySkillRecord(skills),
+        missedIds: missed.map((exercise) => exercise.id),
+        kind: 'lesson',
+        ...(unit ? { moduleOrder: unit.moduleOrder } : {}),
+        ...(spoken ? { spoken } : {}),
+      })
       try {
         sessionStorage.removeItem(DRAFT_KEY(chapterId))
         localStorage.removeItem(DRAFT_KEY(chapterId))
       } catch {
         // ignore
       }
-      setSummary({ correct: scoringExercises.filter((exercise) => isExerciseCorrect(exercise, answers[exercise.id])).length, total: scoringExercises.length, words: lemmaIdsFromLesson(content).length })
-      window.scrollTo({ top: 0 })
+      setSummary({
+        right: baseExercises.length - missed.length,
+        total: baseExercises.length,
+        skills,
+        words,
+        minutes,
+        streak: readLocalStreak(),
+        missed,
+        spoken,
+      })
     } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : 'We could not save this lesson. Please try again.')
+      setError(caughtError instanceof Error ? caughtError.message : 'Could not save. Try again.')
     } finally {
       setLoading(false)
     }
+  }
+
+  const answerCurrent = (value: ExerciseAnswer) => {
+    if (!currentExercise) return
+    const id = currentExercise.id
+    setAnswers((current) => ({ ...current, [id]: value }))
+    if (!inRetry && isExerciseAnswered(currentExercise, value)) {
+      const right = isExerciseCorrect(currentExercise, value)
+      setFirstTry((current) => recordFirstTry(current, id, right))
+    }
+  }
+
+  const continuePractice = () => {
+    if (retry) {
+      setRetry({ ...retry, index: retry.index + 1 })
+      return
+    }
+    const next = exerciseIndex + 1
+    if (next < baseExercises.length && roundOf(next) !== currentRound) {
+      setExerciseIndex(next)
+      setRoundBreak(currentRound)
+      return
+    }
+    setExerciseIndex(next)
+  }
+
+  const askLeave = (event: React.MouseEvent) => {
+    if (Object.keys(answers).length === 0 && stage === 'brief') return
+    event.preventDefault()
+    setLeaveOpen(true)
   }
 
   if (gate !== 'ready') {
@@ -539,37 +702,61 @@ export default function LessonClient({
     )
   }
 
-  if (summary) {
-    const percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 100
+  if (summary && !retry) {
+    const misses = summary.missed.length
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-[680px] flex-col justify-center gap-6 px-5 pb-[calc(24px+env(safe-area-inset-bottom,0px))] pt-[calc(24px+env(safe-area-inset-top,0px))]">
-        <div className="text-center">
-          <p className="text-5xl" aria-hidden="true">{percent >= 80 ? '🎉' : percent >= 50 ? '👍' : '💪'}</p>
-          <h1 className="mt-4 text-headline-lg">Lesson done</h1>
-          <p className="mt-1 text-body-ui text-on-surface-variant">{title}</p>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-[20px] bg-surface-container-low p-5 text-center">
-            <p className="text-3xl font-bold">{summary.correct}/{summary.total}</p>
-            <p className="text-sm text-on-surface-variant">right on the first try</p>
-          </div>
-          <div className="rounded-[20px] bg-surface-container-low p-5 text-center">
-            <p className="text-3xl font-bold">{summary.words}</p>
-            <p className="text-sm text-on-surface-variant">words added to Review</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-3">
-          {nextLessonId && (
+      <main className="mx-auto flex min-h-screen w-full max-w-[680px] flex-col justify-center px-5 pb-[calc(24px+env(safe-area-inset-bottom,0px))] pt-[calc(24px+env(safe-area-inset-top,0px))]">
+        <Scorecard
+          eyebrow={title}
+          title="Lesson done"
+          right={summary.right}
+          total={summary.total}
+          skills={summary.skills}
+          stats={[
+            { value: `+${summary.words}`, label: 'to Review' },
+            ...(summary.spoken ? [{ icon: <Mic className="size-4 text-primary" />, value: `${summary.spoken[0]}/${summary.spoken[1]}`, label: 'said' }] : []),
+            { icon: <Timer className="size-4 text-primary" />, value: `${summary.minutes}`, label: 'min' },
+            { icon: <Flame className="size-4 text-warning" />, value: `${summary.streak}`, label: summary.streak === 1 ? 'day' : 'days' },
+          ]}
+        >
+          {misses > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setRetry({ items: summary.missed.map((exercise) => ({ ...exercise, id: `${exercise.id}~again` })), index: 0 })
+              }}
+              className="tactile-button flex min-h-14 items-center justify-center gap-2 bg-surface-container-low text-body-ui text-on-surface"
+            >
+              <RotateCcw className="size-5" /> Retry {misses} miss{misses > 1 ? 'es' : ''}
+            </button>
+          )}
+          {nextLessonId ? (
             <Link href={`/lesson/${nextLessonId}/`} className="tactile-button flex min-h-14 items-center justify-center gap-2 bg-primary text-body-ui text-on-primary">
               Next lesson <ChevronRight className="size-5" />
             </Link>
-          )}
-          <Link href="/review/" className="tactile-button flex min-h-14 items-center justify-center bg-surface-container-low text-body-ui text-on-surface">Review my words</Link>
-          <Link href="/" className="flex min-h-11 items-center justify-center text-sm font-semibold text-primary">Back to Home</Link>
-        </div>
+          ) : null}
+          <div className="grid grid-cols-2 gap-3">
+            <Link href="/review/" className="tactile-button flex min-h-12 items-center justify-center bg-surface-container-low text-body-ui text-on-surface">
+              Review
+            </Link>
+            <Link href="/" className="tactile-button flex min-h-12 items-center justify-center bg-surface-container-low text-body-ui text-on-surface">
+              Home
+            </Link>
+          </div>
+        </Scorecard>
       </main>
     )
   }
+
+  const roundBreakTally = roundBreak !== null ? tallyBySkill(baseExercises.slice(roundStarts[roundBreak], roundEnd(roundBreak)), (exercise) => Boolean(firstTry[exercise.id])) : []
+  const roundBreakRight = roundBreakTally.reduce((sum, row) => sum + row.right, 0)
+  const roundBreakTotal = roundBreakTally.reduce((sum, row) => sum + row.total, 0)
+  const stageLabel =
+    stage === 'exercise' && inRetry
+      ? 'Your misses'
+      : stage === 'exercise' && roundCount > 1 && roundBreak === null
+        ? `Practice · Round ${currentRound + 1} of ${roundCount}`
+        : STAGE_LABEL[stage]
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-[680px] flex-col">
@@ -578,12 +765,7 @@ export default function LessonClient({
           href="/"
           aria-label="Leave lesson"
           className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-container-low text-on-surface"
-          onClick={(event) => {
-            if (Object.keys(answers).length === 0) return
-            if (!window.confirm('Leave this lesson? Your answers are saved on this device until you finish or clear them.')) {
-              event.preventDefault()
-            }
-          }}
+          onClick={inRetry ? (event) => { event.preventDefault(); setRetry(null) } : askLeave}
         >
           <X className="size-5" />
         </Link>
@@ -595,46 +777,38 @@ export default function LessonClient({
       </header>
 
       <main className="flex-1 px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-4">
-        <p className="text-sm text-on-surface-variant">{isProve ? 'Check · no hints' : STAGE_LABEL[stage]}</p>
+        <p className="text-sm text-on-surface-variant">{stageLabel}</p>
         <h1 className="text-headline-lg">{title}</h1>
 
-        {stage === 'brief' && content.brief && (
-          <section className="mt-8 flex flex-col gap-5">
-            <div className="tactile-card p-6">
-              <div className="flex items-center gap-2 text-primary"><BookOpen className="size-5" /><p className="text-label-caps">Before you start</p></div>
-              <h2 className="mt-3 text-headline-md">{content.brief.title}</h2>
-              <RichText text={content.brief.body} className="mt-4 text-sm text-on-surface-variant" />
-            </div>
-            {Boolean(content.brief.ruleSlugs?.length) && (
-              <div>
-                <p className="text-label-caps text-on-surface-variant">Related rules</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {content.brief.ruleSlugs.map((slug) => (
-                    <Link key={slug} href={`/rules/${slug}/`} className="rounded-full border-2 border-primary-fixed-dim bg-primary-fixed/30 px-3 py-2 text-sm font-bold text-primary">
-                      {slug}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
+        {stage === 'brief' && (
+          cards.length > 0 && content.brief ? (
+            <BriefSteps
+              cards={cards}
+              step={briefStep}
+              onStep={setBriefStep}
+              questions={checkQuestions}
+              onMiss={onBriefMiss}
+              onDone={() => goToStage('reading')}
+              rules={ruleChips}
+            />
+          ) : (
+            <div className={BAR}>
               <button type="button" onClick={() => goToStage('reading')} className="tactile-button flex min-h-14 flex-1 items-center justify-center gap-2 bg-primary text-body-ui text-on-primary">
                 Start reading <ChevronRight className="size-5" />
               </button>
             </div>
-          </section>
+          )
         )}
 
         {stage === 'reading' && (
-          <section className="mt-8">
+          <section className="mt-6">
             <LifeDocuments
               documents={lifeDocuments}
               renderFrench={(text, prefix) => renderTokens(tokenizeFrench(text, prefix, dictVocabulary))}
             />
             <div className="relative rounded-xl bg-reading-bg p-6">
-
-              <p className="mb-4 text-sm text-on-surface-variant">Tap any word to see its meaning.</p>
-              <div className="mt-2 space-y-6">
+              <p className="mb-4 text-sm text-on-surface-variant">Tap a word for its meaning.</p>
+              <div className="space-y-6">
                 {(() => {
                   const blocks: ReactNode[] = []
                   let listBuffer: { tokens: WordToken[]; key: number }[] = []
@@ -682,15 +856,8 @@ export default function LessonClient({
                   return blocks
                 })()}
               </div>
-              {xRayEnabled && (
-                <div className="mt-8 flex flex-wrap gap-4 border-t pt-4 text-syntax-label text-on-surface-variant">
-                  <span><i className="mr-1 inline-block size-3 rounded-full bg-syntax-noun" />Noun / pronoun</span>
-                  <span><i className="mr-1 inline-block size-3 rounded-full bg-syntax-verb" />Verb</span>
-                  <span><i className="mr-1 inline-block size-3 rounded-full bg-syntax-adj" />Adj / other</span>
-                </div>
-              )}
             </div>
-            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
+            <div className={BAR}>
               <button type="button" onClick={() => goToStage('brief')} className="tactile-button flex-1 rounded-xl bg-surface-container-low py-4 font-bold text-on-surface">
                 Back
               </button>
@@ -699,24 +866,36 @@ export default function LessonClient({
                 onClick={() => goToStage(hasConversation ? 'conversation' : 'exercise')}
                 className="tactile-button flex-[2] flex items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary"
               >
-                {hasConversation ? 'Open conversation' : 'Practice'} <ChevronRight className="size-5" />
+                {hasConversation ? 'Conversation' : 'Practice'} <ChevronRight className="size-5" />
               </button>
             </div>
           </section>
         )}
 
-        {stage === 'conversation' && content.conversation && (
-          <section className="mt-8 space-y-5">
+        {stage === 'conversation' && content.conversation && talkMode === 'turn' && (
+          <YourTurn
+            lines={conversationLines}
+            turns={turnLines}
+            onRate={onTurnRated}
+            onBack={() => setTalkMode('read')}
+            onDone={(said, total) => {
+              setSpoken([said, total])
+              goToStage('exercise')
+            }}
+          />
+        )}
+
+        {stage === 'conversation' && content.conversation && talkMode === 'read' && (
+          <section className="mt-6 space-y-5">
             <div className="tactile-card p-5">
-              <div className="flex items-center gap-2 text-primary"><MessagesSquare className="size-5" /><p className="text-label-caps">Conversation</p></div>
-              <h2 className="mt-3 text-headline-md">{content.conversation.title}</h2>
+              <div className="flex items-center gap-2 text-primary"><MessagesSquare className="size-5" /><p className="text-label-caps">{content.conversation.title}</p></div>
               <p className="mt-2 text-sm text-on-surface-variant">{content.conversation.setting}</p>
               <button
                 type="button"
                 onClick={() => speakFrenchLines(conversationLines.map((line) => line.text))}
                 className="tactile-button mt-4 flex min-h-11 items-center gap-2 bg-white px-4 text-sm text-primary"
               >
-                <Volume2 className="size-4" /> Listen to the whole conversation
+                <Volume2 className="size-4" /> Listen to all
               </button>
             </div>
             <div className="space-y-3">
@@ -732,46 +911,99 @@ export default function LessonClient({
                 </article>
               ))}
             </div>
-            
-            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
+            {turnLines.length >= 3 && spoken && (
+              <button type="button" onClick={() => setTalkMode('turn')} className="flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">
+                <Mic className="size-4" /> Your turn again
+              </button>
+            )}
+
+            <div className={BAR}>
               <button type="button" onClick={() => goToStage('reading')} className="tactile-button flex-1 rounded-xl bg-surface-container-low py-4 font-bold text-on-surface">
                 Back
               </button>
+              {turnLines.length >= 3 && !spoken ? (
+                <button
+                  type="button"
+                  onClick={() => setTalkMode('turn')}
+                  className="tactile-button flex-[2] flex items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary"
+                >
+                  <Mic className="size-5" /> Your turn
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => goToStage('exercise')}
+                  className="tactile-button flex-[2] flex items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary"
+                >
+                  Practice <ChevronRight className="size-5" />
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+
+        {stage === 'exercise' && roundBreak !== null && !inRetry && (
+          <section className="mt-6 space-y-5">
+            <div className="tactile-card p-6">
+              <p className="text-label-caps text-primary">Round {roundBreak + 1} done</p>
+              <p className="mt-2 text-[40px] font-bold leading-none tabular-nums">
+                {roundBreakRight}<span className="text-on-surface-variant">/{roundBreakTotal}</span>
+              </p>
+              <p className="mt-1 text-sm text-on-surface-variant">first try</p>
+              <div className="mt-5">
+                <SkillBars skills={roundBreakTally} />
+              </div>
+            </div>
+            <div className={BAR}>
               <button
                 type="button"
-                onClick={() => goToStage('exercise')}
-                className="tactile-button flex-[2] flex items-center justify-center gap-2 rounded-xl bg-primary py-4 font-bold text-on-primary"
+                onClick={() => router.push('/')}
+                className="tactile-button flex min-h-14 flex-1 items-center justify-center gap-2 bg-surface-container-low text-body-ui text-on-surface"
               >
-                Practice <ChevronRight className="size-5" />
+                <Pause className="size-5" /> Pause
+              </button>
+              <button
+                type="button"
+                onClick={() => setRoundBreak(null)}
+                className="tactile-button flex min-h-14 flex-[2] items-center justify-center gap-2 bg-primary text-body-ui text-on-primary"
+              >
+                Round {roundBreak + 2} <ChevronRight className="size-5" />
               </button>
             </div>
           </section>
         )}
 
-        {stage === 'exercise' && (
-          <section ref={exerciseSectionRef} className="mt-8 space-y-5">
-            {exercises.length > 0 && (
+        {stage === 'exercise' && (roundBreak === null || inRetry) && (
+          <section className="mt-6 space-y-5">
+            {list.length > 0 && (
               <div>
                 <div className="flex items-center justify-between text-sm text-on-surface-variant">
-                  <span>{inReplay ? 'Fix your mistakes' : <>Question <span className="font-semibold text-on-surface">{exerciseIndex + 1}</span> of {exercises.length}</>}</span>
-                  <span>{correctCount} correct</span>
+                  {inRetry ? (
+                    <span>
+                      <span className="font-semibold text-on-surface">{listIndex + 1}</span> of {list.length}
+                    </span>
+                  ) : (
+                    <span>
+                      Question <span className="font-semibold text-on-surface">{exerciseIndex - roundFrom + 1}</span> of {roundTo - roundFrom}
+                    </span>
+                  )}
+                  {!inRetry && <span>{firstTryRight} right</span>}
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-container-high" aria-hidden="true">
-                  <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round((answeredExerciseCount / exercises.length) * 100)}%` }} />
-                </div>
-              </div>
-            )}
-            {isProve && answeredAll && (
-              <div className={`space-y-2 rounded-lg p-3 text-sm ${provePassed ? 'bg-success/15 text-tertiary' : 'bg-error-container text-on-error-container'}`}>
-                <p>Score {liveScore}% {provePassed ? '· pass' : `· need ${PROVE_PASS_SCORE}%+`}</p>
-                {!provePassed && remediateLinks.length > 0 && (
-                  <div className="flex flex-col gap-2">
-                    <p className="font-semibold">Practice first, then retry this check:</p>
-                    {remediateLinks.map((link) => (
-                      <Link key={link.id} href={`/lesson/${link.id}/`} className="underline font-bold text-primary">
-                        {link.label}
-                      </Link>
-                    ))}
+                {inRetry ? (
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-container-high" aria-hidden="true">
+                    <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round((listIndex / list.length) * 100)}%` }} />
+                  </div>
+                ) : (
+                  <div className="mt-2 flex gap-1.5" aria-hidden="true">
+                    {roundStarts.map((start, round) => {
+                      const end = roundEnd(round)
+                      const done = baseExercises.slice(start, end).filter((exercise) => firstTry[exercise.id] !== undefined).length
+                      return (
+                        <div key={start} className="h-1.5 overflow-hidden rounded-full bg-surface-container-high" style={{ flex: end - start }}>
+                          <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round((done / Math.max(1, end - start)) * 100)}%` }} />
+                        </div>
+                      )
+                    })}
                   </div>
                 )}
               </div>
@@ -780,18 +1012,12 @@ export default function LessonClient({
               <ExerciseCard
                 key={currentExercise.id}
                 exercise={currentExercise}
-                index={exerciseIndex}
-                total={exercises.length}
+                index={listIndex}
+                total={list.length}
                 answer={answers[currentExercise.id]}
-                allowHints={!isProve}
-                onAnswer={(value) => setAnswers((current) => ({ ...current, [currentExercise.id]: value }))}
-                onMistake={() =>
-                  void recordMistake(
-                    currentExercise.category,
-                    `Lesson exercise: ${currentExercise.prompt}`,
-                    lemmaIdFromExercise(currentExercise),
-                  )
-                }
+                retrying={!inRetry && firstTry[currentExercise.id] === false && answers[currentExercise.id] === undefined}
+                onAnswer={answerCurrent}
+                onMistake={() => recordMistake(lemmaIdFromExercise(currentExercise))}
                 onRetry={() =>
                   setAnswers((current) => {
                     const next = { ...current }
@@ -802,34 +1028,30 @@ export default function LessonClient({
               />
             )}
             {error && <p role="alert" className="rounded-lg bg-error-container p-3 text-sm text-on-error-container">{error}</p>}
-            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[680px] gap-3 bg-white/95 px-5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-3 backdrop-blur-xl">
-              {exerciseIndex > 0 && (
+            <div className={BAR}>
+              {listIndex > 0 && (
                 <button
                   type="button"
-                  onClick={() => setExerciseIndex(exerciseIndex - 1)}
+                  onClick={() => (retry ? setRetry({ ...retry, index: retry.index - 1 }) : setExerciseIndex(exerciseIndex - 1))}
                   className="tactile-button min-h-14 flex-1 bg-surface-container-low text-body-ui text-on-surface"
                 >
                   Back
                 </button>
               )}
-              {isLastExercise && answeredAll && replayable.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={startReplay}
-                  className="tactile-button min-h-14 flex-[2] bg-primary text-body-ui text-on-primary"
-                >
-                  Try your {replayable.length} mistake{replayable.length > 1 ? 's' : ''} again
+              {inRetry && isLastExercise && currentExerciseAnswered ? (
+                <button type="button" onClick={() => setRetry(null)} className="tactile-button min-h-14 flex-[2] bg-primary text-body-ui text-on-primary">
+                  Back to score
                 </button>
-              ) : isLastExercise && answeredAll ? (
+              ) : !inRetry && isLastExercise && answeredAll ? (
                 <button
                   type="button"
-                  disabled={loading || (isProve && !provePassed)}
+                  disabled={loading}
                   onClick={completeLesson}
                   className="tactile-button min-h-14 flex-[2] bg-success text-body-ui text-white disabled:opacity-50"
                 >
-                  {loading ? 'Saving…' : isProve ? 'Pass check' : 'Finish lesson'}
+                  {loading ? 'Saving…' : 'See my score'}
                 </button>
-              ) : isLastExercise && currentExerciseAnswered ? (
+              ) : !inRetry && isLastExercise && currentExerciseAnswered ? (
                 <button
                   type="button"
                   onClick={() => setExerciseIndex(firstUnanswered)}
@@ -838,11 +1060,7 @@ export default function LessonClient({
                   Answer the skipped ones
                 </button>
               ) : currentExerciseAnswered ? (
-                <button
-                  type="button"
-                  onClick={() => setExerciseIndex(exerciseIndex + 1)}
-                  className="tactile-button min-h-14 flex-[2] bg-primary text-body-ui text-on-primary"
-                >
+                <button type="button" onClick={continuePractice} className="tactile-button min-h-14 flex-[2] bg-primary text-body-ui text-on-primary">
                   Continue
                 </button>
               ) : null}
@@ -850,6 +1068,8 @@ export default function LessonClient({
           </section>
         )}
       </main>
+
+      <LeaveSheet open={leaveOpen} onStay={() => setLeaveOpen(false)} onLeave={() => router.push('/')} />
 
       {conjugationWord && (
         <div
