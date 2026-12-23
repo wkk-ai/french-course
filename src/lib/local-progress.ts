@@ -1,12 +1,13 @@
 /** Local completed-chapter IDs — backup when remote complete_chapter / FK fails. */
 
-import { computeStreak, dateKey, isActiveDay, REVIEW_CARDS_FOR_DAY, weekDots, type DayActivity, type WeekDot } from '@/lib/streak'
+import { computeStreak, dateKey, isActiveDay, REVIEW_CARDS_FOR_DAY, STREAK_MILESTONES, streakMilestoneDue, weekDots, type DayActivity, type WeekDot } from '@/lib/streak'
 
 const KEY = 'french-course:completed-chapters'
 const IN_PROGRESS_KEY = 'french-course:in-progress'
 const STREAK_KEY = 'french-course:local-streak'
 const DAILY_WORDS_KEY = 'french-course:daily-words'
 const ACTIVITY_KEY = 'french-course:daily-activity'
+const MILESTONES_KEY = 'french-course:streak-milestones'
 /** Written by the lesson / check screens and Review; read here only (same keys as progress-stats.ts). */
 const LESSON_SCORES_KEY = 'french-course:lesson-scores'
 const REVIEW_SESSIONS_KEY = 'french-course:review-sessions'
@@ -226,6 +227,29 @@ export function bumpLocalStreak(source: 'lesson' | 'review' = 'review', cards = 
   notifyProgress()
 }
 
+function readSeenMilestones(): number[] {
+  const raw = readJsonKey(MILESTONES_KEY)
+  return Array.isArray(raw) ? raw.map(Number).filter((value) => Number.isFinite(value)) : []
+}
+
+/**
+ * Streak milestone (7 / 30 / 100 days) to show on this result screen, once ever per milestone.
+ * Call right after the day was counted (lesson, check, or Review crossing 10 cards). Marks it seen.
+ */
+export function claimStreakMilestone(streak = readLocalStreak()): number | null {
+  if (typeof window === 'undefined') return null
+  const seen = readSeenMilestones()
+  const due = streakMilestoneDue(streak, seen)
+  if (due === null) return null
+  const next = new Set([...seen, ...STREAK_MILESTONES.filter((milestone) => milestone <= due)])
+  try {
+    localStorage.setItem(MILESTONES_KEY, JSON.stringify([...next].sort((a, b) => a - b)))
+  } catch {
+    return null
+  }
+  return due
+}
+
 export type TodayPlan = {
   lessonDone: boolean
   reviewCards: number
@@ -309,6 +333,7 @@ export function clearLocalLearnerData() {
   localStorage.removeItem(STREAK_KEY)
   localStorage.removeItem(DAILY_WORDS_KEY)
   localStorage.removeItem(ACTIVITY_KEY)
+  localStorage.removeItem(MILESTONES_KEY)
   localStorage.removeItem('ladf-vocab-vault-v1')
   localStorage.removeItem('french-course:offline-version')
   localStorage.removeItem('french-course:last-sync')

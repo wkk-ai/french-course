@@ -34,7 +34,8 @@ export type UnitSpec = {
   traps: string[]
   ruleSlugs?: string[]
   reading: string[]
-  dialogue: { title: string; setting: string; lines: [string, string][] }
+  /** Each line: [speaker, French, English meaning (optional, shown on tap)]. */
+  dialogue: { title: string; setting: string; lines: ([string, string] | [string, string, string])[] }
   exercises: LessonExercise[]
 }
 
@@ -174,7 +175,7 @@ export function unitWords(spec: UnitSpec): WordSpec[] {
 
 export function buildUnitLesson(spec: UnitSpec, vocabulary: VocabularyWord[]): LessonContent {
   const reading = readingParagraphs(spec.key, spec.reading, vocabulary)
-  const lines = spec.dialogue.lines.map(([speaker, text], i) => conversationLine(speaker, text, `${spec.key}-l${i}`, vocabulary))
+  const lines = spec.dialogue.lines.map(([speaker, text, en], i) => conversationLine(speaker, text, `${spec.key}-l${i}`, vocabulary, en))
   const wordCount = spec.reading.join(' ').split(/\s+/).filter((w) => /[A-Za-zÀ-ÿ]/.test(w)).length
   const byWord = new Map(vocabulary.map((word) => [word.word.normalize('NFC').toLowerCase(), word.id]))
   const coreLemmaIds = spec.words

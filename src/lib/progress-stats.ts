@@ -215,6 +215,22 @@ export function bestChecks(scores: SavedScore[]): Map<number, { percent: number;
   return out
 }
 
+/** Modules whose check was passed (best result). A pass counts the module as done on the path and level; lessons stay as they are. */
+export function passedCheckModuleIds(scores: SavedScore[]): Set<string> {
+  const idByOrder = new Map(PATHWAY_MODULES.map((module) => [module.orderIndex, module.id]))
+  const out = new Set<string>()
+  for (const [order, check] of bestChecks(scores)) {
+    const id = idByOrder.get(order)
+    if (check.passed && id) out.add(id)
+  }
+  return out
+}
+
+/** Counts for the path: the lesson is finished, or its module check was passed (skip ahead). */
+export function unitCovered(unit: { id: string; moduleId: string }, completedUnitIds: Set<string>, passedModules: Set<string>): boolean {
+  return completedUnitIds.has(unit.id) || passedModules.has(unit.moduleId)
+}
+
 export function moduleStates(completed: Set<string>, scores: SavedScore[]): ModuleState[] {
   const units = unitsByModule()
   const checks = bestChecks(scores)

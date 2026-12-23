@@ -18,7 +18,7 @@ import { LifeDocuments } from '@/components/visual/LifeDocuments'
 import { getLessonDocuments } from '@/lib/visual/module1-documents'
 import { joinFrenchTokens, isPunctuationToken, tokenizeFrench } from '@/lib/clickable-text'
 import { CONJUGATION_TENSES, conjugationsForWord, isConjugableVerb } from '@/lib/french-conjugations'
-import { addLocalDailyWords, markLocalChapterCompleted, readLocalStreak, setLessonInProgress, shouldCountDailyArticle } from '@/lib/local-progress'
+import { addLocalDailyWords, claimStreakMilestone, markLocalChapterCompleted, readLocalStreak, setLessonInProgress, shouldCountDailyArticle } from '@/lib/local-progress'
 import { bumpLocalMistakeCount, enqueueLocalVocabulary, getAllLocalVocabulary } from '@/lib/local-vocab-vault'
 import { BUNDLED_VOCABULARY } from '@/lib/bundled-vocabulary'
 import { UNIT_BY_ID, UNIT_LESSONS } from '@/lib/pathway/units'
@@ -85,6 +85,8 @@ type Summary = {
   words: number
   minutes: number
   streak: number
+  /** 7 / 30 / 100 the first time the streak reaches it, else null. */
+  milestone: number | null
   missed: LessonExercise[]
   spoken: [number, number] | null
 }
@@ -165,6 +167,14 @@ export default function LessonClient({
   const [briefStep, setBriefStep] = useState(0)
   const [roundBreak, setRoundBreak] = useState<number | null>(null)
   const [talkMode, setTalkMode] = useState<'read' | 'turn'>('read')
+  const [shownEnglish, setShownEnglish] = useState<Set<number>>(() => new Set())
+  const toggleEnglish = (index: number) =>
+    setShownEnglish((prev) => {
+      const next = new Set(prev)
+      if (next.has(index)) next.delete(index)
+      else next.add(index)
+      return next
+    })
   const [spoken, setSpoken] = useState<[number, number] | null>(null)
   const [activeSeconds, setActiveSeconds] = useState(0)
   const [leaveOpen, setLeaveOpen] = useState(false)
@@ -647,13 +657,15 @@ export default function LessonClient({
       } catch {
         // ignore
       }
+      const streak = readLocalStreak()
       setSummary({
         right: baseExercises.length - missed.length,
         total: baseExercises.length,
         skills,
         words,
         minutes,
-        streak: readLocalStreak(),
+        streak,
+        milestone: claimStreakMilestone(streak),
         missed,
         spoken,
       })
@@ -712,6 +724,7 @@ export default function LessonClient({
           right={summary.right}
           total={summary.total}
           skills={summary.skills}
+          milestone={summary.milestone}
           stats={[
             { value: `+${summary.words}`, label: 'to Review' },
             ...(summary.spoken ? [{ icon: <Mic className="size-4 text-primary" />, value: `${summary.spoken[0]}/${summary.spoken[1]}`, label: 'said' }] : []),
@@ -905,8 +918,22 @@ export default function LessonClient({
                     <div className="min-w-0 flex-1">
                       <p className="text-label-caps text-primary">{line.speaker}</p>
                       <div className="mt-2">{renderTokens(line.tokens)}</div>
+                      {line.en && shownEnglish.has(index) && <p className="mt-2 text-sm text-on-surface-variant">{line.en}</p>}
                     </div>
-                    <SpeakButton text={line.text} label="Listen" />
+                    <div className="flex shrink-0 flex-col items-center">
+                      <SpeakButton text={line.text} label="Listen" />
+                      {line.en && (
+                        <button
+                          type="button"
+                          aria-pressed={shownEnglish.has(index)}
+                          aria-label={shownEnglish.has(index) ? 'Hide English' : 'Show English'}
+                          onClick={() => toggleEnglish(index)}
+                          className={`flex min-h-11 min-w-11 items-center justify-center rounded-full text-xs font-bold ${shownEnglish.has(index) ? 'text-primary' : 'text-on-surface-variant'}`}
+                        >
+                          EN
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}

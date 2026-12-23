@@ -129,6 +129,6 @@ export function buildReviewSession(
 }
 
 export function emptySessionMessage(poolSize: number) {
-  if (poolSize === 0) return 'Finish a lesson to start your infinite review loop.'
-  return 'Your loop is ready — start a session anytime.'
+  if (poolSize === 0) return 'Nothing to review yet. Mistakes come back tomorrow.'
+  return 'Nothing left for now. Come back later.'
 }

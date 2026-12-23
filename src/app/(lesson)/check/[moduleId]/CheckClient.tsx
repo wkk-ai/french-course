@@ -10,7 +10,7 @@ import { ExerciseCard } from '@/components/lesson/ExerciseCard'
 import { LeaveSheet } from '@/components/review/LeaveSheet'
 import { Scorecard, StatTiles } from '@/components/scorecard/Scorecard'
 import { isExerciseAnswered, isExerciseCorrect } from '@/lib/exercises/grading'
-import { bumpLocalStreak, readLocalStreak } from '@/lib/local-progress'
+import { bumpLocalStreak, claimStreakMilestone, readLocalStreak } from '@/lib/local-progress'
 import {
   buildModuleCheck,
   CHECK_PASS_PERCENT,
@@ -45,6 +45,7 @@ export default function CheckClient({ moduleId, moduleOrder, moduleTitle }: { mo
   const [answers, setAnswers] = useState<Record<string, ExerciseAnswer>>({})
   const [result, setResult] = useState<CheckResult | null>(null)
   const [streak, setStreak] = useState(0)
+  const [milestone, setMilestone] = useState<number | null>(null)
   const [leaveOpen, setLeaveOpen] = useState(false)
   const startedAt = useRef(0)
 
@@ -75,6 +76,7 @@ export default function CheckClient({ moduleId, moduleOrder, moduleTitle }: { mo
     setAnswers({})
     setIndex(0)
     setResult(null)
+    setMilestone(null)
     startedAt.current = Date.now()
     setPhase('quiz')
   }
@@ -88,7 +90,9 @@ export default function CheckClient({ moduleId, moduleOrder, moduleTitle }: { mo
     for (const question of scored.missed) missedByUnit.set(question.unitId, [...(missedByUnit.get(question.unitId) ?? []), question])
     for (const [unitId, missed] of missedByUnit) addLessonMistakes(unitId, missed.map((question) => question.exercise))
     bumpLocalStreak('lesson')
-    setStreak(readLocalStreak())
+    const days = readLocalStreak()
+    setStreak(days)
+    setMilestone(claimStreakMilestone(days))
     setResult(scored)
     setPhase('result')
   }
@@ -133,6 +137,7 @@ export default function CheckClient({ moduleId, moduleOrder, moduleTitle }: { mo
           total={result.total}
           caption="right"
           verdict={verdict}
+          milestone={milestone}
           skills={result.skills}
           rows={result.units.map((row) => ({ label: `Unit ${row.unitIndex}`, value: `${row.right}/${row.total}` }))}
           stats={[

@@ -28,6 +28,8 @@ export type { ExerciseAnswer, ExerciseSource, LessonExercise } from '@/lib/exerc
 export type ConversationLine = {
   speaker: string
   text: string
+  /** English meaning, hidden until the learner asks for it. */
+  en?: string
   tokens?: WordToken[]
 }
 

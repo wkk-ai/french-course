@@ -95,3 +95,38 @@ export function estimateLessonMinutes(input: { briefWords: number; readingWords:
   const raw = input.briefWords / 120 + input.readingWords / 60 + input.dialogueLines * 0.25 + input.exercises * 0.75
   return Math.max(10, Math.round(raw / 5) * 5)
 }
+
+/** Streak lengths that get a one-time moment on the result screen (UX review P2-7). */
+export const STREAK_MILESTONES = [7, 30, 100] as const
+
+/**
+ * The milestone to show now, or null. Highest one reached that was never shown;
+ * lower ones it skipped over count as seen too (a 31-day streak shows 30, never 7 later).
+ */
+export function streakMilestoneDue(streak: number, seen: Iterable<number>): number | null {
+  const shown = new Set(seen)
+  const reached = STREAK_MILESTONES.filter((milestone) => streak >= milestone)
+  const top = reached.at(-1)
+  if (top === undefined || shown.has(top)) return null
+  return top
+}
+
+/**
+ * Home "Review" row of the daily plan. It opens Review as soon as there is anything to do:
+ * words in the vault, cards done today, or misses in the mistakes deck (e.g. after a module check only).
+ */
+export function reviewPlanRow(input: { reviewCards: number; reviewDone: boolean; due: number; words: number; mistakes: number }): { title: string; opens: boolean } {
+  const { reviewCards, reviewDone, due, words, mistakes } = input
+  const title = reviewDone
+    ? `${reviewCards} cards done`
+    : reviewCards > 0
+      ? `${reviewCards} of ${REVIEW_CARDS_FOR_DAY} cards`
+      : due > 0
+        ? `${due} due`
+        : mistakes > 0
+          ? `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'} to fix`
+          : words > 0
+            ? 'Practise 10 cards'
+            : 'Opens after your first lesson'
+  return { title, opens: words > 0 || reviewCards > 0 || mistakes > 0 }
+}

@@ -13,7 +13,7 @@ import { isExerciseCorrect } from '@/lib/exercises/grading'
 import { BUNDLED_CHAPTER_IDS } from '@/lib/bundled-chapter-ids'
 import { BUNDLED_VOCABULARY } from '@/lib/bundled-vocabulary'
 import { getAllLocalVocabulary, enqueueLocalVocabulary, scoreLocalVocabulary, subscribeLocalVault } from '@/lib/local-vocab-vault'
-import { bumpLocalStreak, mergeCompletedChapterIds } from '@/lib/local-progress'
+import { bumpLocalStreak, claimStreakMilestone, mergeCompletedChapterIds } from '@/lib/local-progress'
 import { buildFlashcardDeck, countPoolByFilter, FLASHCARD_FILTERS, flashcardQuality } from '@/lib/review/flashcards'
 import { filterReviewPool } from '@/lib/review/pool-filter'
 import { buildReviewSession, emptySessionMessage } from '@/lib/review/session'
@@ -103,6 +103,7 @@ export default function ReviewClient() {
   const [leaveOpen, setLeaveOpen] = useState(false)
   const [focusSkill, setFocusSkill] = useState<Skill | null>(null)
   const [sessionSkill, setSessionSkill] = useState<Skill | null>(null)
+  const [milestone, setMilestone] = useState<number | null>(null)
   const loggedRef = useRef(false)
   const { setActive: setReviewSessionLock } = useReviewSessionLock()
 
@@ -225,6 +226,7 @@ export default function ReviewClient() {
     setPending(null)
     setResults([])
     setError(null)
+    setMilestone(null)
     loggedRef.current = false
   }
 
@@ -287,7 +289,10 @@ export default function ReviewClient() {
     })
     // Today counts for the streak once 10+ review cards are done (P0-4). Bump once, when the day crosses 10.
     const after = reviewCardsToday()
-    if (before < STREAK_CARDS && after >= STREAK_CARDS) bumpLocalStreak('review', after)
+    if (before < STREAK_CARDS && after >= STREAK_CARDS) {
+      bumpLocalStreak('review', after)
+      setMilestone(claimStreakMilestone())
+    }
     setMistakes(readMistakeCards())
   }
 
@@ -415,7 +420,7 @@ export default function ReviewClient() {
     (exercise) => results.find((row) => row.exercise === exercise)?.correct ?? false,
   )
   const dueCount = preview?.dueCount ?? 0
-  const minutes = Math.max(1, Math.round(((preview?.tasks.length ?? SESSION_SIZE) + mistakesToday.length) * 0.4))
+  const minutes = Math.max(1, Math.round(((preview?.tasks.length ?? 0) + mistakesToday.length) * 0.4))
 
   return (
     <div className={`flex flex-col gap-5 ${inActiveSession ? 'pb-24' : ''}`}>
@@ -464,21 +469,23 @@ export default function ReviewClient() {
         <section className="tactile-card space-y-4 p-5" aria-label="Today's review">
           <div>
             <p className="text-headline-lg tabular-nums">
-              {dueCount > 0 ? `${dueCount} due` : 'All caught up'}
+              {dueCount > 0 ? `${dueCount} due` : pool.length === 0 && mistakesToday.length > 0 ? `${mistakesToday.length} to fix` : 'All caught up'}
               <span className="text-body-ui font-normal text-on-surface-variant"> · ~{minutes} min</span>
             </p>
             <p className="mt-1 text-sm text-on-surface-variant">
-              {pool.length} words
-              {mistakesToday.length > 0 && <> · <span className="font-semibold text-secondary">{mistakesToday.length} {mistakesToday.length === 1 ? 'mistake' : 'mistakes'} to fix</span></>}
+              {pool.length > 0 ? `${pool.length} words` : mistakesToday.length > 0 ? 'Your mistakes' : 'Mistakes back tomorrow'}
+              {pool.length > 0 && mistakesToday.length > 0 && <> · <span className="font-semibold text-secondary">{mistakesToday.length} {mistakesToday.length === 1 ? 'mistake' : 'mistakes'} to fix</span></>}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => startSession('daily')}
-            className="tactile-button flex min-h-14 w-full items-center justify-center gap-2 bg-primary text-body-ui text-on-primary"
-          >
-            <Play className="size-5" aria-hidden /> Start
-          </button>
+          {pool.length > 0 || mistakesToday.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => startSession('daily')}
+              className="tactile-button flex min-h-14 w-full items-center justify-center gap-2 bg-primary text-body-ui text-on-primary"
+            >
+              <Play className="size-5" aria-hidden /> Start
+            </button>
+          ) : null}
         </section>
       )}
 
@@ -489,6 +496,7 @@ export default function ReviewClient() {
           right={right}
           total={results.length}
           caption="right"
+          milestone={milestone}
           skills={skills.length > 1 ? skills : []}
           stats={[
             { value: String(stronger), label: 'Words stronger' },

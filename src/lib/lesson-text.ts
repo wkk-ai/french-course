@@ -75,10 +75,12 @@ export function conversationLine(
   text: string,
   prefix: string,
   vocabulary: VocabularyWord[],
+  en?: string,
 ): ConversationLine {
   return {
     speaker,
     text,
+    ...(en ? { en } : {}),
     tokens: tokenizeFrench(text, prefix, vocabulary),
   }
 }

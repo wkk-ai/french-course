@@ -8,8 +8,9 @@ import { completedUnitIds, unitLessonsForModule, type UnitLesson } from '@/lib/p
 import { HAND_WRITTEN_UNIT_IDS, REWRITTEN_MODULE_ORDERS } from '@/lib/units/index.generated'
 import { mergeCompletedChapterIds, readInProgressPercents, readLocalCompletedChapters, readTodayPlan, subscribeCompletedChapters, type TodayPlan } from '@/lib/local-progress'
 import { getAllLocalVocabulary } from '@/lib/local-vocab-vault'
-import { readSavedScores, type SavedScore } from '@/lib/progress-stats'
-import { REVIEW_CARDS_FOR_DAY, type WeekDot } from '@/lib/streak'
+import { passedCheckModuleIds, readSavedScores, unitCovered, type SavedScore } from '@/lib/progress-stats'
+import { readMistakeCards } from '@/lib/review/mistakes'
+import { reviewPlanRow, type WeekDot } from '@/lib/streak'
 import { AccountMenu } from '@/components/auth/AccountMenu'
 import { FirstRun, markFirstRunDone, readDailyPlan, readFirstRunDone, type DailyPlan, type Goal } from '@/components/onboarding/FirstRun'
 import { getCachedUser } from '@/lib/cloud/auth'
@@ -55,9 +56,9 @@ function isPlayableModule(moduleOrder: number, units: UnitLesson[]) {
   return REWRITTEN_MODULE_ORDERS.has(moduleOrder) || (units.length > 0 && units.every((unit) => HAND_WRITTEN.has(unit.id)))
 }
 
-/** Unit 5 "Bilan" lessons revise the module: label them "Review". */
+/** Unit 5 "Bilan" / "Révision" lessons revise the module: label them "Review". */
 function isReviewUnit(unit: UnitLesson) {
-  return /^bilan\b/i.test(unit.title) || (unit.unitIndex === 5 && /\breview\b/i.test(unit.focus))
+  return /^(bilan|r[ée]vision)\b/i.test(unit.title) || (unit.unitIndex === 5 && /\breview\b/i.test(unit.focus))
 }
 
 function plural(count: number, word: string) {
@@ -100,9 +101,8 @@ function LessonRow({ unit, done, percent, isNext, minutes }: { unit: UnitLesson;
   )
 }
 
-function CheckRow({ moduleId, score, unitsDone }: { moduleId: string; score?: SavedScore; unitsDone: boolean }) {
+function CheckRow({ moduleId, score, passed, unitsDone }: { moduleId: string; score?: SavedScore; passed: boolean; unitsDone: boolean }) {
   const percent = score ? Math.round((score.firstTry / score.total) * 100) : null
-  const passed = Boolean(score?.passed)
   const body = (
     <div className="flex min-h-14 items-center gap-3 px-4 py-2">
       {passed ? (
@@ -120,7 +120,11 @@ function CheckRow({ moduleId, score, unitsDone }: { moduleId: string; score?: Sa
             : percent !== null
               ? `${percent}% · Need 70%`
               : MODULE_CHECK_READY && !unitsDone
-                ? 'Finish the 5 lessons first'
+                ? (
+                    <>
+                      Know this? <span className="font-semibold text-primary">Take the check</span>
+                    </>
+                  )
                 : `Check · ${MODULE_CHECK_MINUTES} min`}
         </p>
       </div>
@@ -129,7 +133,8 @@ function CheckRow({ moduleId, score, unitsDone }: { moduleId: string; score?: Sa
       ) : null}
     </div>
   )
-  if (MODULE_CHECK_READY && (unitsDone || score)) {
+  // Skip ahead (P1-3): the check is open before the lessons are done; a pass counts the module as done.
+  if (MODULE_CHECK_READY) {
     return (
       <Link href={`/check/${moduleId}/`} className="rounded-xl hover:bg-surface-container">
         {body}
@@ -222,6 +227,7 @@ export default function HomeClient({
   const [plan, setPlan] = useState<TodayPlan | null>(null)
   const [dueCount, setDueCount] = useState(0)
   const [reviewWords, setReviewWords] = useState(0)
+  const [mistakeCount, setMistakeCount] = useState(0)
   const [scores, setScores] = useState<SavedScore[]>([])
   const [firstName, setFirstName] = useState('')
   const [showFirstRun, setShowFirstRun] = useState(false)
@@ -238,6 +244,7 @@ export default function HomeClient({
       const review = countReview(unreviewable)
       setDueCount(review.due)
       setReviewWords(review.words)
+      setMistakeCount(readMistakeCards().length)
       setScores(readSavedScores())
     }
     void Promise.resolve().then(() => {
@@ -269,6 +276,9 @@ export default function HomeClient({
   }, [unreviewable])
 
   const completedIds = useMemo(() => completedUnitIds(completedRaw), [completedRaw])
+  const passedModules = useMemo(() => passedCheckModuleIds(scores), [scores])
+  /** Lesson finished, or its module check passed (skip ahead). Lesson rows still show their own state. */
+  const covered = (unit: UnitLesson) => unitCovered(unit, completedIds, passedModules)
 
   const chooseTrack = (next: TrackId) => {
     setTrackId(next)
@@ -301,8 +311,8 @@ export default function HomeClient({
   }, [courseModules, trackId, track])
 
   const playableUnits = path.filter((item) => item.playable).flatMap((item) => item.units)
-  const doneCount = playableUnits.filter((unit) => completedIds.has(unit.id)).length
-  const nextUnit = playableUnits.find((unit) => !completedIds.has(unit.id)) ?? null
+  const doneCount = playableUnits.filter(covered).length
+  const nextUnit = playableUnits.find((unit) => !covered(unit)) ?? null
   const comingSoonLeft = path.some((item) => !item.playable)
   const nextModuleId = nextUnit?.moduleId ?? null
 
@@ -318,11 +328,11 @@ export default function HomeClient({
           const list = pathwayModule ? unitLessonsForModule(pathwayModule) : []
           return isPlayableModule(module.order_index, list) ? list : []
         })
-      const found = units.find((unit) => !completedIds.has(unit.id))
+      const found = units.find((unit) => !unitCovered(unit, completedIds, passedModules))
       if (found) return found
     }
     return null
-  }, [nextUnit, courseModules, completedIds])
+  }, [nextUnit, courseModules, completedIds, passedModules])
 
   // Current CEFR stage: the module with the next lesson, else the last playable one.
   const currentEntry =
@@ -331,13 +341,13 @@ export default function HomeClient({
   const stageModules = path.filter((item) => item.module.cefr_level === stageLevel)
   const stagePosition = Math.max(1, stageModules.findIndex((item) => item.module.id === currentEntry?.module.id) + 1)
   const stageUnits = stageModules.flatMap((item) => item.units)
-  const stagePct = stageUnits.length ? Math.round((stageUnits.filter((unit) => completedIds.has(unit.id)).length / stageUnits.length) * 100) : 0
+  const stagePct = stageUnits.length ? Math.round((stageUnits.filter(covered).length / stageUnits.length) * 100) : 0
 
   const conversationEarly = useMemo(() => {
     if (trackId !== 'business') return false
     const early = unitsForTrack('conversation').filter((unit) => unit.moduleOrder < BUSINESS_AFTER_MODULE)
-    return early.some((unit) => !completedIds.has(unit.id))
-  }, [trackId, completedIds])
+    return early.some((unit) => !unitCovered(unit, completedIds, passedModules))
+  }, [trackId, completedIds, passedModules])
 
   const checkScoreByModule = useMemo(() => {
     const out = new Map<string, SavedScore>()
@@ -366,15 +376,7 @@ export default function HomeClient({
 
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
   const reviewCards = plan?.reviewCards ?? 0
-  const reviewTitle = plan?.reviewDone
-    ? `${reviewCards} cards done`
-    : reviewCards > 0
-      ? `${reviewCards} of ${REVIEW_CARDS_FOR_DAY} cards`
-      : dueCount > 0
-        ? `${dueCount} due`
-        : reviewWords > 0
-          ? 'Practise 10 cards'
-          : 'Opens after your first lesson'
+  const reviewRow = reviewPlanRow({ reviewCards, reviewDone: Boolean(plan?.reviewDone), due: dueCount, words: reviewWords, mistakes: mistakeCount })
   const nextStarted = todayUnit ? (inProgressPercents[todayUnit.id] ?? 0) > 0 : false
   const lessonLabel = todayUnit
     ? `${plan?.lessonDone ? 'Next' : nextStarted ? 'Continue' : 'Lesson'} · Module ${todayUnit.moduleOrder}, unit ${todayUnit.unitIndex}${dailyPlan === 'review-on-busy-days' && !plan?.lessonDone ? ' · optional' : ''}`
@@ -412,7 +414,7 @@ export default function HomeClient({
           ) : (
             <PlanRow done={Boolean(plan?.lessonDone)} label={lessonLabel} title="Track complete" />
           )}
-          <PlanRow href={reviewWords > 0 || reviewCards > 0 ? '/review/' : undefined} done={Boolean(plan?.reviewDone)} label="Review" title={reviewTitle} last />
+          <PlanRow href={reviewRow.opens ? '/review/' : undefined} done={Boolean(plan?.reviewDone)} label="Review" title={reviewRow.title} last />
         </div>
         {plan?.restUsed ? <p className="-mt-1 text-xs text-white/85">Rest day used this week</p> : null}
       </section>
@@ -463,10 +465,11 @@ export default function HomeClient({
               </h2>
             ) : null
             const done = units.filter((unit) => completedIds.has(unit.id)).length
-            const pct = units.length ? Math.round((done / units.length) * 100) : 0
+            const passed = passedModules.has(module.id)
+            const pct = passed ? 100 : units.length ? Math.round((done / units.length) * 100) : 0
             const isCurrent = module.id === nextModuleId
             const checkScore = checkScoreByModule.get(module.id)
-            const checkPct = checkScore?.passed ? Math.round((checkScore.firstTry / checkScore.total) * 100) : null
+            const checkPct = passed && checkScore ? Math.round((checkScore.firstTry / checkScore.total) * 100) : null
             if (!playable) {
               return [
                 header,
@@ -517,7 +520,7 @@ export default function HomeClient({
                       minutes={unitMinutes[unit.id]}
                     />
                   ))}
-                  <CheckRow moduleId={module.id} score={checkScore} unitsDone={done === units.length} />
+                  <CheckRow moduleId={module.id} score={checkScore} passed={passed} unitsDone={done === units.length} />
                 </div>
               </details>,
             ]

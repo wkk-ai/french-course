@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Flame } from 'lucide-react'
 import { percentOf, type SkillTally } from '@/lib/scorecard'
 
 /** Bar / ring colour: green 80%+, blue 60–79%, amber below. */
@@ -89,6 +90,18 @@ export function StatTiles({ stats }: { stats: ScoreStat[] }) {
   )
 }
 
+/** One-time streak milestone line (7 / 30 / 100 days). */
+export function StreakMoment({ days }: { days: number }) {
+  return (
+    <p role="status" className="flex items-center gap-2 self-start rounded-full bg-warning/15 py-1.5 pl-1.5 pr-4 text-body-ui font-bold text-on-surface">
+      <span className="flex size-7 items-center justify-center rounded-full bg-warning text-white">
+        <Flame className="size-4 fill-white" aria-hidden />
+      </span>
+      {days}-day streak
+    </p>
+  )
+}
+
 /**
  * One result screen: ring with the first-try score, bars by skill, optional rows
  * (e.g. one per unit in a module check), short stat tiles and the action buttons as children.
@@ -103,6 +116,7 @@ export function Scorecard({
   skills = [],
   stats = [],
   rows = [],
+  milestone,
   children,
 }: {
   eyebrow?: string
@@ -114,10 +128,13 @@ export function Scorecard({
   skills?: SkillTally[]
   stats?: ScoreStat[]
   rows?: { label: string; value: string }[]
+  /** Streak milestone reached now (shown once, see claimStreakMilestone). */
+  milestone?: number | null
   children?: ReactNode
 }) {
   return (
     <div className="flex flex-col gap-4">
+      {milestone ? <StreakMoment days={milestone} /> : null}
       <div className="flex items-center gap-5">
         <ScoreRing right={right} total={total} caption={caption} size={112} />
         <div className="min-w-0">
