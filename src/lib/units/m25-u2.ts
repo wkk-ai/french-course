@@ -162,7 +162,7 @@ export const M25U2: UnitSpec = {
     'Ensuite, elle lit Demain, dès l’aube, de Victor Hugo, publié en 1856 dans Les Contemplations. Elle ne donne aucune explication avant la lecture.',
     'Demain, dès l’aube, à l’heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m’attends.\nJ’irai par la forêt, j’irai par la montagne.\nJe ne puis demeurer loin de toi plus longtemps.',
     'Je marcherai les yeux fixés sur mes pensées,\nSans rien voir au dehors, sans entendre aucun bruit,\nSeul, inconnu, le dos courbé, les mains croisées,\nTriste, et le jour pour moi sera comme la nuit.',
-    'Je ne regarderai ni l’or du soir qui tombe,\nNi les voiles au loin descendant vers Harfleur,\nEt quand j’arriverai, je mettrai sur ta tombe\nUn bouquet de houx vert et de bruyère en fleur.',
+    'Je ne regarderai ni l’or du soir qui tombe,\nNi les voiles au loin descendant vers Harfleur,\nEt, quand j’arriverai, je mettrai sur ta tombe\nUn bouquet de houx vert et de bruyère en fleur.',
     'Greta dit : « C’est un poème d’amour, non ? » Sophie demande à Lucas de relire le dernier vers. Il le lit lentement, et tout le monde se tait. Sophie explique que Hugo a écrit ce poème pour sa fille, Léopoldine, qui est morte en 1843. Le poète marche vers sa tombe. Le soir, chez lui, Lucas relit les deux poèmes à voix haute, lentement, pour entendre le rythme. Il pense que Verlaine pleure avec le vent, et que Hugo marche sans rien voir.',
   ],
   dialogue: {
